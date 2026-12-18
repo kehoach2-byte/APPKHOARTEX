@@ -1,0 +1,96 @@
+rules_version = '2';
+
+// ARTEX: quyền đọc, ghi do máy chủ Firestore chặn. Không sửa tay nếu chưa hiểu rõ.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===== Người đang đăng nhập =====
+    function signedIn() { return request.auth != null; }
+    function mine() { return get(/databases/$(database)/documents/artex_TaiKhoan/$(request.auth.uid)).data; }
+    function staff() { return signedIn() && exists(/databases/$(database)/documents/artex_TaiKhoan/$(request.auth.uid)) && mine().gone == false && mine().d.disabled == false; }
+    function manager() { return staff() && mine().d.role == 'manager'; }
+    function boss() { return staff() && mine().d.role in ['manager', 'delegate']; }
+    function feat(f) { return staff() && (mine().d.role in ['manager', 'delegate'] || mine().d.features.get(f, false) == true); }
+    function kho() { return feat('receipt') || feat('qc') || feat('frame') || feat('npl') || feat('temp') || feat('supply'); }
+    // Chủ app: chỉ dùng để tạo quản lý đầu tiên và lấy lại mật khẩu quản lý
+    function owner() { return signedIn() && request.auth.token.get('email', '') == 'kehoach2@artexdongthap.vn' && request.auth.token.get('email_verified', false) == true; }
+
+    // ===== Kiểm tra chung =====
+    function stamp() { return request.resource.data.by == request.auth.uid && request.resource.data.t == request.time && request.resource.data.u is string; }
+    function next() { return request.resource.data.d; }
+    function prev() { return resource.data.d; }
+    function only(keys) { return next().diff(prev()).affectedKeys().hasOnly(keys); }
+    function locked(x) { return x.get('released', null) != null; }
+
+    function slipCreate(f) { return feat(f) && stamp() && request.resource.data.gone == false && (boss() || (next().ownerId == mine().d.id && !locked(next()))); }
+    function slipUpdate(f) {
+      return feat(f) && stamp() && request.resource.data.gone == false && next().id == prev().id && next().no == prev().no && next().version >= prev().version && (
+        boss() ||
+        (!locked(prev()) && (!locked(next()) || feat('release'))) ||
+        (locked(prev()) && only(['prints', 'scales', 'time', 'version', 'updatedAt', 'updatedBy', 'rids'])));
+    }
+
+    match /artex_Phieu/{id} { allow read: if kho() || feat('fix'); allow create: if slipCreate('receipt'); allow update: if slipUpdate('receipt'); }
+    match /artex_PhieuQC/{id} { allow read: if kho(); allow create: if slipCreate('qc'); allow update: if slipUpdate('qc'); }
+    match /artex_KhungSat/{id} { allow read: if kho(); allow create: if slipCreate('frame'); allow update: if slipUpdate('frame'); }
+    match /artex_PhieuNPL/{id} { allow read: if kho(); allow create: if slipCreate('npl'); allow update: if slipUpdate('npl'); }
+    match /artex_XuatTam/{id} { allow read: if feat('temp'); allow create: if slipCreate('temp'); allow update: if slipUpdate('temp'); }
+
+    // Lịch Cung ứng: kho chỉ được ghi phần nhận lịch
+    match /artex_LichXuat/{id} {
+      allow read: if kho();
+      allow create: if feat('supply') && stamp();
+      allow update: if stamp() && next().id == prev().id && (feat('supply') || (kho() && only(['claims', 'updatedAt', 'updatedBy', 'rids'])));
+    }
+    match /artex_HangCho/{id} { allow read: if kho(); allow create, update: if kho() && stamp(); }
+    match /artex_ChuKy/{id} {
+      allow read: if feat('supply') || boss();
+      allow create: if feat('supply') && stamp() && next().userId == mine().d.id;
+      allow update: if feat('supply') && stamp() && prev().userId == mine().d.id && next().userId == prev().userId;
+    }
+
+    // ===== Hàng loại, sửa khoán =====
+    function chot(m) { return exists(/databases/$(database)/documents/artex_BoDem/$('chot-' + m)) && get(/databases/$(database)/documents/artex_BoDem/$('chot-' + m)).data.gone == false; }
+    match /artex_SuaKhoan/{id} {
+      allow read: if feat('fix') || feat('receipt');
+      allow create: if feat('fix') && stamp() && !('price' in next()) && (next().ownerId == mine().d.id || boss()) && !chot(next().date[0:7]);
+      allow update: if feat('fix') && stamp() && !('price' in next()) && next().id == prev().id && !chot(next().date[0:7]) && !chot(prev().date[0:7]) && (prev().state == 'draft' || boss() || (feat('fixPrice') && only(['version', 'updatedAt', 'updatedBy', 'rids'])));
+    }
+    match /artex_Gia/{id} { allow read: if feat('fixPrice'); allow create, update: if feat('fixPrice') && stamp(); }
+    match /artex_NguonLoai/{id} { allow read: if feat('fix'); allow create, update: if boss() && stamp(); }
+    match /artex_KySua/{id} { allow read: if feat('fix'); allow create: if feat('fix') && stamp(); }
+
+    // ===== Danh mục =====
+    match /artex_DanhMuc/{id} { allow read: if staff(); allow create, update: if stamp() && (request.resource.data.k == 'fixers' ? feat('fixPrice') : feat('catalog')) && (resource == null || resource.data.k == request.resource.data.k); }
+    match /artex_GiaSua/{id} { allow read: if feat('fixPrice'); allow create, update: if feat('fixPrice') && stamp() && request.resource.data.k == 'fixPrices'; }
+
+    // ===== Bộ đếm số phiếu, chốt tháng =====
+    match /artex_BoDem/{id} {
+      allow read: if staff();
+      allow create: if staff() && stamp() && (id[0:5] == 'chot-' ? feat('fixPrice') : true);
+      allow update: if staff() && stamp() && (id[0:5] == 'chot-' ? (request.resource.data.gone == true ? boss() : feat('fixPrice')) : next().value > prev().value);
+    }
+
+    // ===== Ảnh cân, nhật ký: chỉ thêm, không sửa =====
+    match /artex_Anh/{id} { allow read: if kho(); allow create: if kho() && stamp() && next().s.size() < 300000; }
+    match /artex_NhatKy/{id} { allow read: if feat('history') || feat('backup'); allow create: if staff() && stamp(); }
+
+    // ===== Tài khoản =====
+    match /artex_TaiKhoan/{id} {
+      allow get: if signedIn() && (request.auth.uid == id || boss() || owner());
+      allow list: if boss();
+      allow create, update: if stamp() && (owner() || manager() || (boss() && next().role == 'keeper' && (resource == null || prev().role == 'keeper')) ||
+        (boss() && request.auth.uid == id && next().role == prev().role));
+    }
+    // Trước khi đăng nhập app chỉ tra được một mã, không liệt kê được
+    match /artex_DangNhap/{id} {
+      allow get: if true;
+      allow create: if stamp() && (owner() || boss());
+      allow update: if stamp() && (owner() || boss() || (staff() && resource.data.uid == request.auth.uid && request.resource.data.uid == resource.data.uid && request.resource.data.email == resource.data.email));
+    }
+    match /artex_CauHinh/{id} { allow get: if true; allow create: if owner() && stamp(); }
+    match /artex_Phien/{id} { allow get, create, update: if signedIn() && request.auth.uid == id; }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

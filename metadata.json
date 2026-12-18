@@ -1,0 +1,6 @@
+{
+  "name": "Quản lý Thủ Kho – ADT",
+  "description": "Ứng dụng nhập số liệu thủ kho, lập phiếu nhập xuất kho, quét mã vạch, kiểm kê tồn kho và xuất báo cáo Excel cho nhà máy ADT.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
