@@ -22,6 +22,9 @@ service cloud.firestore {
     function only(keys) { return next().diff(prev()).affectedKeys().hasOnly(keys); }
     function locked(x) { return x.get('released', null) != null; }
 
+    // Dọn dữ liệu cũ khỏi app: chỉ quản lý, chỉ thay bằng bản rỗng (gone), và chỉ tài liệu đã có trong bản sao lưu Google Drive
+    function purge() { return boss() && stamp() && request.resource.data.gone == true && exists(/databases/$(database)/documents/artex_CauHinh/$('driveSync')) && resource.data.t <= get(/databases/$(database)/documents/artex_CauHinh/$('driveSync')).data.upTo; }
+
     function slipCreate(f) { return feat(f) && stamp() && request.resource.data.gone == false && (boss() || (next().ownerId == mine().d.id && !locked(next()))); }
     function slipUpdate(f) {
       return feat(f) && stamp() && request.resource.data.gone == false && next().id == prev().id && next().no == prev().no && next().version >= prev().version && (
@@ -37,18 +40,20 @@ service cloud.firestore {
     }
     // QC quét thẻ pallet: chỉ ghi danh sách thẻ đã quét
     function qcScanWrite() { return feat('qc') && stamp() && request.resource.data.gone == false && !locked(prev()) && prev().get('qc', null) == null && only(['scans']); }
+    // Thủ kho hàng thô phát hành bảng kê nhập khi QC đã ghi xong: chỉ thêm dấu phát hành
+    function sheetRelease() { return feat('receipt') && stamp() && request.resource.data.gone == false && next().id == prev().id && next().no == prev().no && !locked(prev()) && locked(next()) && prev().get('qc', null) != null && only(['released', 'events', 'version', 'updatedAt', 'updatedBy', 'rids']); }
     function sheetEdit() { return prev().get('qc', null) == null || boss() || only(['prints', 'version', 'updatedAt', 'updatedBy', 'rids']); }
-    match /artex_Phieu/{id} { allow read: if kho() || feat('fix'); allow create: if slipCreate('receipt'); allow update: if (slipUpdate('receipt') && sheetEdit()) || qcWrite() || qcScanWrite(); }
-    match /artex_PhieuQC/{id} { allow read: if kho(); allow create: if slipCreate('qc'); allow update: if slipUpdate('qc'); }
-    match /artex_KhungSat/{id} { allow read: if kho(); allow create: if slipCreate('frame'); allow update: if slipUpdate('frame'); }
-    match /artex_PhieuNPL/{id} { allow read: if kho(); allow create: if slipCreate('npl'); allow update: if slipUpdate('npl'); }
-    match /artex_XuatTam/{id} { allow read: if feat('temp'); allow create: if slipCreate('temp'); allow update: if slipUpdate('temp'); }
+    match /artex_Phieu/{id} { allow read: if kho() || feat('fix'); allow create: if slipCreate('receipt'); allow update: if (slipUpdate('receipt') && sheetEdit()) || qcWrite() || qcScanWrite() || sheetRelease() || purge(); }
+    match /artex_PhieuQC/{id} { allow read: if kho(); allow create: if slipCreate('qc'); allow update: if slipUpdate('qc') || purge(); }
+    match /artex_KhungSat/{id} { allow read: if kho(); allow create: if slipCreate('frame'); allow update: if slipUpdate('frame') || purge(); }
+    match /artex_PhieuNPL/{id} { allow read: if kho(); allow create: if slipCreate('npl'); allow update: if slipUpdate('npl') || purge(); }
+    match /artex_XuatTam/{id} { allow read: if feat('temp'); allow create: if slipCreate('temp'); allow update: if slipUpdate('temp') || purge(); }
 
     // Lịch Cung ứng: kho chỉ được ghi phần nhận lịch
     match /artex_LichXuat/{id} {
       allow read: if kho();
       allow create: if feat('supply') && stamp();
-      allow update: if stamp() && next().id == prev().id && (feat('supply') || (kho() && only(['claims', 'updatedAt', 'updatedBy', 'rids'])));
+      allow update: if purge() || (stamp() && request.resource.data.gone == false && next().id == prev().id && (feat('supply') || (kho() && only(['claims', 'updatedAt', 'updatedBy', 'rids']))));
     }
     match /artex_HangCho/{id} { allow read: if kho(); allow create, update: if kho() && stamp(); }
     match /artex_ChuKy/{id} {
@@ -62,11 +67,11 @@ service cloud.firestore {
     match /artex_SuaKhoan/{id} {
       allow read: if feat('fix') || feat('receipt') || feat('qc');
       allow create: if feat('fix') && stamp() && !('price' in next()) && (next().ownerId == mine().d.id || boss()) && !chot(next().date[0:7]);
-      allow update: if feat('fix') && stamp() && !('price' in next()) && next().id == prev().id && !chot(next().date[0:7]) && !chot(prev().date[0:7]) && (prev().state == 'draft' || boss() || (feat('fixPrice') && only(['version', 'updatedAt', 'updatedBy', 'rids'])));
+      allow update: if feat('fix') && stamp() && !('price' in next()) && next().id == prev().id && !chot(next().date[0:7]) && !chot(prev().date[0:7]) && (prev().state == 'draft' || boss() || (feat('fixPrice') && only(['version', 'updatedAt', 'updatedBy', 'rids']))) || purge();
     }
     match /artex_Gia/{id} { allow read: if feat('fixPrice'); allow create, update: if feat('fixPrice') && stamp(); }
     match /artex_NguonLoai/{id} { allow read: if feat('fix'); allow create, update: if boss() && stamp(); }
-    match /artex_KySua/{id} { allow read: if feat('fix'); allow create: if feat('fix') && stamp(); }
+    match /artex_KySua/{id} { allow read: if feat('fix'); allow create: if feat('fix') && stamp(); allow update: if purge(); }
 
     // ===== Danh mục =====
     match /artex_DanhMuc/{id} { allow read: if staff(); allow create, update: if stamp() && (request.resource.data.k == 'fixers' ? feat('fixPrice') : feat('catalog')) && (resource == null || resource.data.k == request.resource.data.k); }
@@ -80,8 +85,8 @@ service cloud.firestore {
     }
 
     // ===== Ảnh cân, nhật ký: chỉ thêm, không sửa =====
-    match /artex_Anh/{id} { allow read: if kho(); allow create: if kho() && stamp() && next().s.size() < 300000; }
-    match /artex_NhatKy/{id} { allow read: if feat('history') || feat('backup'); allow create: if staff() && stamp(); }
+    match /artex_Anh/{id} { allow read: if kho(); allow create: if false; allow update: if purge(); } // Không lưu ảnh mới vào app (từ bản 2.4); ảnh cũ chỉ đọc
+    match /artex_NhatKy/{id} { allow read: if feat('history') || feat('backup'); allow create: if staff() && stamp(); allow update: if purge(); }
 
     // ===== Tài khoản =====
     match /artex_TaiKhoan/{id} {
@@ -96,7 +101,14 @@ service cloud.firestore {
       allow create: if stamp() && (owner() || boss());
       allow update: if stamp() && (owner() || boss() || (staff() && resource.data.uid == request.auth.uid && request.resource.data.uid == resource.data.uid && request.resource.data.email == resource.data.email));
     }
-    match /artex_CauHinh/{id} { allow get: if true; allow create: if (owner() && stamp()) || (id == 'qrLink' && boss() && stamp()); allow update: if id == 'qrLink' && boss() && stamp(); } // qrLink: link app in trên mã QR
+    // qrLink: link app in trên mã QR. driveKey: link + mã của Apps Script lưu Drive (chỉ người phát hành đọc). driveSync: do Apps Script (tài khoản chủ app) ghi, app chỉ đọc
+    match /artex_CauHinh/{id} {
+      allow get: if id != 'driveKey' || feat('release') || feat('receipt');
+      allow create: if (owner() && stamp()) || (id in ['qrLink', 'driveKey'] && boss() && stamp());
+      allow update: if id in ['qrLink', 'driveKey'] && boss() && stamp();
+    }
+    // Đánh dấu bảng kê đã lên Google Drive (để báo phiếu nào chưa gửi được)
+    match /artex_Drive/{id} { allow read: if staff(); allow create, update: if (feat('release') || feat('receipt')) && stamp(); }
     match /artex_Phien/{id} { allow get, create, update: if signedIn() && request.auth.uid == id; }
 
     match /{document=**} { allow read, write: if false; }
