@@ -250,7 +250,7 @@ dialog{border-radius:18px}
 .ky-bang{width:100%;max-width:560px;aspect-ratio:900/340;height:auto;border:2px solid #9fd3c0;border-radius:14px;background:#fff linear-gradient(transparent calc(80% - 1px),#cfe3da calc(80% - 1px),#cfe3da 80%,transparent 80%);touch-action:none;cursor:crosshair}
 .nut.ky-nut{gap:10px;background:#fff;border-color:#b9d4c8}.nut.ky-nut img{height:28px;max-width:90px;object-fit:contain}.nut.ky-nut.chua{border:1.5px dashed #f59e0b;color:#92400e;background:#fffbeb}}
 @media screen{.qc-hit.cho{background:#fffbeb;border-color:#fcd88a;color:#92400e}}
-</style>
+.ma-an{-webkit-text-security:disc;text-security:disc}</style>
 </head>
 <body>
 <div id="app"><p style="padding:40px;text-align:center">Đang mở app…</p></div>
@@ -262,7 +262,7 @@ dialog{border-radius:18px}
  * PHẦN 1. NGHIỆP VỤ (không phụ thuộc Google, dùng chung cho bản thử)
  * Mọi lệnh đi qua một cửa: core.rpc(lệnh, dữ liệu, mã phiên, mã yêu cầu)
  * ============================================================ */
-var ARTEX_VERSION = '2.5-thu-nghiem';
+var ARTEX_VERSION = '2.6-thu-nghiem';
 
 var ARTEX_FEATURES = [
   ['receipt', 'Phiếu nhập – xuất hàng thô'], ['qc', 'Phiếu QC (hàng thô, khung sắt)'], ['frame', 'Khung sắt CH'], ['npl', 'NPL + khung sắt ADT'],
@@ -3670,7 +3670,7 @@ VIEW.history = async function () {
 /* ---------- Tài khoản ---------- */
 /** Link app in trên mọi mã QR. Đặt một lần để QR in ở máy nào, link nào cũng mở đúng app thật. */
 function qrLinkBox() {
-  if (!window.ARTEX_FB) return null; var inp = h('input', { type: 'url', placeholder: 'https://… (link app chia sẻ cho nhân viên)' }), now = h('p.nho.mo'), msg = h('p.dam', { role: 'status' });
+  if (!window.ARTEX_FB) return null; var inp = h('input', { type: 'url', autocomplete: 'off', name: 'artex-qr-link', placeholder: 'https://… (link app chia sẻ cho nhân viên)' }), now = h('p.nho.mo'), msg = h('p.dam', { role: 'status' });
   call('qr.link.get').then(function (r) { inp.value = r.url; now.textContent = 'Máy này đang mở: ' + r.current + (r.url ? '' : '. Chưa đặt link cố định: QR in theo địa chỉ của máy in, máy khác mở link xem trước sẽ không vào được.'); }).catch(function () { });
   return h('section.phan.qr-link', {}, h('h2', {}, 'Link in trên mã QR'), h('p.mo', {}, 'Dán link app thật (link đã chia sẻ cho nhân viên). Mọi phiếu, thẻ pallet in sau đó dùng chung link này nên quét ở máy nào cũng mở đúng app.'),
     h('div.hang', { style: 'align-items:flex-end' }, field('Link app', inp, { w: 'w3' }), btn('Lưu link', async function () { var r = await call('qr.link.save', { url: inp.value }); inp.value = r.url; S.boot.appUrl = r.url || r.current; msg.textContent = r.url ? 'Đã lưu. Phiếu, thẻ in từ giờ dùng link này.' : 'Đã bỏ link cố định.'; }, 'chinh')), now, msg);
@@ -3685,7 +3685,7 @@ VIEW.users = async function () {
   }
   function edit(u) {
     return modal(function (close) {
-      var code = h('input', { value: u ? u.code : '', placeholder: 'Ví dụ TK02' }), name = h('input', { value: u ? u.name : '' }), title = h('input', { value: u ? u.title : 'Thủ kho hàng thô' }), pw = h('input', { type: 'password', autocomplete: 'new-password' }), role = u ? u.role : 'keeper', feats = Object.assign({}, u ? u.features : { receipt: true }), er = h('p.loi', { role: 'alert' });
+      var code = h('input', { autocomplete: 'off', name: 'artex-tk-ma', value: u ? u.code : '', placeholder: 'Ví dụ TK02' }), name = h('input', { autocomplete: 'off', value: u ? u.name : '' }), title = h('input', { value: u ? u.title : 'Thủ kho hàng thô' }), pw = h('input', { type: 'password', autocomplete: 'new-password' }), role = u ? u.role : 'keeper', feats = Object.assign({}, u ? u.features : { receipt: true }), er = h('p.loi', { role: 'alert' });
       var same = function (k) { return Object.keys(feats).filter(function (x) { return feats[x]; }).sort().join() === k.slice().sort().join(); }, ticks = h('div'), quick = h('select', { onchange: function () { // Chọn vai trò: đặt lại đúng quyền và chức danh
         var r = S.boot.roles[this.value]; if (!r) return; feats = {}; r[1].forEach(function (k) { feats[k] = true; }); title.value = r[0]; drawTicks(); } }, S.boot.roles.map(function (r, i) { return h('option', { value: i }, r[0]); }).concat(h('option', { value: '' }, 'Tự chọn quyền')));
       function mark() { var i = S.boot.roles.findIndex(function (r) { return same(r[1]); }); quick.value = i < 0 ? '' : String(i); }
@@ -3751,7 +3751,7 @@ async function driveSend(type, docs, quiet) {
 function driveBox() {
   var box = h('div.cot', { style: 'gap:14px' }, skel(2));
   async function load() {
-    var r = await call('drive.status'), s = r.sync, k = r.key || {}, url = h('input', { type: 'url', value: k.url || '', placeholder: 'https://script.google.com/macros/s/…/exec' }), tok = h('input', { type: 'password', placeholder: k.set ? '•••••• (đã lưu, để trống nếu không đổi)' : 'Mã do hàm caiDat() in ra', autocomplete: 'off' });
+    var r = await call('drive.status'), s = r.sync, k = r.key || {}, url = h('input', { type: 'url', name: 'artex-drive-link', autocomplete: 'off', spellcheck: 'false', inputmode: 'url', value: k.url || '', placeholder: 'https://script.google.com/macros/s/…/exec' }), tok = h('input', { type: 'text', name: 'artex-drive-ma', autocomplete: 'off', spellcheck: 'false', class: 'ma-an', placeholder: k.set ? '•••••• (đã lưu, để trống nếu không đổi)' : 'Mã do hàm caiDat() in ra', autocomplete: 'off' });
     var pct = s ? s.usedPct : 0, full = pct >= 90;
     box.replaceChildren.apply(box, [
       full ? h('p.qc-hit.sai', { role: 'alert' }, 'Google Drive đã dùng ' + pct + '% dung lượng (' + s.usedGB + '/' + s.limitGB + ' GB). Drive đầy thì không sao lưu và không dọn được dữ liệu. Chuyển bớt tệp cũ hoặc nâng dung lượng.') : null,
@@ -3762,7 +3762,7 @@ function driveBox() {
       r.boss ? h('details.them', { open: !k.url || null }, h('summary', {}, k.url ? 'Đổi kết nối Apps Script' : 'Nối Google Drive (làm một lần)'), h('div.cot', { style: 'gap:10px' },
         h('p.nho.mo', {}, 'Cài đoạn Apps Script "ARTEX Drive" bằng tài khoản kehoach2, chạy hàm caiDat(), Triển khai ứng dụng web rồi dán link và mã vào đây. Xem tệp hướng dẫn kèm theo.'),
         field('Link ứng dụng web', url), field('Mã bảo vệ', tok),
-        h('div.hang', {}, btn('Lưu và thử kết nối', async function () { var t = tok.value.trim() || (k.set ? (await call('drive.key.get')).token : ''); await call('drive.key.save', { url: url.value, token: t }); DRIVE.key = null; if (url.value) { await drivePost({ action: 'ping' }); toast('Đã nối Google Drive'); } return load(); }, 'chinh')))) : null].filter(Boolean));
+        h('div.hang', {}, btn('Lưu và thử kết nối', async function () { url.value = url.value.trim(); if (url.value && !/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url.value)) { var tk = url.value; url.value = ''; tok.value = ''; throw new Error(/^https?:/i.test(tk) ? 'Link chưa đúng. Cần link kết thúc bằng /exec, lấy ở Apps Script: Triển khai → Quản lý các bản triển khai → Ứng dụng web.' : 'Ô Link đang có chữ "' + tk.slice(0, 20) + '", không phải link. Có thể trình duyệt tự điền tài khoản đăng nhập vào đây. App đã xóa ô Link và ô Mã bảo vệ. Dán lại link Apps Script (kết thúc bằng /exec) và mã bảo vệ.'); } var t = tok.value.trim() || (k.set ? (await call('drive.key.get')).token : ''); await call('drive.key.save', { url: url.value, token: t }); DRIVE.key = null; if (url.value) { await drivePost({ action: 'ping' }); toast('Đã nối Google Drive'); } return load(); }, 'chinh')))) : null].filter(Boolean));
   }
   load().catch(function (e) { box.replaceChildren(h('p.loi', {}, e.message)); }); return h('section.phan.cot', {}, h('h2', {}, 'Google Drive và ERP'), h('p.mo', {}, 'Mỗi đêm 23 giờ app tự sao lưu lên Drive. Bảng kê bấm Phát hành được gửi ngay lên Drive kèm tệp Excel để nhập ERP.'), box);
 }
