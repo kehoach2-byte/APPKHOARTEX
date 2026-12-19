@@ -30,7 +30,15 @@ service cloud.firestore {
         (locked(prev()) && only(['prints', 'scales', 'time', 'version', 'updatedAt', 'updatedBy', 'rids'])));
     }
 
-    match /artex_Phieu/{id} { allow read: if kho() || feat('fix'); allow create: if slipCreate('receipt'); allow update: if slipUpdate('receipt'); }
+    // Bảng kê nhập: QC ghi kết quả đạt / loại; có kết quả QC rồi thì thủ kho không sửa được (trừ in)
+    function qcWrite() {
+      return feat('qc') && stamp() && request.resource.data.gone == false && next().id == prev().id && next().no == prev().no && next().version >= prev().version &&
+        !locked(prev()) && !locked(next()) && only(['lines', 'qc', 'events', 'version', 'updatedAt', 'updatedBy', 'rids']);
+    }
+    // QC quét thẻ pallet: chỉ ghi danh sách thẻ đã quét
+    function qcScanWrite() { return feat('qc') && stamp() && request.resource.data.gone == false && !locked(prev()) && prev().get('qc', null) == null && only(['scans']); }
+    function sheetEdit() { return prev().get('qc', null) == null || boss() || only(['prints', 'version', 'updatedAt', 'updatedBy', 'rids']); }
+    match /artex_Phieu/{id} { allow read: if kho() || feat('fix'); allow create: if slipCreate('receipt'); allow update: if (slipUpdate('receipt') && sheetEdit()) || qcWrite() || qcScanWrite(); }
     match /artex_PhieuQC/{id} { allow read: if kho(); allow create: if slipCreate('qc'); allow update: if slipUpdate('qc'); }
     match /artex_KhungSat/{id} { allow read: if kho(); allow create: if slipCreate('frame'); allow update: if slipUpdate('frame'); }
     match /artex_PhieuNPL/{id} { allow read: if kho(); allow create: if slipCreate('npl'); allow update: if slipUpdate('npl'); }
@@ -52,7 +60,7 @@ service cloud.firestore {
     // ===== Hàng loại, sửa khoán =====
     function chot(m) { return exists(/databases/$(database)/documents/artex_BoDem/$('chot-' + m)) && get(/databases/$(database)/documents/artex_BoDem/$('chot-' + m)).data.gone == false; }
     match /artex_SuaKhoan/{id} {
-      allow read: if feat('fix') || feat('receipt');
+      allow read: if feat('fix') || feat('receipt') || feat('qc');
       allow create: if feat('fix') && stamp() && !('price' in next()) && (next().ownerId == mine().d.id || boss()) && !chot(next().date[0:7]);
       allow update: if feat('fix') && stamp() && !('price' in next()) && next().id == prev().id && !chot(next().date[0:7]) && !chot(prev().date[0:7]) && (prev().state == 'draft' || boss() || (feat('fixPrice') && only(['version', 'updatedAt', 'updatedBy', 'rids'])));
     }
@@ -88,7 +96,7 @@ service cloud.firestore {
       allow create: if stamp() && (owner() || boss());
       allow update: if stamp() && (owner() || boss() || (staff() && resource.data.uid == request.auth.uid && request.resource.data.uid == resource.data.uid && request.resource.data.email == resource.data.email));
     }
-    match /artex_CauHinh/{id} { allow get: if true; allow create: if owner() && stamp(); }
+    match /artex_CauHinh/{id} { allow get: if true; allow create: if (owner() && stamp()) || (id == 'qrLink' && boss() && stamp()); allow update: if id == 'qrLink' && boss() && stamp(); } // qrLink: link app in trên mã QR
     match /artex_Phien/{id} { allow get, create, update: if signedIn() && request.auth.uid == id; }
 
     match /{document=**} { allow read, write: if false; }
