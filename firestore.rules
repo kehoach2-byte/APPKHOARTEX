@@ -10,7 +10,7 @@ service cloud.firestore {
     function staff() { return signedIn() && exists(/databases/$(database)/documents/artex_TaiKhoan/$(request.auth.uid)) && mine().gone == false && mine().d.disabled == false; }
     function manager() { return staff() && mine().d.role == 'manager'; }
     function boss() { return staff() && mine().d.role in ['manager', 'delegate']; }
-    function feat(f) { return staff() && (mine().d.role in ['manager', 'delegate'] || mine().d.features.get(f, false) == true); }
+    function feat(f) { return staff() && (mine().d.role in ['manager', 'delegate'] || mine().d.features.get(f, false) == true || (f == 'temp' && mine().d.features.get('frame', false) == true)); }
     function kho() { return feat('receipt') || feat('qc') || feat('frame') || feat('npl') || feat('temp') || feat('supply'); }
     // Chủ app: chỉ dùng để tạo quản lý đầu tiên và lấy lại mật khẩu quản lý
     function owner() { return signedIn() && request.auth.token.get('email', '') == 'kehoach2@artexdongthap.vn' && request.auth.token.get('email_verified', false) == true; }
@@ -30,19 +30,19 @@ service cloud.firestore {
       return feat(f) && stamp() && request.resource.data.gone == false && next().id == prev().id && next().no == prev().no && next().version >= prev().version && (
         boss() ||
         (!locked(prev()) && (!locked(next()) || feat('release'))) ||
-        (locked(prev()) && only(['prints', 'scales', 'time', 'version', 'updatedAt', 'updatedBy', 'rids'])));
+        (locked(prev()) && only(['prints', 'scales', 'time', 'pub', 'version', 'updatedAt', 'updatedBy', 'rids'])));
     }
 
     // Bảng kê nhập: QC ghi kết quả đạt / loại; có kết quả QC rồi thì thủ kho không sửa được (trừ in)
     function qcWrite() {
       return feat('qc') && stamp() && request.resource.data.gone == false && next().id == prev().id && next().no == prev().no && next().version >= prev().version &&
-        !locked(prev()) && !locked(next()) && only(['lines', 'qc', 'events', 'version', 'updatedAt', 'updatedBy', 'rids']);
+        !locked(prev()) && !locked(next()) && only(['lines', 'qc', 'events', 'pub', 'version', 'updatedAt', 'updatedBy', 'rids']);
     }
     // QC quét thẻ pallet: chỉ ghi danh sách thẻ đã quét
     function qcScanWrite() { return feat('qc') && stamp() && request.resource.data.gone == false && !locked(prev()) && prev().get('qc', null) == null && only(['scans']); }
     // Thủ kho hàng thô phát hành bảng kê nhập khi QC đã ghi xong: chỉ thêm dấu phát hành
-    function sheetRelease() { return feat('receipt') && stamp() && request.resource.data.gone == false && next().id == prev().id && next().no == prev().no && !locked(prev()) && locked(next()) && prev().get('qc', null) != null && only(['released', 'events', 'version', 'updatedAt', 'updatedBy', 'rids']); }
-    function sheetEdit() { return prev().get('qc', null) == null || boss() || only(['prints', 'version', 'updatedAt', 'updatedBy', 'rids']); }
+    function sheetRelease() { return feat('receipt') && stamp() && request.resource.data.gone == false && next().id == prev().id && next().no == prev().no && !locked(prev()) && locked(next()) && prev().get('qc', null) != null && only(['released', 'events', 'pub', 'version', 'updatedAt', 'updatedBy', 'rids']); }
+    function sheetEdit() { return prev().get('qc', null) == null || boss() || only(['prints', 'pub', 'version', 'updatedAt', 'updatedBy', 'rids']); }
     match /artex_Phieu/{id} { allow read: if kho() || feat('fix'); allow create: if slipCreate('receipt'); allow update: if (slipUpdate('receipt') && sheetEdit()) || qcWrite() || qcScanWrite() || sheetRelease() || purge(); }
     match /artex_PhieuQC/{id} { allow read: if kho(); allow create: if slipCreate('qc'); allow update: if slipUpdate('qc') || purge(); }
     match /artex_KhungSat/{id} { allow read: if kho(); allow create: if slipCreate('frame'); allow update: if slipUpdate('frame') || purge(); }
@@ -109,6 +109,8 @@ service cloud.firestore {
     }
     // Đánh dấu bảng kê đã lên Google Drive (để báo phiếu nào chưa gửi được)
     match /artex_Drive/{id} { allow read: if staff(); allow create, update: if (feat('release') || feat('receipt')) && stamp(); }
+    // Bản chỉ xem của phiếu cho người quét QR chưa đăng nhập: đọc theo khóa ngẫu nhiên, không liệt kê được
+    match /artex_Xem/{id} { allow get: if true; allow create, update: if staff() && stamp(); }
     match /artex_Phien/{id} { allow get, create, update: if signedIn() && request.auth.uid == id; }
 
     match /{document=**} { allow read, write: if false; }
