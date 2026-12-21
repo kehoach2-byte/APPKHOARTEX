@@ -2024,7 +2024,39 @@ async function login(msg) {
       ready ? null : [FB ? h('p.mo', {}, 'Sau khi bấm nút, chọn tài khoản Google ' + FB.owner + ' để xác nhận bạn là chủ app. Chỉ làm một lần.') : field('Mã thiết lập', setup, { hint: 'Xem trong nhật ký khi chạy hàm caiDat.' }), field('Họ và tên', name)], field('Mã tài khoản', code), field('Mật khẩu', pw, ready ? {} : { hint: 'Ít nhất 8 ký tự.' }),
       ready ? h('label.tick', {}, rem, 'Ghi nhớ trên máy này 30 ngày') : null, er, sub,
       DEMO ? h('div.cot', {}, h('p.nho.mo', {}, 'Vào thử nhanh:'), h('div', { style: 'display:grid;gap:8px' }, DEMO.accounts.map(function (a) { return h('button.nut', { type: 'button', style: 'flex:1', onclick: function () { code.value = a[0]; pw.value = a[1]; run(); } }, a[2]); })))
-        : [h('p.nho.mo', {}, ready ? 'Quên mật khẩu: nhờ quản lý đặt lại. Mỗi tài khoản dùng cùng lúc tối đa 3 máy.' : ''), FB && ready ? btn('Quản lý chính quên mật khẩu', recover, 'chu') : null])));
+        : [h('p.nho.mo', {}, ready ? 'Quên mật khẩu: nhờ quản lý đặt lại. Mỗi tài khoản dùng cùng lúc tối đa 10 thiết bị.' : ''),
+          FB && ready ? btn('Quản lý chính quên mật khẩu', recover, 'chu') : null,
+          FB ? (function () {
+            var out = h('div.cot', { style: 'gap:6px;margin-top:6px' });
+            var check = btn('Kiểm tra kết nối', async function () {
+              out.replaceChildren(h('p.nho.mo', {}, 'Đang kiểm tra trình duyệt và đường truyền…'));
+              var res = [];
+              var stOk = false;
+              try { localStorage.setItem('__artex_t', '1'); localStorage.removeItem('__artex_t'); stOk = true; res.push('✓ Bộ nhớ trình duyệt (localStorage): Hoạt động bình thường.'); }
+              catch (e) { res.push('⚠ Bộ nhớ trình duyệt bị chặn (tường lửa/chế độ ẩn danh). App sẽ tự chuyển sang chế độ lưu tạm để vẫn đăng nhập được.'); }
+              var probe = async function (url, label) {
+                var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 6000);
+                try { await fetch(url, { mode: 'no-cors', signal: c.signal }); res.push('✓ ' + label + ': Có phản hồi mạng, chưa xác nhận quyền truy cập.'); }
+                catch (e) { res.push('✕ ' + label + ': BỊ CHẶN hoặc mất mạng.'); }
+                finally { clearTimeout(t); }
+              };
+              await probe('https://identitytoolkit.googleapis.com/', 'Máy chủ tài khoản (identitytoolkit.googleapis.com)');
+              await probe('https://securetoken.googleapis.com/', 'Máy chủ phiên đăng nhập (securetoken.googleapis.com)');
+              await probe('https://firestore.googleapis.com/', 'Máy chủ dữ liệu (firestore.googleapis.com)');
+              if (!stOk) res.push('→ Mẹo: Nếu không muốn phải đăng nhập lại khi tắt trình duyệt, hãy cho phép cookie/lưu trữ cho trang này.');
+              out.replaceChildren.apply(out, res.map(function (t) { return h('p.nho', { style: t[0] === '✕' ? 'color:var(--do);font-weight:600' : t[0] === '⚠' ? 'color:#9a5b00' : 'color:var(--rung)' }, t); }));
+            }, '');
+            return h('details.them', { style: 'margin-top:6px;padding:10px 12px;border:1px solid var(--vien);border-radius:10px;background:#f7fbf9' },
+              h('summary', { style: 'cursor:pointer;font-size:13.5px;font-weight:600;color:var(--rung)' }, 'Không đăng nhập được? (Lỗi tường lửa / mạng)'),
+              h('div.cot', { style: 'gap:8px;margin-top:8px;font-size:13px;line-height:1.45;color:#2b4a41' },
+                h('div', {}, '1. Mở trực tiếp bằng Safari hoặc Chrome. Nếu đã đăng nhập mà dữ liệu chưa tải, thử đổi chế độ bên dưới.'),
+                h('div', {}, '2. Thử đổi sang mạng 4G/Wi-Fi khác để kiểm tra có phải tường lửa/proxy công ty chặn không.'),
+                h('div', {}, '3. Nếu dùng mạng công ty, nhờ IT mở (whitelist HTTPS cổng 443): ', h('b', {}, 'identitytoolkit.googleapis.com, securetoken.googleapis.com, firestore.googleapis.com, *.gstatic.com'), '.'),
+                h('div', {}, '4. Kiểm tra lại ngày giờ máy tính phải đúng (lệch giờ sẽ bị trình duyệt chặn chứng chỉ HTTPS).'),
+                h('a', { href: '?transport=poll' }, 'Tải lại ở chế độ tương thích mạng'),
+                h('a', { href: '?transport=auto' }, 'Tải lại ở chế độ tự động'),
+                check, out));
+          })() : null])));
   async function recover() { // Chỉ chủ app, xác nhận bằng tài khoản Google
     var r = await modal(function (close) {
       var c2 = h('input', { value: code.value, placeholder: 'Ví dụ QL01' }), p2 = h('input', { type: 'password', autocomplete: 'new-password' }), e2 = h('p.loi', { role: 'alert' });
@@ -4172,16 +4204,28 @@ else if (window.google && google.script && google.script.url) google.script.url.
 <script type="module">
 /* 4. Firestore, đăng nhập */
 import { initializeApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, deleteUser, setPersistence, browserLocalPersistence, browserSessionPersistence, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from 'firebase/auth';
-import { getFirestore, collection, doc, query, where, orderBy, limit, getDoc, getDocsFromServer, setDoc, writeBatch, runTransaction, onSnapshot, serverTimestamp, Timestamp } from 'firebase/firestore';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, deleteUser, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from 'firebase/auth';
+import { getFirestore, initializeFirestore, collection, doc, query, where, orderBy, limit, getDoc, getDocsFromServer, setDoc, writeBatch, runTransaction, onSnapshot, serverTimestamp, Timestamp } from 'firebase/firestore';
 import config from './firebase-applet-config.json';
 
-const app = initializeApp(config), auth = getAuth(app), db = getFirestore(app, config.firestoreDatabaseId || '(default)');
+const app = initializeApp(config), auth = getAuth(app);
+let db;
+const transportMode = new URLSearchParams(location.search).get('transport');
+const compatible = transportMode === 'poll' || (transportMode !== 'auto' && (navigator.maxTouchPoints > 0 || /Android|iPhone|iPad/i.test(navigator.userAgent)));
+const connection = compatible ? { experimentalForceLongPolling: true, experimentalLongPollingOptions: { timeoutSeconds: 15 } } : { experimentalAutoDetectLongPolling: true };
+try { db = initializeFirestore(app, connection, config.firestoreDatabaseId || '(default)'); }
+catch (e) { db = getFirestore(app, config.firestoreDatabaseId || '(default)'); }
 const F = { db, name: config.projectId, collection, doc, query, where, orderBy, limit, getDoc, getDocsFromServer, setDoc, writeBatch, runTransaction, onSnapshot, serverTimestamp, Timestamp };
-let dev = null; try { dev = localStorage.getItem('artex.may') || crypto.randomUUID(); localStorage.setItem('artex.may', dev); } catch (e) { dev = crypto.randomUUID(); }
+let dev = null;
+try { dev = localStorage.getItem('artex.may') || crypto.randomUUID(); localStorage.setItem('artex.may', dev); }
+catch (e) { try { dev = sessionStorage.getItem('artex.may') || crypto.randomUUID(); sessionStorage.setItem('artex.may', dev); } catch (e2) { dev = crypto.randomUUID(); } }
+const safePersist = async (remember) => {
+  const modes = remember ? [browserLocalPersistence, browserSessionPersistence, inMemoryPersistence] : [browserSessionPersistence, inMemoryPersistence];
+  for (const m of modes) { try { await setPersistence(auth, m); return; } catch (e) { /* Tường lửa/ẩn danh chặn storage -> thử chế độ lưu nhẹ hơn */ } }
+};
 const A = {
   uid: () => auth.currentUser && auth.currentUser.uid, ready: () => auth.authStateReady(), device: () => dev, appUrl: () => location.origin + location.pathname,
-  signIn: async (mail, pw, remember) => { await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence); await signInWithEmailAndPassword(auth, mail, pw); },
+  signIn: async (mail, pw, remember) => { await safePersist(remember); await signInWithEmailAndPassword(auth, mail, pw); },
   out: () => signOut(auth), google: async () => { const g = new GoogleAuthProvider(); g.setCustomParameters({ prompt: 'select_account' }); return (await signInWithPopup(auth, g)).user.email; },
   // Tạo tài khoản cho người khác trên một app phụ để quản lý không bị đăng xuất
   create: async (mail, pw) => { const side = getAuth(initializeApp(config, 'tao-' + crypto.randomUUID())), r = await createUserWithEmailAndPassword(side, mail, pw); return { uid: r.user.uid, email: mail, undo: () => deleteUser(r.user).catch(() => {}) }; },
@@ -4195,6 +4239,7 @@ const A = {
  * F: hàm của firebase/firestore + db. A: phần đăng nhập. cfg: { owner }
  * ============================================================ */
 function artexFirebase(F, A, cfg) {
+  var MAX_DEVS = 10; // Số thiết bị đăng nhập đồng thời tối đa cho mỗi tài khoản
   var SLIPS = ['Phieu', 'PhieuQC', 'KhungSat', 'PhieuNPL', 'XuatTam'], PRICE = ['price', 'pricedBy', 'pricedAt'], LAZY = ['NhatKy', 'ChuKy', 'KySua', 'Anh'];
   var LS = { get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: function (k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   var doors = {}, phien = Promise.resolve(), gone = {}, tm = {}; // gone: dấu các bản đã bị chính máy này ghi đè; tm: thời điểm bản mới nhất đã nhận // Đăng nhập nhanh: nhớ cửa đăng nhập (email nội bộ, muối) của mã đã dùng trên máy này
@@ -4241,7 +4286,7 @@ function artexFirebase(F, A, cfg) {
     if (!boss()) T('TaiKhoan').set(id, me);
     var sig = JSON.stringify([me.role, me.features]);
     subs.push(F.onSnapshot(ref('TaiKhoan', id), function (d) { var y = d.exists() ? d.data() : null; if (!y) return; if (y.gone || y.d.disabled) return kick('Tài khoản đã bị khóa hoặc đã đặt lại mật khẩu. Đăng nhập lại.'); if (JSON.stringify([y.d.role, y.d.features]) !== sig) return kick('Quyền của tài khoản vừa thay đổi. Đăng nhập lại.'); }, function () { }));
-    await phien; subs.push(F.onSnapshot(ref('Phien', id), function (d) { if (!d.exists()) return; var x = d.data(), my = A.device(); if (x.devs ? !Object.prototype.hasOwnProperty.call(x.devs, my) : (x.dev && x.dev !== my)) kick('Tài khoản vừa đăng nhập trên máy thứ 4 nên máy này đã được đăng xuất (mỗi tài khoản dùng tối đa 3 máy).'); }, function () { }));
+    await phien; subs.push(F.onSnapshot(ref('Phien', id), function (d) { if (!d.exists()) return; var x = d.data(), my = A.device(); if (x.devs ? !Object.prototype.hasOwnProperty.call(x.devs, my) : (x.dev && x.dev !== my)) kick('Tài khoản đã đăng nhập vượt quá ' + MAX_DEVS + ' thiết bị nên thiết bị cũ nhất này đã được đăng xuất (tối đa ' + MAX_DEVS + ' thiết bị cùng lúc).'); }, function () { }));
     var all = Promise.all(names.map(function (n) { return new Promise(function (ok, no) { var first = true;
       subs.push(F.onSnapshot(F.query(col(n), F.where('t', '>', F.Timestamp.fromMillis(Math.max(0, (last[n] || 0) - 60000)))), { includeMetadataChanges: true }, function (q) {
         var hit = false; q.docChanges().forEach(function (c) { if (c.type !== 'removed' && !c.doc.metadata.hasPendingWrites && take(n, c.doc)) hit = true; }); if (first && !q.metadata.fromCache) { first = false; ok(); } if (hit) changed();
@@ -4337,9 +4382,9 @@ function artexFirebase(F, A, cfg) {
         if (f.salt !== d.salt) { doors[code] = f; return err('SALT', 'Mật khẩu vừa được đặt lại, đang thử lại.', { salt: f.salt }); }
         if (f.email !== d.email) { d = f; try { await A.signIn(d.email, p.digest, !!p.remember); e = null; } catch (e2) { e = e2; } }
       }
-      if (e) { var c = String(e.code || ''); if (/too-many/.test(c)) return err('AUTH', 'Sai mật khẩu nhiều lần. Đợi 15 phút rồi thử lại, hoặc nhờ quản lý đặt lại mật khẩu.'); if (/operation-not-allowed/.test(c)) return err('SETUP', 'Chưa bật đăng nhập Email/Password trong Firebase Authentication.'); if (/network/.test(c)) throw e; return bad; } }
+      if (e) { var c = String(e.code || ''); if (/too-many/.test(c)) return err('AUTH', 'Sai mật khẩu nhiều lần. Đợi 15 phút rồi thử lại, hoặc nhờ quản lý đặt lại mật khẩu.'); if (/operation-not-allowed/.test(c)) return err('SETUP', 'Chưa bật đăng nhập Email/Password trong Firebase Authentication.'); if (/web-storage-unsupported/.test(c)) return err('AUTH', 'Trình duyệt đang chặn bộ nhớ lưu đăng nhập. Hãy mở trực tiếp bằng Chrome hoặc Safari.'); if (/network/.test(c)) return err('NET', 'Không kết nối được máy chủ đăng nhập (có thể bị tường lửa, proxy hoặc tiện ích chặn). Bấm "Không đăng nhập được? (Lỗi tường lửa / mạng)" bên dưới để kiểm tra.'); return bad; } }
     LS.set(key, { email: d.email, salt: d.salt }); delete doors[code];
-    kicked = ''; phien = F.runTransaction(F.db, async function (tx) { var r = ref('Phien', uid()), s = await tx.get(r), x = s.exists() ? s.data() : {}, d = Object.assign({}, x.devs || {}), o = {}; if (x.dev && !x.devs) d[x.dev] = 0; d[A.device()] = Date.now(); Object.keys(d).sort(function (a, b) { return d[b] - d[a]; }).slice(0, 3).forEach(function (k) { o[k] = d[k]; }); tx.set(r, { devs: o, t: F.serverTimestamp() }); }).catch(function (e) { console.warn('Phien', e); }); /* Tối đa 3 máy: máy thứ 4 đẩy máy cũ nhất */ ready = open(); /* Ghi phiên và nạp dữ liệu chạy song song */ if (!await ready) { wipe(); await A.out(); return err('AUTH', 'Tài khoản đã bị khóa. Nhờ quản lý mở lại.'); } return null;
+    kicked = ''; phien = F.runTransaction(F.db, async function (tx) { var r = ref('Phien', uid()), s = await tx.get(r), x = s.exists() ? s.data() : {}, d = Object.assign({}, x.devs || {}), o = {}; if (x.dev && !x.devs) d[x.dev] = 0; d[A.device()] = Date.now(); Object.keys(d).sort(function (a, b) { return d[b] - d[a]; }).slice(0, MAX_DEVS).forEach(function (k) { o[k] = d[k]; }); tx.set(r, { devs: o, t: F.serverTimestamp() }); }).catch(function (e) { console.warn('Phien', e); }); /* Tối đa 10 thiết bị: từ thiết bị thứ 11 đẩy thiết bị cũ nhất */ ready = open(); /* Ghi phiên và nạp dữ liệu chạy song song */ if (!await ready) { wipe(); await A.out(); return err('AUTH', 'Tài khoản đã bị khóa. Nhờ quản lý mở lại.'); } return null;
   }
   async function readLink() { try { var s = await F.getDoc(ref('CauHinh', 'qrLink')); qrLink = s.exists() && s.data().url || ''; LS.set('artex.qrlink', qrLink || null); } catch (e) { } return qrLink; }
   /* ---------- Google Drive: Apps Script của chủ app sao lưu Firebase lên Drive; bảng kê phát hành gửi kèm Excel ---------- */
@@ -4435,7 +4480,7 @@ function artexFirebase(F, A, cfg) {
       }
     } catch (e) {
       if (e.code === 'permission-denied') { console.error(q.action, e); return err('FORBIDDEN', 'Máy chủ từ chối: tài khoản chưa có quyền này, hoặc phiếu đã khóa.'); } if (/popup-(closed|blocked)|cancelled-popup/.test(String(e.code))) return err('AUTH', 'Chưa chọn tài khoản Google. Cho phép cửa sổ bật lên rồi thử lại.');
-      if (/resource-exhausted/.test(String(e.code))) return err('BUSY', 'Firebase đã hết lượt miễn phí trong ngày. Thử lại ngày mai hoặc nâng gói.'); if (/unavailable|network|deadline|offline/.test(String(e.code) + e.message)) throw e; console.error(q.action, e); return err('ERROR', 'Hệ thống gặp lỗi khi xử lý. Thử lại; nếu còn lỗi, báo người quản trị.');
+      if (/resource-exhausted/.test(String(e.code))) return err('BUSY', 'Firebase đã hết lượt miễn phí trong ngày. Thử lại ngày mai hoặc nâng gói.'); if (/unavailable|network|deadline|offline|Failed to fetch/i.test(String(e.code) + ' ' + String(e.message))) return err('NET', 'Không kết nối được máy chủ (có thể bị tường lửa, proxy hoặc mất mạng). Kiểm tra đường truyền hoặc mở mục "Không đăng nhập được? (Lỗi tường lửa / mạng)".'); console.error(q.action, e); return err('ERROR', 'Hệ thống gặp lỗi khi xử lý. Thử lại; nếu còn lỗi, báo người quản trị.');
     }
   }
   return { api: api, onChange: function (f) { onChange = f; }, debug: function () { return { seed: function (w) { return commit(plan(w)); }, missed: missed, size: Object.keys(cache).map(function (n) { return n + ':' + cache[n].size; }) }; } };
