@@ -3852,8 +3852,14 @@ function stopCam() { if (cam) { clearTimeout(cam.t); cam.s.getTracks().forEach(f
 async function openCode(raw) {
   raw = String(raw || '').trim(); if (!raw) throw new Error('Nhập hoặc quét mã phiếu.'); var p = { code: raw }, pallet = '';
   if (/^https?:/i.test(raw)) {
-    var u, home = ''; try { u = new URL(raw); } catch (e) { throw new Error('Mã QR không đọc được.'); } try { home = new URL(S.boot.appUrl).host; } catch (e) { }
-    if (u.host !== home && u.host !== 'script.google.com' && !u.searchParams.get('phieu')) throw new Error('Mã này không thuộc app ARTEX.'); /* QR in từ link khác của cùng app vẫn đọc theo số phiếu */ p = { loai: u.searchParams.get('loai') || '', code: u.searchParams.get('phieu') || '' }; pallet = (u.searchParams.get('pallet') || '').split('~');
+    var u; try { u = new URL(raw); } catch (e) { throw new Error('Mã QR không đọc được.'); }
+    // Một số URL xem trước có sẵn dấu ? trước phần truy vấn của phiếu.
+    if (!u.searchParams.has('phieu') || !u.searchParams.has('loai')) {
+      var legacy = raw.match(/[?&#]loai=([^&#?]+)&phieu=([^#]+)/i);
+      if (legacy) u = new URL('https://appkhoartex.web.app/?loai=' + legacy[1] + '&phieu=' + legacy[2]);
+    }
+    if (!u.searchParams.get('phieu')) throw new Error('QR thiếu số phiếu. Nhập số in trên phiếu hoặc in lại QR.');
+    /* QR in từ link khác của cùng app vẫn đọc theo số phiếu */ p = { loai: u.searchParams.get('loai') || '', code: u.searchParams.get('phieu') || '' }; pallet = (u.searchParams.get('pallet') || '').split('~');
   } else if (/[?&]phieu=/.test(raw)) { var sp = new URLSearchParams(raw.slice(raw.indexOf('?') + 1)); p = { loai: sp.get('loai') || '', code: sp.get('phieu') || '' }; pallet = (sp.get('pallet') || '').split('~'); } // Mã QR của app hàng loại bản đầu
   // Thẻ pallet có thêm "&pallet=số phiếu~dòng~pallet"; QR bảng kê, lịch Cung ứng thì không.
   // Quét thẻ pallet → mở ngay hộp nhập hàng loại. Quét bảng kê, lịch → mở đúng bảng kê, lịch đó.
@@ -4033,10 +4039,8 @@ VIEW.history = async function () {
 /* ---------- Tài khoản ---------- */
 /** Link app in trên mọi mã QR. Đặt một lần để QR in ở máy nào, link nào cũng mở đúng app thật. */
 function qrLinkBox() {
-  if (!window.ARTEX_FB) return null; var inp = h('input', { type: 'url', autocomplete: 'off', name: 'artex-qr-link', placeholder: 'https://… (link app chia sẻ cho nhân viên)' }), now = h('p.nho.mo'), msg = h('p.dam', { role: 'status' });
-  call('qr.link.get').then(function (r) { inp.value = r.url; now.textContent = 'Máy này đang mở: ' + r.current + (r.url ? '' : '. Chưa đặt link cố định: QR in theo địa chỉ của máy in, máy khác mở link xem trước sẽ không vào được.'); }).catch(function () { });
-  return h('section.phan.qr-link', {}, h('h2', {}, 'Link in trên mã QR'), h('p.mo', {}, 'Dán link app thật (link đã chia sẻ cho nhân viên). Mọi phiếu, thẻ pallet in sau đó dùng chung link này nên quét ở máy nào cũng mở đúng app.'),
-    h('div.hang', { style: 'align-items:flex-end' }, field('Link app', inp, { w: 'w3' }), btn('Lưu link', async function () { var r = await call('qr.link.save', { url: inp.value }); inp.value = r.url; S.boot.appUrl = r.url || r.current; msg.textContent = r.url ? 'Đã lưu. Phiếu, thẻ in từ giờ dùng link này.' : 'Đã bỏ link cố định.'; }, 'chinh')), now, msg);
+  if (!window.ARTEX_FB) return null;
+  return h('section.phan.qr-link', {}, h('h2', {}, 'Link in trên mã QR'), h('p', {}, 'https://appkhoartex.web.app/'), h('p.mo', {}, 'Lịch, phiếu và thẻ pallet dùng chung địa chỉ này. Với mã cũ mở AI Studio, dùng Quét QR trong App Kho hoặc in lại.'));
 }
 VIEW.users = async function () {
   if (!boss()) return go('home'); shell([head('Tài khoản, phân quyền'), skel(4)]); draw((await call('user.list')).users);
@@ -4243,7 +4247,7 @@ function artexFirebase(F, A, cfg) {
   var SLIPS = ['Phieu', 'PhieuQC', 'KhungSat', 'PhieuNPL', 'XuatTam'], PRICE = ['price', 'pricedBy', 'pricedAt'], LAZY = ['NhatKy', 'ChuKy', 'KySua', 'Anh'];
   var LS = { get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: function (k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   var doors = {}, phien = Promise.resolve(), gone = {}, tm = {}; // gone: dấu các bản đã bị chính máy này ghi đè; tm: thời điểm bản mới nhất đã nhận // Đăng nhập nhanh: nhớ cửa đăng nhập (email nội bộ, muối) của mã đã dùng trên máy này
-  var qrLink = LS.get('artex.qrlink') || ''; // Link app cố định in trên mọi mã QR (quản lý đặt), để QR in ở máy nào cũng mở cùng một app
+  const qrLink = 'https://appkhoartex.web.app/';
   var me = null, cache = {}, meta = {}, subs = [], local = { rev: 1, cat: 1 }, ready = null, kicked = '', last = {}, onChange = function () { }, saveTimer, dbp = null, missed = {};
   var col = function (n) { return F.collection(F.db, 'artex_' + n); }, ref = function (n, id) { return F.doc(F.db, 'artex_' + n, encodeURIComponent(id)); };
   var copy = function (x) { return x === undefined || x === null ? null : JSON.parse(JSON.stringify(x)); }, uid = function () { return A.uid(); }, rnd = function () { return crypto.randomUUID(); };
@@ -4322,7 +4326,7 @@ function artexFirebase(F, A, cfg) {
   function coreOn(store) {
     return artexCore({
       store: store, user: function () { return me ? copy(me) : null; }, now: Date.now, uuid: rnd, today: function () { return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date()); },
-      hmac: function () { return '0'.repeat(64); }, lock: function (f) { return f(); }, cacheGet: function () { return ''; }, cachePut: function () { }, setupToken: function () { return 'FIREBASE'; }, clearSetupToken: function () { }, appUrl: function () { return qrLink || A.appUrl(); }, hub: null,
+      hmac: function () { return '0'.repeat(64); }, lock: function (f) { return f(); }, cacheGet: function () { return ''; }, cachePut: function () { }, setupToken: function () { return 'FIREBASE'; }, clearSetupToken: function () { }, appUrl: function () { return qrLink; }, hub: null,
       photos: { put: function (s) { var id = 'anh-' + rnd(); store.put('Anh', { id: id, s: s, at: Date.now() }); return id; }, get: function (id) { var r = store.get('Anh', id); return r ? r.s : ''; } }, log: function (a, e) { console.error(a, e); }
     });
   }
@@ -4386,7 +4390,6 @@ function artexFirebase(F, A, cfg) {
     LS.set(key, { email: d.email, salt: d.salt }); delete doors[code];
     kicked = ''; phien = F.runTransaction(F.db, async function (tx) { var r = ref('Phien', uid()), s = await tx.get(r), x = s.exists() ? s.data() : {}, d = Object.assign({}, x.devs || {}), o = {}; if (x.dev && !x.devs) d[x.dev] = 0; d[A.device()] = Date.now(); Object.keys(d).sort(function (a, b) { return d[b] - d[a]; }).slice(0, MAX_DEVS).forEach(function (k) { o[k] = d[k]; }); tx.set(r, { devs: o, t: F.serverTimestamp() }); }).catch(function (e) { console.warn('Phien', e); }); /* Tối đa 10 thiết bị: từ thiết bị thứ 11 đẩy thiết bị cũ nhất */ ready = open(); /* Ghi phiên và nạp dữ liệu chạy song song */ if (!await ready) { wipe(); await A.out(); return err('AUTH', 'Tài khoản đã bị khóa. Nhờ quản lý mở lại.'); } return null;
   }
-  async function readLink() { try { var s = await F.getDoc(ref('CauHinh', 'qrLink')); qrLink = s.exists() && s.data().url || ''; LS.set('artex.qrlink', qrLink || null); } catch (e) { } return qrLink; }
   /* ---------- Google Drive: Apps Script của chủ app sao lưu Firebase lên Drive; bảng kê phát hành gửi kèm Excel ---------- */
   async function syncInfo() { var s = await F.getDoc(ref('CauHinh', 'driveSync')), x = s.exists() ? s.data() : null; if (!x) return null; var ms = function (v) { return v && v.toMillis ? v.toMillis() : Number(v) || 0; }; return { upTo: ms(x.upTo), at: ms(x.at), usedPct: x.usedPct || 0, usedGB: x.usedGB || 0, limitGB: x.limitGB || 0, files: x.files || 0, folderUrl: x.folderUrl || '', sheetUrl: x.sheetUrl || '', error: x.error || '' }; }
   async function driveAct(q) {
@@ -4415,21 +4418,15 @@ function artexFirebase(F, A, cfg) {
     for (var i = 0; i < list.length; i += 400) { var b = F.writeBatch(F.db); list.slice(i, i + 400).forEach(function (x) { b.set(ref(x[0], x[1]), { d: { id: x[1] }, gone: true, u: rnd(), t: F.serverTimestamp(), by: uid() }); }); try { await b.commit(); } catch (e) { console.error('Dọn phần phụ', e); } }
     list.forEach(function (x) { if (cache[x[0]]) T(x[0]).delete(x[1]); }); return list.length;
   }
-  /** Quản lý đặt link app in trên mã QR. Bỏ trống: dùng địa chỉ máy đang mở. */
   async function linkAct(q) {
-    var p = q.payload || {};
-    if (q.action === 'qr.link.get') { await readLink(); return { ok: true, data: { url: qrLink, current: A.appUrl() } }; }
-    if (!me || !(me.role === 'manager' || me.role === 'delegate')) return err('FORBIDDEN', 'Chỉ quản lý đặt được link in QR.');
-    var url = String(p.url || '').trim();
-    if (url) { var u; try { u = new URL(url); } catch (e) { return err('INVALID', 'Link chưa đúng. Ví dụ: https://ten-app.run.app', { field: 'url' }); } if (u.protocol !== 'https:') return err('INVALID', 'Link phải bắt đầu bằng https://', { field: 'url' }); url = u.origin + u.pathname; }
-    try { await F.setDoc(ref('CauHinh', 'qrLink'), { url: url, gone: false, u: rnd(), t: F.serverTimestamp(), by: uid() }); } catch (e) { return err('FORBIDDEN', 'Máy chủ chưa cho lưu link: ' + (e.code || e.message)); }
-    qrLink = url; return { ok: true, data: { url: qrLink, current: A.appUrl() } };
+    if (q.action === 'qr.link.get') return { ok: true, data: { url: qrLink, current: A.appUrl() } };
+    return err('INVALID', 'Địa chỉ QR đã cố định cho App Kho ARTEX.');
   }
   async function auth(q) {
     var p = q.payload || {};
     if (q.action === 'auth.status') { // App đã thiết lập thì máy này nhớ luôn, không hỏi lại máy chủ mỗi lần mở
-      if (LS.get('artex.ready')) { readLink(); return { ok: true, data: { ready: true, version: ARTEX_VERSION } }; }
-      var s = (await Promise.all([F.getDoc(ref('CauHinh', 'khoiTao')), readLink()]))[0]; if (s.exists()) LS.set('artex.ready', 1); return { ok: true, data: { ready: s.exists(), version: ARTEX_VERSION } };
+      if (LS.get('artex.ready')) { return { ok: true, data: { ready: true, version: ARTEX_VERSION } }; }
+      var s = await F.getDoc(ref('CauHinh', 'khoiTao')); if (s.exists()) LS.set('artex.ready', 1); return { ok: true, data: { ready: s.exists(), version: ARTEX_VERSION } };
     }
     if (q.action === 'auth.salt') { var code = String(p.code || '').trim().toUpperCase(), ok = /^[A-Z0-9][A-Z0-9_-]{1,39}$/.test(code), d = ok ? LS.get('artex.door.' + code) || await door(code) : null; if (d && !LS.get('artex.door.' + code)) doors[code] = d; return { ok: true, data: { salt: d ? d.salt : fakeSalt(code) } }; }
     if (q.action === 'auth.login') return await signIn(p) || { ok: true, data: { token: 'firebase', boot: coreOn(overlay()).rpc('app.boot', {}, '', '').data } };
@@ -4480,7 +4477,7 @@ function artexFirebase(F, A, cfg) {
       }
     } catch (e) {
       if (e.code === 'permission-denied') { console.error(q.action, e); return err('FORBIDDEN', 'Máy chủ từ chối: tài khoản chưa có quyền này, hoặc phiếu đã khóa.'); } if (/popup-(closed|blocked)|cancelled-popup/.test(String(e.code))) return err('AUTH', 'Chưa chọn tài khoản Google. Cho phép cửa sổ bật lên rồi thử lại.');
-      if (/resource-exhausted/.test(String(e.code))) return err('BUSY', 'Firebase đã hết lượt miễn phí trong ngày. Thử lại ngày mai hoặc nâng gói.'); if (/unavailable|network|deadline|offline|Failed to fetch/i.test(String(e.code) + ' ' + String(e.message))) return err('NET', 'Không kết nối được máy chủ (có thể bị tường lửa, proxy hoặc mất mạng). Kiểm tra đường truyền hoặc mở mục "Không đăng nhập được? (Lỗi tường lửa / mạng)".'); console.error(q.action, e); return err('ERROR', 'Hệ thống gặp lỗi khi xử lý. Thử lại; nếu còn lỗi, báo người quản trị.');
+      if (/resource-exhausted/.test(String(e.code))) return err('BUSY', 'Firebase tạm hết hạn mức. Giữ lại số phiếu và thử lại khi hạn mức phục hồi.'); if (/unavailable|network|deadline|offline|Failed to fetch/i.test(String(e.code) + ' ' + String(e.message))) return err('NET', 'Không kết nối được máy chủ (có thể bị tường lửa, proxy hoặc mất mạng). Kiểm tra đường truyền hoặc mở mục "Không đăng nhập được? (Lỗi tường lửa / mạng)".'); console.error(q.action, e); return err('ERROR', 'Hệ thống gặp lỗi khi xử lý. Thử lại; nếu còn lỗi, báo người quản trị.');
     }
   }
   return { api: api, onChange: function (f) { onChange = f; }, debug: function () { return { seed: function (w) { return commit(plan(w)); }, missed: missed, size: Object.keys(cache).map(function (n) { return n + ':' + cache[n].size; }) }; } };
