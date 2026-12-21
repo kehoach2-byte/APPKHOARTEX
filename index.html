@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<!-- ARTEX: bản Firebase 2.7.3-thu-nghiem. Tệp này do công cụ tạo ra. Không viết lại, không rút gọn. -->
+<!-- ARTEX: bản Firebase 2.8-thu-nghiem. Tệp này do công cụ tạo ra. Không viết lại, không rút gọn. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ARTEX Đồng Tháp – Nhập xuất hàng</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
@@ -32,7 +32,7 @@ button[aria-label="Thao tác khác"] svg{stroke-width:3.4}
 .o textarea{min-height:76px;resize:vertical}.o input:disabled,.o select:disabled{background:#ecf2ef;color:var(--mo)}
 .sai input,.sai select,.sai textarea,.sai .doan{border-color:var(--do);background:#fffafa}.loi{color:var(--do);font-size:14px;font-weight:550}.mach{font-size:14px;color:var(--mo)}
 .luoi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 12px}.luoi>*{grid-column:span 6}.luoi>.w3{grid-column:span 3}.luoi>.w2{grid-column:span 2}
-.doan{display:flex;border:1px solid #b7c8c0;border-radius:var(--r);overflow:hidden;background:#fff}.doan button{flex:1;min-height:44px;padding:8px 12px;border:0;background:none;cursor:pointer;font-weight:600;color:var(--mo)}.doan button+button{border-left:1px solid var(--vien)}.doan button[aria-pressed=true]{background:var(--rung);color:#fff}.doan button:disabled{cursor:default}
+.doan{display:flex;border:1px solid #b7c8c0;border-radius:var(--r);overflow:hidden;background:#fff}.doan button{flex:1 0 auto;min-height:44px;padding:8px 10px;border:0;background:none;cursor:pointer;font-weight:600;font-size:14px;color:var(--mo);white-space:nowrap;transition:background-color .15s ease,color .15s ease}.doan button+button{border-left:1px solid var(--vien)}.doan button:hover:not(:disabled):not([aria-pressed=true]){background:#eff6f2;color:var(--rung)}.doan button[aria-pressed=true]{background:var(--rung);color:#fff}.doan button:disabled{cursor:default}
 .goi{position:absolute;z-index:30;top:100%;left:0;right:0;margin-top:4px;background:#fff;border:1px solid var(--la);border-radius:var(--r);max-height:264px;overflow:auto;box-shadow:0 12px 28px rgba(20,63,55,.2)}
 .goi button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;min-height:46px;cursor:pointer;border-bottom:1px solid #ecf2ef}.goi button:hover,.goi button.dang{background:var(--la-nhat)}.goi small{display:block;color:var(--mo);font-size:14px}
 .tick{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--la);flex:none;margin:0}
@@ -83,7 +83,63 @@ dialog{border:0;border-radius:14px;padding:0;width:min(520px,calc(100vw - 24px))
 .kho{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}.kho .p{width:clamp(38px,5vw,62px)}.kho .k{height:clamp(44px,6vw,76px);display:flex;flex-direction:column-reverse;gap:2px}.kho .k i{flex:0 0 23.5%;background:#d7a14e;border-radius:2px}.kho .de{height:6px;background:#8a6229;margin-top:2px}
 /* Mẫu in */
 #in{display:none}.khung-in{background:#dfe6e2;padding:14px;overflow:auto;display:grid;gap:14px;justify-items:center;border-radius:var(--r);max-height:62dvh}
-.to-in td{white-space:pre-line}.to-in{background:#fff;color:#000;font:12pt/1.25 "Times New Roman",Times,serif;width:281mm;padding:2mm}.to-in table{width:100%;border-collapse:collapse;table-layout:fixed}.to-in th,.to-in td{border:1px solid #333;padding:1.2mm 1.5mm;overflow-wrap:anywhere;vertical-align:middle;font-size:12pt}.to-in th{text-align:center;font-weight:700;padding:1mm .6mm;background:#d9ead3;-webkit-print-color-adjust:exact;print-color-adjust:exact}.to-in td{text-align:center}.to-in td.trai{text-align:left}.to-in .dau-in{border:1px solid #333;padding:2mm}.to-in .dau-in>h2{border:1px solid #333;padding:3mm 2mm;align-self:stretch;display:flex;align-items:center;justify-content:center}.to-in .bm{border:1px solid #333;font-size:11pt}.to-in .bm>div{padding:.6mm 1.5mm}.to-in .bm>div+div{border-top:1px solid #333}.to-in tr.trong td{height:6.5mm}.to-in .tg{font-size:13pt;text-align:right;margin-bottom:1mm}.tg-box{gap:8px;align-items:center}.to-in .c{text-align:center}.to-in .dau-in{display:grid;grid-template-columns:1fr 2fr 1fr 34mm;gap:4mm;align-items:center;margin-bottom:2mm}.to-in h2{font-size:17pt;text-align:center;font-weight:700}.to-in h3{font-size:12pt;font-weight:700;text-align:center}.to-in .qr{text-align:center;font-size:11pt;font-weight:700}.to-in .qr img{width:26mm;display:block;margin:0 auto;image-rendering:pixelated}.to-in .meta{display:flex;flex-wrap:wrap;gap:1mm 8mm;margin:1.5mm 0}.to-in .npl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:2mm}.to-in .npl td,.to-in .npl th{padding:.5mm 1.5mm;font-size:11pt}.to-in .ky{display:flex;text-align:center;margin-top:3mm}.to-in .ky>div{flex:1}.to-in .ky i{display:block;font-size:11pt}.to-in .ky b.d{display:block;margin-top:14mm;min-height:1.2em}
+.to-in.npl-bm{width:281mm;padding:2mm 2mm 1.5mm;font:11pt/1.22 "Times New Roman",Times,serif;color:#111;background:#fff}
+.to-in.npl-bm .npl-hd{display:grid;grid-template-columns:36mm 1fr 60mm 28mm;border:1.4px solid #1a241d;background:#fff}
+.to-in.npl-bm .npl-hd>div{border-left:1px solid #1a241d;display:flex;flex-direction:column;justify-content:center}
+.to-in.npl-bm .npl-hd>div:first-child{border-left:0;padding:1.5mm;align-items:center;text-align:center}
+.to-in.npl-bm .npl-hd .npl-logo{height:12.5mm;width:auto;display:block;margin:0 auto;object-fit:contain}
+.to-in.npl-bm .npl-hd .npl-title{padding:2mm 3mm;text-align:center;font-weight:700}
+.to-in.npl-bm .npl-hd .npl-title.out-split{padding:0;justify-content:stretch}
+.to-in.npl-bm .npl-hd .npl-title .npl-co-top{padding:1.5mm 2mm;font-size:12pt;font-weight:700;border-bottom:1px solid #1a241d;letter-spacing:.2px;text-align:center}
+.to-in.npl-bm .npl-hd .npl-title .npl-co-bot{flex:1;display:flex;align-items:center;justify-content:center;padding:2mm;font-size:17pt;font-weight:700;letter-spacing:.3px}
+.to-in.npl-bm .npl-hd .npl-title h2{font-size:15.5pt;line-height:1.28;margin:0;font-weight:700;letter-spacing:.2px}
+.to-in.npl-bm .npl-hd .npl-bm-meta{font-size:9.8pt;line-height:1.25;justify-content:stretch}
+.to-in.npl-bm .npl-hd .npl-bm-meta>div{flex:1;display:flex;align-items:center;padding:.8mm 2mm;border-top:1px solid #1a241d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.to-in.npl-bm .npl-hd .npl-bm-meta>div:first-child{border-top:0}
+.to-in.npl-bm .npl-hd .npl-qr{padding:1mm;align-items:center;text-align:center;font-size:8.6pt;font-weight:700;line-height:1.15}
+.to-in.npl-bm .npl-hd .npl-qr img{width:19mm;height:19mm;display:block;margin:.5mm auto 0;image-rendering:pixelated}
+.to-in.npl-bm .npl-chk{display:flex;align-items:center;gap:6mm;border:1.4px solid #1a241d;border-top:0;padding:1.6mm 2.5mm;font-size:10.5pt;background:#f8fbf7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.to-in.npl-bm .npl-chk-grp{display:flex;align-items:center;gap:7mm;flex:none}
+.to-in.npl-bm .npl-chk-item{display:inline-flex;align-items:center;gap:2mm;font-weight:700;white-space:nowrap}
+.to-in.npl-bm .npl-sq{display:inline-flex;align-items:center;justify-content:center;width:4.6mm;height:4.6mm;border:1.1px solid #1f4e79;background:#fff;font-size:11pt;font-weight:700;line-height:1;color:#0e5f4a;flex:none}
+.to-in.npl-bm .npl-sq.sm{width:4.2mm;height:3.6mm;border:1px solid #222;font-size:9.5pt;color:#111}
+.to-in.npl-bm .npl-tools{display:flex;align-items:flex-start;gap:2mm;margin-left:auto;border-left:1px solid #8fa393;padding-left:3mm;font-size:9.8pt;line-height:1.22}
+.to-in.npl-bm .npl-tools>b{white-space:nowrap}
+.to-in.npl-bm .npl-co{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:1mm 6mm;padding:1.6mm 1mm 1.3mm;font-size:11.2pt}
+.to-in.npl-bm .npl-co .npl-co-main{font-weight:700}
+.to-in.npl-bm .npl-co .npl-co-main span{border-bottom:1px dotted #333;display:inline-block;min-width:85mm;padding:0 1.5mm .2mm}
+.to-in.npl-bm .npl-co .npl-co-sub{display:flex;flex-wrap:wrap;gap:1mm 5mm;font-size:10pt}
+.to-in.npl-bm .npl-tbl{width:100%;border-collapse:collapse;table-layout:fixed;border:1.4px solid #1a241d}
+.to-in.npl-bm .npl-tbl th,.to-in.npl-bm .npl-tbl td{border:1px solid #2c352e;padding:1mm 1.1mm;font-size:10.2pt;vertical-align:middle;overflow-wrap:anywhere;line-height:1.2}
+.to-in.npl-bm .npl-tbl th{background:#d9ead3;color:#0f2618;font-weight:700;text-align:center;padding:1.1mm .7mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.to-in.npl-bm .npl-tbl td{text-align:center;height:7.3mm}
+.to-in.npl-bm .npl-tbl.out td{height:6.6mm;border-top:1px dotted #555;border-bottom:1px dotted #555}
+.to-in.npl-bm .npl-tbl.out tbody tr:first-child td{border-top:1px solid #2c352e}
+.to-in.npl-bm .npl-tbl.out tbody tr.npl-sum td{border-top:1.2px solid #1a241d;border-bottom:1.2px solid #1a241d}
+.to-in.npl-bm .npl-tbl td.trai{text-align:left;padding-left:1.5mm}
+.to-in.npl-bm .npl-tbl td.stt{font-weight:700}
+.to-in.npl-bm .npl-tbl tr.npl-sum td{background:#eef5eb;font-weight:700;height:6.8mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.to-in.npl-bm .npl-note-row{display:flex;justify-content:space-between;align-items:baseline;gap:6mm;padding:1.6mm 1mm 1mm;font-size:10.2pt}
+.to-in.npl-bm .npl-note-row .npl-note{font-weight:700;font-style:italic;flex:1}
+.to-in.npl-bm .npl-note-row .npl-date{white-space:nowrap;font-style:italic;text-align:right}
+.to-in.npl-bm .npl-mat-title{text-align:center;font-weight:700;font-size:11pt;margin:1.8mm 0 .9mm;letter-spacing:.2px}
+.to-in.npl-bm .npl-mat{display:grid;grid-template-columns:1fr 1fr 0.72fr;gap:4mm;align-items:start}
+.to-in.npl-bm .npl-mat table{width:100%;border-collapse:collapse;table-layout:fixed;border:1.2px solid #1a241d}
+.to-in.npl-bm .npl-mat th,.to-in.npl-bm .npl-mat td{border:1px solid #2c352e;padding:.75mm 1.5mm;font-size:9.8pt;vertical-align:middle}
+.to-in.npl-bm .npl-mat th{background:#d9ead3;color:#0f2618;font-weight:700;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.to-in.npl-bm .npl-mat td.c{text-align:center}
+.to-in.npl-bm .npl-mat td.m{font-weight:700;text-align:left}
+.to-in.npl-bm .npl-mat .npl-other{font-size:9.8pt;padding-left:1mm}
+.to-in.npl-bm .npl-mat .npl-other>b{display:block;font-style:italic;margin-bottom:1.2mm}
+.to-in.npl-bm .npl-mat .npl-other>div{display:flex;align-items:baseline;gap:1mm;height:5.8mm;font-weight:700}
+.to-in.npl-bm .npl-mat .npl-other>div span{flex:1;border-bottom:1px dotted #333;font-weight:400;padding-left:1mm;min-height:4mm}
+.to-in.npl-bm .npl-mat-note{font-size:9.4pt;font-style:italic;font-weight:700;margin:1mm 0 .5mm;padding:0 .5mm}
+.to-in.npl-bm .npl-date-right{text-align:right;font-style:italic;font-size:10.4pt;margin:1mm 1mm .8mm}
+.to-in.npl-bm .npl-ky{display:flex;text-align:center;margin-top:1.5mm;font-size:10.6pt}
+.to-in.npl-bm .npl-ky>div{flex:1}
+.to-in.npl-bm .npl-ky i{display:block;font-size:9.6pt;font-style:italic;margin-top:.3mm}
+.to-in.npl-bm .npl-ky b.d{display:block;margin-top:14mm;min-height:1.1em}
+.to-in td{white-space:pre-line}.to-in{background:#fff;color:#000;font:12pt/1.25 "Times New Roman",Times,serif;width:281mm;padding:2mm}.to-in table{width:100%;border-collapse:collapse;table-layout:fixed}.to-in th,.to-in td{border:1px solid #333;padding:1.2mm 1.5mm;overflow-wrap:anywhere;vertical-align:middle;font-size:12pt}.to-in th{text-align:center;font-weight:700;padding:1mm .6mm;background:#d9ead3;-webkit-print-color-adjust:exact;print-color-adjust:exact}.to-in td{text-align:center}.to-in td.trai{text-align:left}.to-in .dau-in{border:1px solid #333;padding:2mm}.to-in .dau-in>h2{border:1px solid #333;padding:3mm 2mm;align-self:stretch;display:flex;align-items:center;justify-content:center}.to-in .bm{border:1px solid #333;font-size:11pt}.to-in .bm>div{padding:.6mm 1.5mm}.to-in .bm>div+div{border-top:1px solid #333}.to-in tr.trong td{height:6.5mm}.to-in .tg{font-size:13pt;text-align:right;margin-bottom:1mm}.chia-xem{max-height:46vh;overflow:auto;border:1px solid var(--vien,#d5ddd8);border-radius:10px;background:#fff;margin:8px 0 12px}.chia-xem img{display:block;width:100%;height:auto}.npl-tab{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:2px}.npl-mode{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px;padding:4px;background:#e6efea;border:1px solid #d4e2db;border-radius:11px}.npl-mode .nut{border:0;background:transparent;min-height:36px;padding:6px 14px;border-radius:8px;font-size:13.5px;color:#27473e;white-space:nowrap;box-shadow:none}.npl-mode .nut:hover{background:rgba(255,255,255,.72);color:#0b3b30}.npl-mode .nut.chinh{background:linear-gradient(135deg,#12a074,#0e7a5a);color:#fff;box-shadow:0 2px 6px -2px rgba(14,122,90,.45)}.npl-mode .nut.xuat-on{background:#b45309;color:#fff;box-shadow:0 2px 6px -2px rgba(180,83,9,.45)}.npl-links{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}.npl-links .nut{min-height:38px;padding:6px 12px;border-radius:9px;font-size:13.5px;border:1px solid #d4e2db;background:#fff;color:#27473e;white-space:nowrap}.npl-links .nut:hover{background:#eef6f2;border-color:#bfd2c9;color:#0b3b30}.npl-quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:#f4f9f6;border:1px solid #dce8e2;border-radius:11px}.npl-quick .nut{min-height:36px;padding:5px 12px;border-radius:8px;font-size:13.5px;background:#fff;border:1px solid #d2e0d9;color:#1d3b32;white-space:nowrap}.npl-quick .nut:hover{background:#e7f2ec;border-color:#b8ccc2}.npl-quick .nut svg{width:16px;height:16px;color:var(--la)}.npl-quick #doc-tep{margin:0 0 0 4px}.npl-quick #doc-tep:empty{display:none}.mot-trang .luoi:not(.nhom-pl) .o>select,.mot-trang .luoi:not(.nhom-pl) .o>input[type=date]{height:44px;min-height:44px}@media(min-width:1000px){.mot-trang .luoi:not(.nhom-pl)>.npl-kind{grid-column:span 2}.mot-trang .luoi:not(.nhom-pl)>.npl-goods{grid-column:span 4}.mot-trang .luoi:not(.nhom-pl)>.npl-op{grid-column:span 3}.mot-trang .luoi:not(.nhom-pl)>.npl-date{grid-column:span 3}}@media(max-width:999px){.luoi>.npl-goods{grid-column:1/-1}}.tg-box{gap:8px;align-items:center}.to-in .c{text-align:center}.to-in .dau-in{display:grid;grid-template-columns:1fr 2fr 1fr 34mm;gap:4mm;align-items:center;margin-bottom:2mm}.to-in h2{font-size:17pt;text-align:center;font-weight:700}.to-in h3{font-size:12pt;font-weight:700;text-align:center}.to-in .qr{text-align:center;font-size:11pt;font-weight:700}.to-in .qr img{width:26mm;display:block;margin:0 auto;image-rendering:pixelated}.to-in .meta{display:flex;flex-wrap:wrap;gap:1mm 8mm;margin:1.5mm 0}.to-in .npl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:2mm}.to-in .npl td,.to-in .npl th{padding:.5mm 1.5mm;font-size:11pt}.to-in .ky{display:flex;text-align:center;margin-top:3mm}.to-in .ky>div{flex:1}.to-in .ky i{display:block;font-size:11pt}.to-in .ky b.d{display:block;margin-top:14mm;min-height:1.2em}
 .ve{background:#fff;color:#000;border:1.5px solid #000;font:12pt/1.4 "Times New Roman",Times,serif;width:190mm;padding:3mm 4mm;break-inside:avoid;margin:0 0 4mm}.ve .cham{flex:1;border-bottom:1px dotted #000;min-width:20mm;margin-left:1mm;font-weight:700}.ve .dong-ve{display:flex;align-items:baseline;gap:4mm;margin:.8mm 0}.ve .dong-ve>span{display:flex;align-items:baseline;flex:1}.ve .dong-ve>span.vua{flex:0 0 auto}.ve .le{display:grid;grid-template-columns:repeat(4,1fr);gap:.5mm 4mm;margin:.5mm 0 .5mm 6mm}.ve .nho-ve{font-size:10pt}.ve .t{display:grid;grid-template-columns:1fr 32mm;text-align:center;align-items:center}.ve strong{font-size:21pt;display:block}.ve aside b{display:block;border:1.5px solid #000;padding:.5mm 1mm;font-size:14pt}.ve img{width:25mm;margin-top:1mm;image-rendering:pixelated}.ve .d{display:flex;justify-content:space-between;gap:5mm;margin:1.5mm 0}
 @page{size:A4 landscape;margin:8mm}@page ngang{size:A4 landscape;margin:8mm}@page doc{size:A4 portrait;margin:10mm}
 @media print{body{background:#fff}body>*:not(#in){display:none!important}#in{display:block}.to-in{page:ngang;break-after:page;padding:0}.to-in:last-child{break-after:auto}.ve{page:doc}}
@@ -111,9 +167,15 @@ dialog{border:0;border-radius:14px;padding:0;width:min(520px,calc(100vw - 24px))
 .chinh-menu button{flex:1 1 0;min-width:92px;max-width:176px;display:grid;justify-items:center;align-content:start;gap:6px;padding:10px 6px 9px;border-radius:12px;color:#e6f2ed;background:#1c5044;font-size:14px;line-height:1.2;text-align:center;min-height:86px}
 .hinh{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#2c6a5b}.hinh svg{width:21px;height:21px;color:#fff}
 .chinh-menu button:hover{background:#276455}.chinh-menu button[aria-current]{background:#fff;color:var(--rung);font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.22)}.chinh-menu button[aria-current] .hinh{background:var(--la)}
-.phu-menu{display:flex;flex-wrap:wrap;gap:6px 12px;background:var(--giay);border-bottom:1px solid var(--vien);padding:8px max(clamp(16px,2.4vw,32px),calc((100vw - 1296px)/2))}.phu-menu:empty{display:none}
-.phu-menu>div{align-items:center;flex-wrap:wrap;gap:2px;background:#f1f6f3;border:1px solid #dbe8e2;border-radius:12px;padding:3px 5px 3px 12px}.nhom{font-size:14px;font-weight:700;color:var(--rung);margin-right:6px;white-space:nowrap}
-.phu-menu button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:4px 10px;border-radius:9px;font-size:14px;color:#2b4a41;white-space:nowrap}.phu-menu .hinh{width:auto;height:auto;background:none}.phu-menu .hinh svg{width:17px;height:17px;color:var(--la)}.phu-menu button:hover{background:#dcebe5}.phu-menu button[aria-current]{background:var(--la);color:#fff}.phu-menu button[aria-current] svg{color:#fff}
+.phu-menu{display:flex;flex-direction:column;background:var(--giay);border-bottom:1px solid #d9e5df;padding:0;box-shadow:0 1px 2px rgba(11,59,48,.04)}.phu-menu:empty{display:none}
+.phu-menu>.phu-dong{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;padding:6px max(clamp(16px,2.4vw,32px),calc((100vw - 1296px)/2))}.phu-menu>.phu-dong+.phu-dong{border-top:1px solid #edf3f0}
+.phu-menu [role=group]{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px;background:none;border:0;border-radius:0;padding:0}.phu-menu [role=group]+[role=group]{margin-left:14px;padding-left:14px;border-left:1px solid #dbe7e1}
+.nhom{font-size:13px;font-weight:700;color:#486960;margin-right:8px;white-space:nowrap;letter-spacing:.01em}.phu-menu [role=group]:first-child>.nhom{min-width:72px}
+.phu-menu button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:5px 10px;border-radius:8px;font-size:13.5px;font-weight:600;color:#2b4a41;white-space:nowrap;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}.phu-menu button:focus-visible{outline:2px solid var(--la);outline-offset:1px}
+.phu-menu .hinh{width:auto;height:auto;background:none;box-shadow:none}.phu-menu .hinh svg{width:16px;height:16px;color:#178464;transition:color .15s ease}
+.phu-menu button:hover{background:#eaf4ef;color:#0b3b30}.phu-menu button:hover .hinh svg{color:#0e6e51}
+.phu-menu button[aria-current]{background:linear-gradient(135deg,#12a074,#0e7a5a);color:#fff;box-shadow:0 2px 6px -2px rgba(14,122,90,.45)}.phu-menu button[aria-current] svg,.phu-menu button[aria-current]:hover .hinh svg{color:#fff}
+@media(max-width:1120px){.phu-menu>.phu-dong{gap:4px 16px}.phu-menu [role=group]+[role=group]{margin-left:0;padding-left:0;border-left:0}.phu-menu [role=group]>.nhom{min-width:72px}}
 .o-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.so-the{display:grid;align-content:start;gap:2px;text-align:left;background:var(--giay);border:1px solid var(--vien);border-left:4px solid #7d9389;border-radius:12px;padding:11px 15px 12px}.so-the span{font-size:14px;font-weight:600;color:var(--mo)}.so-the b{font-size:26px;line-height:1.15;font-weight:700}.so-the small{font-size:13px;color:var(--mo)}
 .so-the.la{border-color:#a9e3cb;border-left-color:#0f9d6b;background:#f0fcf6}.so-the.la b,.so-the.la span{color:#0a5c40}.so-the.vang{border-color:#f3dc9b;border-left-color:#d99a08;background:#fffbec}.so-the.vang b,.so-the.vang span{color:#7d4c06}.so-the.do{border-color:#f4c2c0;border-left-color:#cf2f2b;background:#fff4f4}.so-the.do b,.so-the.do span{color:#a11c19}.so-the.tim,.so-the.xanh-d{border-color:#bfd8ce;border-left-color:var(--la)}.so-the.tim b,.so-the.xanh-d b{color:var(--rung)}
 .bia{background:var(--giay);border:1px solid var(--vien);border-top:5px solid var(--la);border-radius:16px;padding:20px 22px;display:grid;gap:18px;box-shadow:0 2px 10px rgba(30,45,80,.05)}
@@ -187,8 +249,7 @@ button,a,input,select,textarea,label,summary,[role=link]{touch-action:manipulati
 .chinh-menu>div>button:nth-child(6n+5) .hinh{background:#f43f5e}
 .chinh-menu>div>button:nth-child(6n) .hinh{background:#06b6d4}
 .chinh-menu button[aria-current]{box-shadow:0 8px 20px -6px rgba(0,0,0,.4)}
-.phu-menu>div{background:#f4f9f6}
-.phu-menu button[aria-current]{background:linear-gradient(135deg,#12a074,#0e7a5a);box-shadow:0 4px 12px -6px rgba(14,122,90,.8)}
+.phu-menu button[aria-current]{background:linear-gradient(135deg,#12a074,#0e7a5a);box-shadow:0 2px 6px -2px rgba(14,122,90,.45)}
 /* Khung nội dung */
 .phan{border-radius:16px;border-color:#dbe8e1;box-shadow:var(--bong)}
 .phan>h2{display:flex;align-items:center;gap:10px}
@@ -262,7 +323,7 @@ dialog{border-radius:18px}
  * PHẦN 1. NGHIỆP VỤ (không phụ thuộc Google, dùng chung cho bản thử)
  * Mọi lệnh đi qua một cửa: core.rpc(lệnh, dữ liệu, mã phiên, mã yêu cầu)
  * ============================================================ */
-var ARTEX_VERSION = '2.7.3-thu-nghiem';
+var ARTEX_VERSION = '2.8-thu-nghiem';
 
 var ARTEX_FEATURES = [
   ['receipt', 'Phiếu nhập – xuất hàng thô'], ['qc', 'Phiếu QC (hàng thô, khung sắt)'], ['frame', 'Khung sắt CH'], ['npl', 'NPL + khung sắt ADT'],
@@ -286,9 +347,10 @@ var ARTEX_TYPES = {
   // Lịch xuất của Cung ứng: cùng cơ chế phiếu, kho đọc trực tiếp từ đây
   supply: { table: 'LichXuat', name: 'Lịch', prefix: { 'Xuất': 'LX-' }, max: 100, kinds: ['Xuất'] }
 };
+var ARTEX_NPL_OPS = { 'Nhập': ['Nhập nhà cung cấp', 'Nhập tổ đan trả lại', 'Nhập hàng thô từ tổ', 'Nhập khác (kiểm kê, điều chỉnh)'], 'Xuất': ['Xuất tổ đan', 'Xuất trả nhà cung cấp', 'Xuất khác'] };
 var ARTEX_CATALOGS = {
-  teams: 'Tổ sản xuất', skus: 'Mã hàng', frames: 'Mã khung sắt', materials: 'Vật tư NPL', suppliers: 'Nhà cung cấp',
-  drivers: 'Tài xế, biển số', contracts: 'Hợp đồng', fixers: 'Người, cơ sở sửa khoán', fixPrices: 'Giá sửa khoán'
+  teams: 'Tổ sản xuất', skus: 'Mã hàng đan', frames: 'Mã khung sắt', materials: 'Vật tư NPL', packs: 'Mã bao bì', suppliers: 'Nhà cung cấp',
+  drivers: 'Tài xế / biển số xe', contracts: 'Hợp đồng', fixers: 'Người, cơ sở sửa khoán', fixPrices: 'Giá sửa khoán'
 };
 var ARTEX_TABLES = ['TaiKhoan', 'Phien', 'DanhMuc', 'Phieu', 'PhieuQC', 'KhungSat', 'PhieuNPL', 'XuatTam', 'LichXuat', 'ChuKy', 'HangCho', 'SuaKhoan', 'NguonLoai', 'KySua', 'NhatKy', 'BoDem'];
 
@@ -483,7 +545,7 @@ function artexCore(env) {
     notes: 'Ghi chú', sku: 'Mã hàng', desc: 'Mô tả', unit: 'ĐVT', qty: 'Số lượng', contract: 'Hợp đồng', pi: 'PI', good: 'Đạt', bad: 'Loại',
     repair: 'Sửa', reason: 'Nguyên nhân', stack: 'Cách xếp', goodPallet: 'Pallet đạt', badPallet: 'Pallet loại', contractQty: 'SL hợp đồng',
     deadline: 'Hạn đan', actualQty: 'Thực xuất', time: 'Giờ', batch: 'Đợt', department: 'Bộ phận', supervisor: 'Phụ trách', requester: 'Người đề nghị',
-    sender: 'Người giao', receiver: 'Người nhận', code: 'Mã cân', photo: 'Ảnh cân', goods: 'Nhóm hàng', sourceNo: 'Phiếu nguồn', weight: 'Trọng lượng', dim: 'Kích thước', warehouse: 'Mã kho', subunit: 'ĐVT phụ',
+    sender: 'Người giao', receiver: 'Người nhận', code: 'Mã cân', photo: 'Ảnh cân', goods: 'Nhóm hàng', group: 'Nhóm hàng', op: 'Loại nghiệp vụ', sourceNo: 'Phiếu nguồn', weight: 'Trọng lượng', dim: 'Kích thước', warehouse: 'Mã kho', subunit: 'ĐVT phụ',
     po: 'PO', billDate: 'Ngày nhập bảng kê', planDate: 'Ngày nhận lịch', qc: 'Kết quả QC', qcAllow: 'Cho phép mở QC', ratio: 'Tỷ lệ', subqty: 'SL phụ', sundayDate: 'Ngày thực đi', person: 'Người lập', materials: 'Nguyên phụ liệu', other: 'NPL khác', out: 'Phiếu xuất', scales: 'Cân', lines: 'Dòng', loose: 'Lẻ chiếc', looseNames: 'Tên lẻ chiếc', queueNo: 'Theo lịch', closed: 'Kết thúc'
   };
   var SKIP = { scans: 1, qc: 1, qcAllow: 1, version: 1, updatedAt: 1, updatedBy: 1, rids: 1, prints: 1, events: 1, createdAt: 1, ownerId: 1, ownerName: 1, id: 1, no: 1, teamCode: 1, sunday: 1, released: 1, deletedAt: 1, sourceId: 1, queueId: 1, queueSrc: 1, claims: 1, sig: 1, before: 1 };
@@ -640,7 +702,11 @@ function artexCore(env) {
     }
     if (type === 'temp') { d.contract = text(src.contract, 100, 'contract', 'Hợp đồng'); d.reason = text(src.reason, 500, 'reason', 'Lý do xuất'); }
     if (type === 'npl') {
-      d.goods = src.goods === 'raw' ? 'raw' : ''; // '' = NPL, khung sắt ADT; 'raw' = hàng thô ADT
+      d.goods = src.goods === 'raw' ? 'raw' : ''; // '' = NPL, khung sắt, bao bì; 'raw' = hàng thô
+      d.group = d.goods === 'raw' ? 'raw' : ['npl', 'frame', 'pack'].indexOf(src.group) >= 0 ? src.group : ''; // Nhóm hàng: NPL, khung sắt, bao bì, hàng thô
+      d.op = ARTEX_NPL_OPS[d.kind].indexOf(src.op) >= 0 ? src.op : ''; // Loại nghiệp vụ
+      if (/nhà cung cấp/.test(d.op)) { d.supplier = d.teamName; d.teamCode = ''; if (!d.supplier) bad('teamName', 'Nhập tên nhà cung cấp.'); } else d.supplier = '';
+      d.pi = text(src.pi, 100, 'pi', 'PI chung'); d.contract = text(src.contract, 100, 'contract', 'Hợp đồng chung');
       d.billDate = src.billDate ? validDate(src.billDate, 'billDate') : ''; d.planDate = src.planDate ? validDate(src.planDate, 'planDate') : '';
     }
     if (type === 'frame' || type === 'npl') {
@@ -664,6 +730,7 @@ function artexCore(env) {
     if (!rows.length) bad('lines', 'Thêm ít nhất một dòng hàng.');
     if (rows.length > T.max) bad('lines', 'Mỗi phiếu tối đa ' + T.max + ' dòng.');
     d.lines = rows.map(function (r, i) { return cleanLine(type, d.kind, r, i, d.goods); });
+    if (type === 'npl') d.lines.forEach(function (l) { if (!l.pi && d.pi) l.pi = d.pi; if (!l.contract && d.contract) l.contract = d.contract; }); // PI, hợp đồng chung điền vào dòng còn trống
     if (!d.queueId) d.lines.forEach(function (l) { delete l.ref; });
     return d;
   }
@@ -1122,7 +1189,7 @@ function artexCore(env) {
     need(u, 'npl'); var m = {}, fr = {}, mt = {}; store.all('DanhMuc').forEach(function (c) { if (c.deletedAt) return; if (c.kind === 'frames') fr[c.code] = c; if (c.kind === 'materials') mt[c.code] = c; });
     store.all('PhieuNPL').forEach(function (d) {
       if (d.deletedAt || p.to && d.date > p.to) return; d.lines.forEach(function (l) {
-        var k = artexSkuKey(l.sku || l.desc), raw = d.goods === 'raw', key = (raw ? 'raw|' : '') + k + '|' + artexPlain(l.unit), o = m[key] || (m[key] = { sku: l.sku, desc: l.desc, unit: l.unit, group: raw ? 'raw' : fr[k] ? 'frame' : 'npl', qtyIn: 0, qtyOut: 0, wait: 0, last: '' });
+        var k = artexSkuKey(l.sku || l.desc), raw = d.goods === 'raw', key = (raw ? 'raw|' : '') + k + '|' + artexPlain(l.unit), o = m[key] || (m[key] = { sku: l.sku, desc: l.desc, unit: l.unit, group: raw ? 'raw' : d.group === 'pack' ? 'pack' : d.group === 'frame' || fr[k] ? 'frame' : 'npl', qtyIn: 0, qtyOut: 0, wait: 0, last: '' });
         if (d.kind === 'Nhập') o.qtyIn += l.qty || 0; else if (l.actualQty == null) o.wait += l.qty || 0; else o.qtyOut += l.actualQty; if (d.date > o.last) o.last = d.date;
       });
     });
@@ -1409,7 +1476,7 @@ function artexCore(env) {
   /* ---------- Danh mục ---------- */
   function catItem(kind, src) {
     if (!ARTEX_CATALOGS.hasOwnProperty(kind)) fail('INVALID', 'Danh mục không hợp lệ.');
-    var upper = kind === 'skus' || kind === 'frames' || kind === 'materials', c = { kind: kind, code: upper ? artexSkuKey(src.code) : text(src.code, 200, 'code', 'Mã'), name: text(src.name, 1000, 'name', 'Tên'), deletedAt: 0 };
+    var upper = kind === 'skus' || kind === 'frames' || kind === 'materials' || kind === 'packs', c = { kind: kind, code: upper ? artexSkuKey(src.code) : text(src.code, 200, 'code', 'Mã'), name: text(src.name, 1000, 'name', 'Tên'), deletedAt: 0 };
     if (!c.code) bad('code', 'Nhập mã hoặc tên.');
     if (upper) {
       c.descs = list(src.descs && src.descs.length ? src.descs : [c.name]).map(function (x) { return text(x, 1000, 'name', 'Mô tả'); }).filter(Boolean).slice(0, 20);
@@ -1637,7 +1704,7 @@ var ICON = {
   cot: 'M4 20h16M7 20v-7M12 20V5M17 20v-11', nha: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', phieu: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7M14 3v5h5', qc: 'M5 4h14v16H5zM8 12l3 3 5-6', quet: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16',
   khung: 'M4 4h16v16H4zM4 12h16M12 4v16', tam: 'M3 7h11v10H3zM14 10h4l3 3v4h-7M7 19.5h.01M17 19.5h.01', muc: 'M4 6h16M4 12h16M4 18h10', su: 'M12 7v5l3 2M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4',
   nguoi: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 4-6 8-6s7 1 8 6', luu: 'M5 4h11l3 3v13H5zM8 4v5h7M8 20v-6h8v6', them: 'M12 5v14M5 12h14', cham: 'M5 12h.01M12 12h.01M19 12h.01', ve: 'M15 5l-7 7 7 7',
-  tai: 'M12 16V4M7 9l5-5 5 5M4 20h16', chiase: 'M18 8a3 3 0 1 0-3-3l-6 3.5a3 3 0 1 0 0 7l6 3.5a3 3 0 1 0 1-2.2L10 13.3a3 3 0 0 0 0-2.6L16 7.2A3 3 0 0 0 18 8z', xoa: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',  xuong: 'M6 9l6 6 6-6', in: 'M7 9V4h10v5M5 9h14v8h-3v3H8v-3H5z'
+  tai: 'M12 16V4M7 9l5-5 5 5M4 20h16', taive: 'M12 4v12M7 11l5 5 5-5M4 20h16', chiase: 'M18 8a3 3 0 1 0-3-3l-6 3.5a3 3 0 1 0 0 7l6 3.5a3 3 0 1 0 1-2.2L10 13.3a3 3 0 0 0 0-2.6L16 7.2A3 3 0 0 0 18 8z', xoa: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',  xuong: 'M6 9l6 6 6-6', in: 'M7 9V4h10v5M5 9h14v8h-3v3H8v-3H5z'
 };
 function icon(n) {
   var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
@@ -1670,7 +1737,7 @@ var TYPE = {
   receipt: { name: 'Nhập xuất hàng thô CH', short: 'phiếu nhập – xuất', icon: 'phieu', loai: function (d) { return d.kind === 'Xuất' ? 'xuat' : 'nhap'; } },
   qc: { name: 'QC nhập / xuất', short: 'phiếu QC', icon: 'qc', loai: function () { return 'qc'; } },
   frame: { name: 'Khung sắt CH', short: 'phiếu khung sắt CH', icon: 'khung', loai: function () { return 'khungsat'; } },
-  npl: { name: 'Nhập Xuất Hàng Thô - NPL - Khung Sắt ADT', short: 'phiếu NPL + khung sắt ADT', icon: 'kho', loai: function () { return 'npl'; } },
+  npl: { name: 'Xuất Nhập Hàng thô - NPL - Khung sắt - Bao bì ADT', short: 'phiếu NPL + khung sắt ADT', icon: 'kho', loai: function () { return 'npl'; } },
   temp: { name: 'Xuất tạm khung sắt', short: 'phiếu xuất tạm', icon: 'tam', loai: function () { return 'xuattam'; } }
 };
 var MATERIAL = { 'Nhập': ['Lục bình', 'Bim', 'Dây đay', 'Sông buông', 'Băng keo', 'Quay gỗ', 'Ống nhựa', 'Cõi'], 'Xuất': ['Lục bình', 'Bìa', 'Dây đay', 'Súng bắn', 'Băng keo', 'Quay gỗ', 'Ống nhựa', 'Còi'], KhungSat: ['Lục bình', 'Bìm', 'Dây đay', 'Sóng buông', 'Băng keo', 'Quay gỗ', 'Ống nhựa', 'Cói'] };
@@ -1821,6 +1888,28 @@ function searchBox(val, ph, onChange, qr) {
   var t;
   return h('input', { type: 'search', value: val || '', placeholder: ph || null, oninput: function () { var v = this.value; if (qr) { var m = /[?&]phieu=([^&\s]+)/.exec(v); if (m) v = this.value = decodeURIComponent(m[1]); } clearTimeout(t); t = setTimeout(function () { onChange(v); }, 300); } });
 }
+/** Thanh chức năng của phân hệ Xuất Nhập Hàng Thô – NPL – Khung sắt – Bao bì, như app cũ */
+function nplTabs(D, old) {
+  var on = function (k, g) { return !old && D.kind === k && (!g || D.group === g || (g === 'npl' && D.group !== 'frame')); };
+  var to = function (k, g) { return function () { if (g) { keep('artex.group.npl', g); keep('artex.goods.npl', g === 'raw' ? 'raw' : ''); } return go('form/npl/new/' + k); }; };
+  var imp = btn('+ Nhập hàng', to('Nhập'), on('Nhập') ? 'chinh' : ''); imp.title = 'Nhập NPL – Khung sắt – Bao bì – Hàng thô';
+  return h('div.npl-tab', {},
+    h('div.npl-mode', { role: 'group', 'aria-label': 'Chế độ phiếu' }, imp, btn('– Xuất NPL', to('Xuất', 'npl'), on('Xuất', 'npl') ? 'xuat-on' : ''), btn('Xuất khung sắt', to('Xuất', 'frame'), on('Xuất', 'frame') ? 'xuat-on' : '')),
+    h('div.npl-links', {}, plain('Bảng kê nhập – xuất', function () { return go('list/npl'); }), plain('Tìm / Quét QR', function () { return go('scan'); }), can('history') ? plain('Lịch sử sửa / xóa', function () { return go('history'); }) : null, plain('Tồn kho', function () { return go('tonkho'); })));
+}
+/** Thêm nhanh nhà cung cấp hoặc tài xế / biển số vào danh mục dùng chung, rồi điền luôn vào phiếu */
+function quickAdd(kind, input, plateIn) {
+  return modal(function (close) {
+    var a = h('input', { value: input.value || '' }), b = h('input', { value: plateIn ? plateIn.value : '' }), er = h('p.loi', { role: 'alert' });
+    return [h('h2', {}, kind === 'drivers' ? 'Thêm tài xế / biển số xe' : 'Thêm nhà cung cấp'), field(kind === 'drivers' ? 'Tên tài xế' : 'Tên nhà cung cấp', a), kind === 'drivers' ? field('Biển số xe', b) : null, er,
+      h('div.ch', {}, plain('Hủy', function () { close(null); }), btn('Lưu vào danh mục', async function () {
+        var n = a.value.trim(), p = b.value.trim().toUpperCase(); if (!n) { er.textContent = 'Nhập tên.'; return; }
+        var it = kind === 'drivers' ? { code: n, name: p } : { code: n, name: n }; await call('catalog.save', { kind: kind, items: [it] });
+        S.cat[kind] = (S.cat[kind] || []).filter(function (x) { return x.code !== n; }).concat([it]); input.value = n; input.dispatchEvent(new Event('input', { bubbles: true }));
+        if (plateIn && p) { plateIn.value = p; plateIn.dispatchEvent(new Event('input', { bubbles: true })); } toast('Đã thêm ' + n + ' vào danh mục.'); close(true);
+      }, 'chinh'))];
+  });
+}
 function wireDriver(drvIn, plateIn, doc, onTouch) {
   var auto = '';
   combo(drvIn, function () { return (S.cat.drivers || []).map(function (x) { return { v: x.code, s: x.name }; }); }, function (x) { if (x.s && (!plateIn.value || plateIn.value === auto)) { plateIn.value = auto = doc.plate = x.s; onTouch(); } }, 'driver');
@@ -1872,9 +1961,11 @@ function moduleOf(cur) { var t = cur.indexOf('list/') === 0 ? cur.slice(5) : '';
 function menuItems() {
   return [['', [['home', 'Trang chủ', 'nha'], ['scan', 'Quét QR', 'quet'], can('supply') && ['supply', 'Lịch Cung ứng', 'lich'], canQueue() && ['queue', 'Lịch chờ xuất', 'lich'], can('qc') && ['qcquet', 'QC quét thẻ pallet', 'quet']].filter(Boolean)],
     ['Phiếu', types().filter(function (t) { return t !== 'temp' || !can('frame'); }).map(function (t) { return ['list/' + t, TYPE[t].name, TYPE[t].icon]; })], // Xuất tạm nằm trong Khung sắt CH
-    ['Theo dõi', types().length ? [['baocao', 'Báo cáo & xếp hạng', 'cot'], can('npl') && ['tonkho', 'Tồn kho NPL', 'kho'], ['phathanh', 'Phát hành phiếu', 'qc'], ['lichsuin', 'Lịch sử in phiếu', 'in'], types().some(function (t) { return t !== 'temp'; }) && ['xuatphieu', 'Xuất phiếu nhập ERP', 'luu']].filter(Boolean) : []],
+    ['Theo dõi', [types().length && ['phathanh', 'Phát hành phiếu', 'qc'], types().length && ['baocao', 'Báo cáo & xếp hạng', 'cot'], can('npl') && ['tonkho', 'Tồn kho NPL – Khung sắt – Bao bì', 'kho'],
+      types().length && ['lichsuin', 'Lịch sử in phiếu', 'in'], types().some(function (t) { return t !== 'temp'; }) && ['xuatphieu', 'Xuất phiếu đã phát hành', 'luu']].filter(Boolean)],
     ['Hàng loại', can('fix') ? [['loai', 'Xử lý hàng loại', 'sua'], ['quyettoan', 'Quyết toán sửa khoán', 'tien']] : []],
-    ['Quản lý', [(can('catalog') || can('fixPrice')) && ['catalog', 'Danh mục', 'muc'], can('history') && ['history', 'Lịch sử thay đổi', 'su'], boss() && ['users', 'Tài khoản', 'nguoi'], boss() && !FB && ['link', 'Kết nối app khác', 'noi'], can('backup') && ['data', 'Sao lưu dữ liệu', 'luu']].filter(Boolean)],
+    ['Quản lý', [(can('catalog') || can('fixPrice')) && ['catalog', 'Danh mục dùng chung', 'muc'], can('catalog') && ['catalog/teams', 'Tổ sản xuất', 'nguoi'], boss() && ['users', 'Tài khoản', 'nguoi'],
+      can('history') && ['history', 'Lịch sử thay đổi', 'su'], can('backup') && ['data', 'Sao lưu & CSV', 'luu'], boss() && !FB && ['link', 'Kết nối app khác', 'noi']].filter(Boolean)],
     ['Đang đăng nhập', [['me', S.user.name, 'nguoi']]]].filter(function (g) { return g[1].length; });
 }
 function shell(node) {
@@ -1882,9 +1973,12 @@ function shell(node) {
   var listCur = cur.indexOf('list/') === 0;
   var mb = function (id, t, ic, on) { return h('button', { type: 'button', 'aria-current': on ? 'page' : null, onclick: function () { go(id); } }, icon(ic), t); };
   var ph = moduleOf(cur), M = menuItems(), tab = function (m) { return h('button', { type: 'button', 'aria-current': cur === m[0] ? 'page' : null, onclick: function () { go(m[0]); } }, h('span.hinh', {}, icon(m[2])), h('span', {}, m[1])); }, me = M.pop()[1][0];
+  var subG = M.filter(function (g) { return g[0] !== '' && g[0] !== 'Phiếu'; });
+  var subR1 = subG.filter(function (g) { return g[0] === 'Theo dõi'; }), subR2 = subG.filter(function (g) { return g[0] !== 'Theo dõi'; });
+  var drawGrp = function (g) { return h('div', { role: 'group', 'aria-label': g[0] }, h('span.nhom', {}, g[0]), g[1].map(tab)); };
   $('#app').replaceChildren(DEMO ? h('div.mang', {}, DEMO.note) : '', h('header.dinh', {},
     h('div.dinh-trong', {}, h('button.ten', { type: 'button', onclick: function () { go('home'); } }, icon('kho'), 'ARTEX Đồng Tháp'), ph ? h('span.huy', {}, ph[1]) : null, h('span.phai'), h('span.ngay-dinh', {}, new Date(today() + 'T12:00:00').toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' })), h('span#dong-bo.vien-tt' + (S.off ? '.mat' : ''), { role: 'status' }, S.off ? 'Mất kết nối' : 'Đã đồng bộ'), h('button.vien-toi', { type: 'button', 'aria-current': cur === 'me' ? 'page' : null, onclick: function () { go('me'); } }, icon('nguoi'), me[1]))),
-    h('nav.menu', { 'aria-label': 'Menu chính' }, h('div.chinh-menu', {}, M.slice(0, 2).map(function (g) { return g[0] === '' || g[0] === 'Phiếu' ? h('div', { role: 'group', 'aria-label': g[0] || 'Chung' }, g[1].map(tab)) : null; })), h('div.phu-menu', {}, M.filter(function (g) { return g[0] !== '' && g[0] !== 'Phiếu'; }).map(function (g) { return h('div', { role: 'group', 'aria-label': g[0] }, h('span.nhom', {}, g[0]), g[1].map(tab)); }))),
+    h('nav.menu', { 'aria-label': 'Menu chính' }, h('div.chinh-menu', {}, M.slice(0, 2).map(function (g) { return g[0] === '' || g[0] === 'Phiếu' ? h('div', { role: 'group', 'aria-label': g[0] || 'Chung' }, g[1].map(tab)) : null; })), h('div.phu-menu', {}, [subR1.length ? h('div.phu-dong', {}, subR1.map(drawGrp)) : null, subR2.length ? h('div.phu-dong', {}, subR2.map(drawGrp)) : null].filter(Boolean))),
     h('div.khung', {},
     h('main.trang', { id: 'trang' }, node)),
     h('nav.day', { 'aria-label': 'Menu nhanh' }, mb('home', 'Trang chủ', 'nha', cur === 'home'), cu ? mb('supply', 'Lịch xuất', 'lich', cur === 'supply') : fx ? mb('loai', 'Hàng loại', 'sua', cur === 'loai') : first ? mb(listCur ? cur : 'list/' + first, 'Danh sách', 'phieu', listCur) : h('span'),
@@ -2859,18 +2953,18 @@ function listBox(type) {
   return { node: node, load: load, kind: function (k) { f.kind = k; f.page = 1; kindSel.value = k; sel.clear(); load(); } };
 }
 
-/* ---------- Tồn kho NPL + khung sắt ADT ---------- */
+/* ---------- Tồn kho NPL – Khung sắt – Bao bì ---------- */
 VIEW.tonkho = async function () {
   if (!can('npl')) return go('home'); var q = '', group = '', only = '', to = '', all = [], box = h('div', {}, skel(6)), sum = h('p', { role: 'status' });
   var rows = function () { var w = artexPlain(q).trim().split(/\s+/).filter(Boolean); return all.filter(function (r) { var t = artexPlain(r.sku + ' ' + r.desc); return (!group || r.group === group) && (!only || (only === 'minus' ? r.stock < 0 : r.stock > 0)) && w.every(function (x) { return t.indexOf(x) >= 0; }); }); };
   function draw() {
     var R = rows(), H = ['Mã', 'Mô tả', 'Nhóm', 'ĐVT', 'Tổng nhập', 'Thực xuất', 'Tồn kho', 'Chờ xuất', 'Phiếu gần nhất'];
-    box.replaceChildren(R.length ? h('div.cuon', {}, h('table.bang.xem-dong', {}, h('thead', {}, h('tr', {}, H.map(function (t, i) { return h('th' + (i > 3 && i < 8 ? '.n' : ''), {}, t); }))), h('tbody', {}, R.slice(0, 500).map(function (r) { return h('tr', {}, [h('b', {}, r.sku || '—'), r.desc, r.group === 'frame' ? 'Khung sắt' : r.group === 'raw' ? 'Hàng thô ADT' : 'Vật tư', r.unit, num(r.qtyIn), num(r.qtyOut), h('b', { style: r.stock < 0 ? 'color:var(--do)' : '' }, num(r.stock)), r.wait ? num(r.wait) : '', vnDate(r.last)].map(function (v, i) { return h('td' + (i > 3 && i < 8 ? '.n' : i < 2 ? '.ca' : ''), { 'data-l': H[i] }, v); })); })))) : h('div.ds', {}, empty(all.length ? 'Không có mã khớp bộ lọc.' : 'Chưa có phiếu nhập, xuất NPL nào.')), R.length > 500 ? h('p.mo', {}, 'Đang hiện 500 mã đầu. Gõ tìm kiếm hoặc xuất Excel để xem đủ.') : '');
+    box.replaceChildren(R.length ? h('div.cuon', {}, h('table.bang.xem-dong', {}, h('thead', {}, h('tr', {}, H.map(function (t, i) { return h('th' + (i > 3 && i < 8 ? '.n' : ''), {}, t); }))), h('tbody', {}, R.slice(0, 500).map(function (r) { return h('tr', {}, [h('b', {}, r.sku || '—'), r.desc, r.group === 'frame' ? 'Khung sắt' : r.group === 'raw' ? 'Hàng thô' : r.group === 'pack' ? 'Bao bì' : 'NPL', r.unit, num(r.qtyIn), num(r.qtyOut), h('b', { style: r.stock < 0 ? 'color:var(--do)' : '' }, num(r.stock)), r.wait ? num(r.wait) : '', vnDate(r.last)].map(function (v, i) { return h('td' + (i > 3 && i < 8 ? '.n' : i < 2 ? '.ca' : ''), { 'data-l': H[i] }, v); })); })))) : h('div.ds', {}, empty(all.length ? 'Không có mã khớp bộ lọc.' : 'Chưa có phiếu nhập, xuất NPL nào.')), R.length > 500 ? h('p.mo', {}, 'Đang hiện 500 mã đầu. Gõ tìm kiếm hoặc xuất Excel để xem đủ.') : '');
   }
   async function load() { var r = await call('npl.stock', { to: to }); all = r.items; sum.replaceChildren(stats([['Tổng số mã', all.length], ['Còn hàng', all.filter(function (x) { return x.stock > 0; }).length, 'la'], ['Hết hàng', all.filter(function (x) { return x.stock === 0; }).length, 'vang'], ['Tồn âm', r.minus, 'do', r.minus ? 'Thiếu phiếu nhập hoặc tồn đầu kỳ' : '']])); draw(); }
   var sel = function (o, set) { return h('select', { onchange: function () { set(this.value); draw(); } }, o.map(function (x) { return h('option', { value: x[0] }, x[1]); })); };
-  shell(h('div.cot', { style: 'gap:14px' }, head('Tồn kho NPL + khung sắt ADT', h('span.phai'), btn('Xuất Excel', async function () { var R = rows(); if (!R.length) throw new Error('Không có mã để xuất.'); await lib(); download('ARTEX_Ton_kho_NPL_' + (to || today()) + '.xlsx', await xlsx([['Mã', 'Mô tả', 'Nhóm', 'ĐVT', 'Tổng nhập', 'Thực xuất', 'Tồn kho', 'Chờ xuất', 'Phiếu gần nhất']].concat(R.map(function (r) { return [r.sku, r.desc, r.group === 'frame' ? 'Khung sắt' : r.group === 'raw' ? 'Hàng thô ADT' : 'Vật tư', r.unit, r.qtyIn, r.qtyOut, r.stock, r.wait || '', vnDate(r.last)]; })))); }, 'excel', 'phieu'), btn('Nhập – xuất NPL', function () { return go('list/npl'); }, '', 'kho')),
-    h('p.mo', {}, 'Tồn = tổng nhập trừ thực xuất của các phiếu đang dùng. Tồn đầu kỳ: lập một phiếu Nhập ghi chú "Tồn đầu kỳ".'), h('div.ks-loc', {}, field('Tìm mã, mô tả', h('input', { type: 'search', oninput: function () { q = this.value; draw(); } })), field('Nhóm', sel([['', 'Tất cả'], ['npl', 'Vật tư'], ['frame', 'Khung sắt'], ['raw', 'Hàng thô ADT']], function (v) { group = v; })), field('Lọc tồn', sel([['', 'Tất cả'], ['plus', 'Còn hàng'], ['minus', 'Tồn âm']], function (v) { only = v; })), field('Tính đến ngày', h('input', { type: 'date', onchange: function () { to = this.value; load().catch(function (e) { toast(e.message, true); }); } }))), sum, box)); S.refresh = function () { load().catch(function () { }); }; await load();
+  shell(h('div.cot', { style: 'gap:14px' }, head('Tồn kho NPL – Khung sắt – Bao bì', h('span.phai'), btn('Xuất Excel', async function () { var R = rows(); if (!R.length) throw new Error('Không có mã để xuất.'); await lib(); download('ARTEX_Ton_kho_NPL_' + (to || today()) + '.xlsx', await xlsx([['Mã', 'Mô tả', 'Nhóm', 'ĐVT', 'Tổng nhập', 'Thực xuất', 'Tồn kho', 'Chờ xuất', 'Phiếu gần nhất']].concat(R.map(function (r) { return [r.sku, r.desc, r.group === 'frame' ? 'Khung sắt' : r.group === 'raw' ? 'Hàng thô' : r.group === 'pack' ? 'Bao bì' : 'NPL', r.unit, r.qtyIn, r.qtyOut, r.stock, r.wait || '', vnDate(r.last)]; })))); }, 'excel', 'phieu'), btn('Nhập – xuất NPL', function () { return go('list/npl'); }, '', 'kho')),
+    h('p.mo', {}, 'Tồn = tổng nhập trừ thực xuất của các phiếu đang dùng. Tồn đầu kỳ: lập một phiếu Nhập ghi chú "Tồn đầu kỳ".'), h('div.ks-loc', {}, field('Tìm mã, mô tả', h('input', { type: 'search', oninput: function () { q = this.value; draw(); } })), field('Nhóm', sel([['', 'Tất cả'], ['npl', 'NPL'], ['frame', 'Khung sắt'], ['pack', 'Bao bì'], ['raw', 'Hàng thô']], function (v) { group = v; })), field('Lọc tồn', sel([['', 'Tất cả'], ['plus', 'Còn hàng'], ['minus', 'Tồn âm']], function (v) { only = v; })), field('Tính đến ngày', h('input', { type: 'date', onchange: function () { to = this.value; load().catch(function (e) { toast(e.message, true); }); } }))), sum, box)); S.refresh = function () { load().catch(function () { }); }; await load();
 };
 
 /* ---------- Phát hành phiếu và Lịch sử in: một danh sách cho mọi phân hệ ---------- */
@@ -2996,7 +3090,7 @@ function newDoc(type, kind) {
   var last = keep('artex.last.' + S.user.id) || {}, d = { kind: kind, date: today(), teamCode: last.teamCode || '', teamName: last.teamName || '', driver: '', plate: '', notes: '', lines: [newLine(type)] };
   if (d.teamCode && !(S.cat.teams || []).some(function (t) { return t.code === d.teamCode; })) d.teamCode = d.teamName = '';
   if (type === 'receipt') { d.materials = new Array(8).fill(''); d.other = ['', '', '', '']; d.site = ''; d.supplier = ''; d.out = { department: 'Nhà máy', supervisor: 'Nguyễn Hữu Hiếu', sender: S.user.name }; }
-  if (type === 'frame') d.scales = []; if (type === 'npl') { d.goods = keep('artex.goods.npl') || ''; d.billDate = ''; d.planDate = ''; } return d;
+  if (type === 'frame') d.scales = []; if (type === 'npl') { d.group = keep('artex.group.npl') || (keep('artex.goods.npl') === 'raw' ? 'raw' : 'npl'); d.goods = d.group === 'raw' ? 'raw' : ''; d.op = ''; d.pi = ''; d.contract = ''; d.billDate = ''; d.planDate = ''; } return d;
 }
 /** Phiếu QC lấy dữ liệu từ phiếu nhập – xuất */
 function fromReceipt(r, goods) {
@@ -3050,7 +3144,8 @@ VIEW.form = async function (type, id, kind) {
 
   /* Phần thông tin chung */
   function headPart() {
-    var supplierMode = !!D.supplier, team = h('input', { value: D.supplier || D.teamName || '', placeholder: 'Gõ tên hoặc mã tổ' });
+    if (type === 'npl') { if (!D.group) D.group = D.goods === 'raw' ? 'raw' : 'npl'; if (!D.op) D.op = D.kind === 'Nhập' ? (D.group === 'raw' ? 'Nhập hàng thô từ tổ' : 'Nhập nhà cung cấp') : 'Xuất tổ đan'; }
+    var supplierMode = type === 'npl' ? /nhà cung cấp/.test(D.op) : !!D.supplier, team = h('input', { value: D.supplier || D.teamName || '', placeholder: supplierMode ? 'Nhập tên nhà cung cấp / bộ' : 'Gõ tên hoặc mã tổ' });
     var plate = inp({ label: 'Biển số xe', t: 'text', w: 'w3' }, 'plate', D, 'plate'), drv = inp({ label: 'Tài xế', t: 'text', w: 'w3', req: type === 'temp' }, 'driver', D, 'driver'), pIn = $('input', plate);
     wireDriver($('input', drv), pIn, D, touched);
     pIn.autocapitalize = 'characters'; pIn.spellcheck = false;
@@ -3059,12 +3154,12 @@ VIEW.form = async function (type, id, kind) {
       if (supplierMode) { D.supplier = D.teamName = v; D.teamCode = ''; } else { if (type === 'receipt') D.supplier = ''; D.teamCode = hit ? hit.code : ''; D.teamName = hit ? hit.name : v; } touched();
     });
     combo(team, function () { return supplierMode ? (S.cat.suppliers || []).map(function (s) { return { v: s.name || s.code, s: s.name ? s.code : '' }; }) : (S.cat.teams || []).map(function (t) { return { v: t.name, s: t.code }; }); }, function (x) { if (!supplierMode) { D.teamCode = x.s; D.teamName = x.v; touched(); } }, 'team');
-    var teamBox = field(supplierMode ? 'Nhà cung cấp' : 'Tổ sản xuất', team, { f: 'teamName', req: type !== 'temp' });
+    var teamBox = field(supplierMode ? (type === 'npl' ? 'Tên nhà cung cấp' : 'Nhà cung cấp') : type === 'npl' && D.kind === 'Xuất' ? 'Tên tổ đan' : 'Tổ sản xuất', team, { f: 'teamName', req: type !== 'temp' });
     if (type === 'receipt') {
       var sw = plain('', function () { supplierMode = !supplierMode; D.supplier = D.teamCode = D.teamName = ''; team.value = ''; label2(); team.focus(); }, 'chu'), label2 = function () { $('span', teamBox).textContent = (supplierMode ? 'Nhà cung cấp' : 'Tổ sản xuất') + ' *'; sw.textContent = supplierMode ? 'Chọn tổ sản xuất' : 'Hàng của nhà cung cấp khác'; };
       sw.style.cssText = 'justify-self:start;min-height:36px;padding:4px 0'; label2();
     }
-    var kindBox = h('div.o.w3', { 'data-f': 'kind' }, h('span', {}, type === 'temp' ? 'Sổ xuất' : 'Loại phiếu'), seg(D.kind, type === 'temp' ? [['ADT', 'Sổ ADT'], ['CH', 'Sổ CH']] : ['Nhập', 'Xuất'], function (v) { D.kind = v; groups = lineFields(type, D.kind); touched(); draw(); if (LB) LB.kind(v); }, !!old || !!D.sourceId || !!D.queueId, 'Loại phiếu')), more = [];
+    var kindBox = h('div.o.w3' + (type === 'npl' ? '.npl-kind' : ''), { 'data-f': 'kind' }, h('span', {}, type === 'temp' ? 'Sổ xuất' : 'Loại phiếu'), seg(D.kind, type === 'temp' ? [['ADT', 'Sổ ADT'], ['CH', 'Sổ CH']] : ['Nhập', 'Xuất'], function (v) { D.kind = v; if (type === 'npl') D.op = ''; groups = lineFields(type, D.kind); touched(); draw(); if (LB) LB.kind(v); }, !!old || !!D.sourceId || !!D.queueId, 'Loại phiếu')), more = [];
     if (type === 'receipt') {
       var vis = [inp({ label: 'Tên cơ sở trên bảng kê', t: 'text' }, 'site', D, 'site')];
       if (D.kind === 'Xuất') { D.out = D.out || {}; [['batch', 'Mã phiếu / đợt'], ['department', 'Bộ phận'], ['supervisor', 'Người phụ trách'], ['requester', 'Người đề nghị'], ['sender', 'Người giao hàng'], ['receiver', 'Người nhận hàng']].forEach(function (x) { vis.push(inp({ label: x[1], t: 'text', w: 'w3' }, 'out.' + x[0], D.out, x[0])); }); }
@@ -3074,14 +3169,21 @@ VIEW.form = async function (type, id, kind) {
     if (type === 'npl') rest.push(inp({ label: 'Ngày nhập bảng kê', t: 'date', w: 'w3' }, 'billDate', D, 'billDate'), inp({ label: 'Ngày nhận lịch', t: 'date', w: 'w3' }, 'planDate', D, 'planDate'));
     if (type === 'temp') rest.push(inp({ label: 'Số hợp đồng', t: 'text', w: 'w3' }, 'contract', D, 'contract'), inp({ label: 'Lý do xuất', t: 'text', w: 'w3' }, 'reason', D, 'reason'));
     rest.push(inp({ label: 'Ghi chú chung', t: 'text' }, 'notes', D, 'notes'));
-    var goodsBox = type === 'npl' ? h('div.o.w3', { 'data-f': 'goods' }, h('span', {}, 'Nhóm hàng'), seg(D.goods || '', [['', 'NPL, khung sắt'], ['raw', 'Hàng thô ADT']], function (v) { D.goods = v; keep('artex.goods.npl', v); touched(); draw(); }, !!old, 'Nhóm hàng')) : null;
-    return h('section.phan', {}, h('h2', {}, 'Thông tin chung'), h('div.luoi', {}, kindBox, goodsBox, inp({ label: 'Ngày', t: 'date', w: 'w3', req: true }, 'date', D, 'date'), h('div', {}, teamBox, type === 'receipt' ? sw : null), drv, plate,
-      type === 'npl' ? inp({ label: 'Giờ xe chạy', t: 'text', w: 'w3' }, 'time', D, 'time') : null, null /* Ô Chủ nhật chỉ ở phiếu xuất khung sắt CH */, rest),
+    var goodsBox = type === 'npl' ? h('div.o.w3.npl-goods', { 'data-f': 'goods' }, h('span', {}, 'Nhóm hàng'), seg(D.group, [['npl', 'NPL'], ['frame', 'Khung sắt'], ['pack', 'Bao bì'], ['raw', 'Hàng thô']], function (v) { D.group = v; D.goods = v === 'raw' ? 'raw' : ''; keep('artex.group.npl', v); keep('artex.goods.npl', D.goods); if (D.kind === 'Nhập' && (v === 'raw') !== (D.op === 'Nhập hàng thô từ tổ')) D.op = ''; touched(); draw(); }, !!old && D.goods === 'raw', 'Nhóm hàng')) : null;
+    if (type === 'npl') {
+      var opSel = h('select', { onchange: function () { var was = /nhà cung cấp/.test(D.op); D.op = this.value; if (was !== /nhà cung cấp/.test(D.op)) { D.supplier = D.teamName = D.teamCode = ''; } touched(); draw(); } }, (window.ARTEX_NPL_OPS || {})[D.kind].map(function (x) { return h('option', { selected: x === D.op || null }, x); }));
+      var opBox = field('Loại nghiệp vụ', opSel, { w: 'w3 npl-op', req: true, f: 'op' });
+      var adds = can('catalog') ? h('div.hang', { style: 'gap:6px' }, supplierMode ? plain('+ Thêm nhà cung cấp', function () { return quickAdd('suppliers', team); }) : null, plain('+ Thêm tài xế / biển số xe', function () { return quickAdd('drivers', $('input', drv), pIn); })) : null;
+      var who = field('Người thao tác', h('input', { value: old ? old.ownerName || '' : S.user.name, disabled: true }), { w: 'w3' });
+      var pic = inp({ label: 'PI chung', t: 'text', w: 'w3' }, 'pi', D, 'pi'), hdc = inp({ label: 'Hợp đồng chung', t: 'text', w: 'w3' }, 'contract', D, 'contract');
+    }
+    return h('section.phan', {}, h('h2', {}, 'Thông tin chung'), h('div.luoi', {}, kindBox, goodsBox, type === 'npl' ? opBox : null, inp({ label: 'Ngày', t: 'date', w: type === 'npl' ? 'w3 npl-date' : 'w3', req: true }, 'date', D, 'date'), h('div', {}, teamBox, type === 'receipt' ? sw : null), drv, plate,
+      type === 'npl' ? (function () { var t = inp({ label: 'Thời gian', t: 'text', w: 'w3' }, 'time', D, 'time'); $('input', t).placeholder = 'VD 08:30 hoặc 14h50–15h'; return t; })() : null, type === 'npl' ? [pic, hdc, who, adds] : null, rest),
       more.length ? h('details.them', { style: 'margin-top:8px' }, h('summary', {}, 'Nguyên phụ liệu đi kèm'), h('div.luoi', {}, more)) : null);
   }
 
   /* Dòng hàng */
-  function skuItems() { return (type === 'npl' && D.goods !== 'raw' ? (S.cat.materials || []).concat(S.cat.frames || []) : S.cat[type === 'temp' ? 'frames' : 'skus'] || []).map(function (s) { return { v: s.code, s: s.descs.join(' / '), o: s }; }); }
+  function skuItems() { var C = S.cat; return (type === 'npl' && D.goods !== 'raw' ? (D.group === 'frame' ? C.frames || [] : D.group === 'pack' ? (C.packs || []).concat(C.materials || []) : (C.materials || []).concat(C.frames || [])) : C[type === 'temp' ? 'frames' : 'skus'] || []).map(function (s) { return { v: s.code, s: s.descs.join(' / '), o: s }; }); }
   function findSku(code) { var k = artexSkuKey(code); return skuItems().filter(function (x) { return x.v === k; })[0]; }
   function lineNode(l, i) {
     var f = function (k) { return 'lines.' + i + '.' + k; }, title = h('span', { style: 'flex:1' }), refs = {};
@@ -3205,7 +3307,7 @@ VIEW.form = async function (type, id, kind) {
       var f = this.files[0]; this.value = ''; if (!f) return; say.textContent = 'Đang đọc ' + f.name + '…';
       try { var r = await importFrame(f, newDoc(type, D.kind)); delete r.doc.scales; if (type === 'receipt' && !r.doc.teamCode) r.doc.supplier = r.doc.teamName; if (S.dirty && D.lines.some(function (l) { return l.sku; }) && !await ask({ title: 'Thay nội dung đang nhập?', text: 'Phiếu đang nhập sẽ được thay bằng nội dung trong tệp.', ok: 'Thay' })) { say.textContent = 'Đã giữ phiếu đang nhập.'; return; } D = r.doc; groups = lineFields(type, D.kind); touched(); draw(); if (LB) LB.kind(D.kind); $('#doc-tep').textContent = r.note; } catch (e) { say.textContent = e.message; }
     } }), say = h('p.nho.dam', { id: 'doc-tep', role: 'status' });
-    return h('div.cot', { style: 'gap:6px' }, h('div.hang', {}, D.kind === 'Xuất' ? btn('Lấy lịch từ Cung ứng', function () { Q = { type: type, old: false, q: '' }; return go('queue'); }, '', 'lich') : null, type === 'npl' ? btn('Xem tồn kho', function () { return go('tonkho'); }, '', 'kho') : null, btn('Tải file bảng kê (Excel, Word)', function () { pick.click(); }, '', 'tai'), pick), say);
+    return h('div.cot', { style: 'gap:10px' }, type === 'npl' ? nplTabs(D, old) : null, h('div.npl-quick', {}, D.kind === 'Xuất' ? btn(type === 'npl' ? 'Lấy lịch xuất ' + (D.group === 'frame' ? 'khung sắt' : D.group === 'pack' ? 'bao bì' : D.group === 'raw' ? 'hàng thô' : 'NPL') + ' từ Cung ứng' : 'Lấy lịch từ Cung ứng', function () { Q = { type: type, old: false, q: '' }; return go('queue'); }, '', 'lich') : null, btn('Tải file bảng kê (Excel, Word)', function () { pick.click(); }, '', 'tai'), pick, say));
   }
   function nextField(e) {
     if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return; e.preventDefault();
@@ -3250,7 +3352,7 @@ VIEW.form = async function (type, id, kind) {
   }
   if (from) S.dirty = true; draw(); if (id === 'list' && (F[type] || {}).status && !S.dirty) LB.node.scrollIntoView({ block: 'start' });
 };
-var PAGE_TITLE = { receipt: 'Nhập xuất hàng thô CH', npl: 'Nhập Xuất Hàng Thô - NPL - Khung Sắt ADT', temp: 'Xuất tạm khung sắt' };
+var PAGE_TITLE = { receipt: 'Nhập xuất hàng thô CH', npl: 'Xuất Nhập Hàng thô - NPL - Khung sắt - Bao bì ADT', temp: 'Xuất tạm khung sắt' };
 
 /* ---------- Xem phiếu ---------- */
 async function release(type, docs) {
@@ -3376,11 +3478,32 @@ async function nodePng(node) {
   var cv = document.createElement('canvas'); cv.width = w * sc; cv.height = hh * sc; var g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0);
   return await new Promise(function (ok, no) { try { cv.toBlob(function (b) { b ? ok(b) : no(new Error('Không tạo được ảnh.')); }, 'image/png'); } catch (e) { no(new Error('Trình duyệt này chưa tạo được ảnh. Dùng In → Lưu dưới dạng PDF.')); } });
 }
+/** Ghép nhiều ảnh thành một ảnh dọc (để dán một lần vào Zalo, Facebook) */
+async function joinPng(files) {
+  if (files.length === 1) return files[0]; var ims = []; for (var i = 0; i < files.length; i++) { var u = URL.createObjectURL(files[i]), im = new Image(); im.src = u; await im.decode(); ims.push(im); URL.revokeObjectURL(u); }
+  var w = Math.max.apply(null, ims.map(function (x) { return x.width; })), gap = 24, hh = ims.reduce(function (a, x) { return a + x.height + gap; }, -gap), cv = document.createElement('canvas'); cv.width = w; cv.height = hh;
+  var g = cv.getContext('2d'), y = 0; g.fillStyle = '#fff'; g.fillRect(0, 0, w, hh); ims.forEach(function (x) { g.drawImage(x, 0, y); y += x.height + gap; });
+  return await new Promise(function (ok) { cv.toBlob(ok, 'image/png'); });
+}
+function saveFiles(files) { files.forEach(function (f) { var a = h('a', { href: URL.createObjectURL(f), download: f.name }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }); }
+var PHONE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+/** Chia sẻ ảnh: điện thoại mở bảng chia sẻ (có Zalo, Facebook); máy tính chép ảnh để dán vào Zalo PC, hoặc tải về */
 async function sharePng(nodes, name) {
   var files = []; for (var i = 0; i < nodes.length; i++) files.push(new File([await nodePng(nodes[i])], name + (nodes.length > 1 ? '_' + (i + 1) : '') + '.png', { type: 'image/png' }));
-  if (navigator.canShare && navigator.canShare({ files: files })) { try { await navigator.share({ files: files, title: name }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-  files.forEach(function (f) { var a = h('a', { href: URL.createObjectURL(f), download: f.name }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); });
-  toast('Đã tải ' + files.length + ' ảnh về máy. Mở Zalo hoặc Facebook và gửi ảnh này.');
+  var sys = navigator.canShare && navigator.canShare({ files: files });
+  if (PHONE && sys) { try { await navigator.share({ files: files, title: name }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  var url = URL.createObjectURL(files[0]);
+  await modal(function (close) {
+    var copy = window.ClipboardItem && navigator.clipboard && navigator.clipboard.write;
+    return [h('h2', {}, 'Chia sẻ ' + name.replace(/_/g, ' ')), h('p.nho.mo', {}, files.length > 1 ? files.length + ' ảnh. Sao chép sẽ ghép thành một ảnh dọc.' : 'Ảnh bảng kê, gửi được qua Zalo, Facebook, Messenger.'),
+      h('div.chia-xem', {}, h('img', { src: url, alt: 'Ảnh chia sẻ' })),
+      h('div.cot', { style: 'gap:8px' },
+        copy ? btn('Sao chép ảnh, rồi dán vào Zalo (Ctrl+V)', async function () { var b = await joinPng(files); await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]); close(true); toast('Đã chép ảnh. Mở Zalo hoặc Facebook, bấm vào ô chat và nhấn Ctrl+V để gửi.'); }, 'chinh', 'chiase') : null,
+        btn(files.length > 1 ? 'Tải ' + files.length + ' ảnh về máy' : 'Tải ảnh về máy', function () { saveFiles(files); close(true); toast('Đã tải ảnh. Trong Zalo, bấm biểu tượng ảnh hoặc kéo tệp vào ô chat để gửi.'); }, copy ? '' : 'chinh', 'taive'),
+        sys ? plain('Chia sẻ khác (Windows, Outlook, Teams…)', async function () { try { await navigator.share({ files: files, title: name }); close(true); } catch (e) { if (e.name !== 'AbortError') toast(e.message, true); } }) : null),
+      h('div.ch', {}, plain('Đóng', function () { close(null); }))];
+  });
+  URL.revokeObjectURL(url);
 }
 function preview(pages, title, note, type, docs, what) {
   return modal(function (close) {
@@ -3438,10 +3561,135 @@ function scaleTr(d, n) {
     return h('tr', {}, h('td', { colspan: a }, [c.code && 'Mã cân: ' + c.code, c.weight && 'Trọng lượng cân: ' + c.weight].filter(Boolean).join(' · ')), h('td', { colspan: b }, c.dim ? 'Kích thước: ' + c.dim : ''), h('td.c', { colspan: n - a - b }, pic ? h('img', { src: pic, alt: 'Ảnh cân', style: 'max-width:100%;max-height:40mm;object-fit:contain' }) : ''));
   });
 }
+/** Biểu mẫu in riêng cho phân hệ Xuất Nhập Hàng thô - NPL - Khung sắt - Bao bì ADT */
+function nplSheets(d) {
+  var out = d.kind === 'Xuất', size = 10, lines = d.lines || [], n = Math.max(1, Math.ceil(lines.length / size)), pages = [];
+  var qr = ArtexQR.png(qrText('npl', d), 420), o = d.out || {};
+  var dt = String(d.date || '').split('-'), dateStr = dt.length === 3 ? 'Đồng Tháp, ' + (out ? 'ngày ' : 'Ngày ') + dt[2] + ' tháng ' + dt[1] + ' năm ' + dt[0] : 'Đồng Tháp, ngày ……… tháng ……… năm ………';
+  var dateEl = h('span', {}, dateStr); if (d.sundayDate) dateEl.style.textDecoration = 'underline';
+  var grp = d.goods === 'raw' ? 'raw' : (d.group || 'npl');
+  var sumOf = function (arr, fn) { var vals = arr.filter(function (l) { var v = fn(l); return v != null && v !== '' && !isNaN(Number(v)); }); return vals.length ? num(artexRound(vals.reduce(function (a, l) { return a + Number(fn(l)); }, 0))) : ''; };
+  var sq = function (on, sm) { return h('span.npl-sq' + (sm ? '.sm' : ''), {}, on ? '✓' : ''); };
+  for (var p = 0; p < n; p++) (function (p) {
+    var rows = lines.slice(p * size, p * size + size);
+    var subInfo = [['Tài xế', d.driver], ['Biển số', d.plate], ['Thời gian', d.time], ['Ngày nhập BK', vnDate(d.billDate)], ['Ngày nhận lịch', vnDate(d.planDate)], n > 1 ? ['Trang', (p + 1) + '/' + n] : null].filter(function (x) { return x && x[1]; });
+    var logoEl = h('div', {}, window.ArtexLogo ? h('img.npl-logo', { src: window.ArtexLogo, alt: 'ARTEX' }) : h('b', {}, 'ARTEX'));
+    var qrEl = h('div.npl-qr', {}, h('div', {}, d.no || ''), h('img', { src: qr, alt: 'QR' }));
+    if (!out) {
+      var W = [3.5, 10, 18.5, 11, 5, 5, 5, 5, 5, 5, 5.5, 4.75, 4.75, 12];
+      var fscCols = ['Non-FSC', 'FSC 100', 'FSC Mix', 'FSC Recycle'];
+      var chkFsc = function (l, label) { var v = String(l.fsc || '').toLowerCase(); if (!v) return ''; var k = label.toLowerCase(); return v === k || (k === 'non-fsc' && /non/.test(v)) || (k === 'fsc 100' && /100/.test(v)) || (k === 'fsc mix' && /mix/.test(v)) || (k === 'fsc recycle' && /rec/.test(v)) ? '✓' : ''; };
+      var bodyRows = [];
+      for (var i = 0; i < Math.max(10, rows.length); i++) {
+        var l = rows[i];
+        bodyRows.push(h('tr', {}, [
+          h('td.stt', {}, String(p * size + i + 1)),
+          h('td', {}, l ? l.sku || '' : ''),
+          h('td.dai.trai', {}, l ? l.desc || '' : ''),
+          h('td', {}, l ? [l.pi || d.pi, l.lot || l.contract || d.contract].filter(Boolean).join(' / ') : ''),
+          fscCols.map(function (c) { return h('td', {}, l ? chkFsc(l, c) : ''); }),
+          h('td', {}, l ? l.fscOther || '' : ''),
+          h('td', {}, l ? l.unit || '' : ''),
+          h('td', {}, l && l.qty != null ? num(l.qty) : ''),
+          h('td', {}, l && l.good != null ? num(l.good) : ''),
+          h('td', {}, l && l.bad != null ? num(l.bad) : ''),
+          h('td.dai.trai', {}, l ? [l.reason, l.notes].filter(Boolean).join('\n') : '')
+        ]));
+      }
+      var sumIn = sumOf(rows, function (l) { return l.qty; }), sumGood = sumOf(rows, function (l) { return l.good; }), sumBad = sumOf(rows, function (l) { return l.bad; });
+      bodyRows.push(h('tr.npl-sum', {}, [
+        h('td', {}, ''), h('td', { colspan: 9, style: 'text-align:center' }, 'TỔNG CỘNG'),
+        h('td', {}, sumIn), h('td', {}, sumGood), h('td', {}, sumBad), h('td', {}, '')
+      ]));
+      var cats = [['npl', 'NPL'], ['frame', 'KHUNG SẮT'], ['raw', 'HÀNG THÔ'], ['pack', 'BAO BÌ']];
+      var signsIn = [['Người giao hàng', '(ký và ghi tên)', ''], ['QC kiểm hàng', '(ký và ghi tên)', ''], ['Người nhận hàng', '(ký và ghi tên)', d.ownerName || ''], ['Người kiểm soát', '(ký và ghi tên)', '']];
+      pages.push(h('article.to-in.npl-bm', {},
+        h('div.npl-hd', {},
+          logoEl,
+          h('div.npl-title', {}, h('h2', {}, 'BIÊN BẢN KIỂM NHẬP', h('br'), 'NGUYÊN PHỤ LIỆU/ HÀNG HOÁ ĐẦU VÀO')),
+          h('div.npl-bm-meta', {}, h('div', {}, 'Mã số: ', h('b', { style: 'margin-left:1mm' }, 'BM-QT-QCC-18-10')), h('div', {}, 'Phiên bản: ', h('b', { style: 'margin-left:1mm' }, '04')), h('div', {}, 'Ngày ban hành: ', h('b', { style: 'margin-left:1mm' }, '20/05/2025')), h('div', {}, 'Ngày hiệu lực: ', h('b', { style: 'margin-left:1mm' }, '20/05/2025'))),
+          qrEl),
+        h('div.npl-chk', {},
+          h('div.npl-chk-grp', {}, cats.map(function (c) { return h('span.npl-chk-item', {}, c[1], sq(grp === c[0])); })),
+          h('div.npl-tools', {}, h('b', {}, 'Dụng cụ kiểm:'), h('span', {}, 'Máy đo độ ẩm, thước kéo, cân, thước kẹp ly, bảng màu dây nhựa….'))),
+        h('div.npl-co', {}, h('div.npl-co-main', {}, 'Tên cơ sở: ', h('span', {}, d.site || d.teamName || '')), subInfo.length ? h('div.npl-co-sub', {}, subInfo.map(function (x) { return h('span', {}, x[0] + ': ', h('b', {}, x[1])); })) : null),
+        h('table.npl-tbl', {},
+          h('colgroup', {}, W.map(function (w) { return h('col', { style: 'width:' + w + '%' }); })),
+          h('thead', {},
+            h('tr', {}, h('th', { rowspan: 2 }, 'STT'), h('th', { rowspan: 2 }, 'Mã hàng'), h('th', { rowspan: 2 }, 'Mô tả'), h('th', { rowspan: 2 }, 'PI/ Mã lô'), h('th', { colspan: 4 }, 'Trạng thái FSC'), h('th', { rowspan: 2 }, 'Khác'), h('th', { rowspan: 2 }, 'Đơn vị'), h('th', { colspan: 3 }, 'Số lượng'), h('th', { rowspan: 2 }, 'Lý do không đạt')),
+            h('tr', {}, h('th', {}, 'Non-FSC'), h('th', {}, 'FSC 100'), h('th', {}, 'FSC Mix'), h('th', {}, 'FSC Recycle'), h('th', {}, 'Tổng nhập'), h('th', {}, 'Đạt'), h('th', {}, 'Ko đạt'))),
+          h('tbody', {}, bodyRows)),
+        h('div.npl-note-row', {}, h('div.npl-note', {}, 'Lưu ý: Đối với NPL/ Hàng hoá nhập từ cơ sở nếu kiểm tra không đạt chất lượng sẽ trả lại cơ sở chứ không nhập kho.'), h('div.npl-date', {}, dateEl)),
+        h('div.npl-ky', {}, signsIn.map(function (s) { return h('div', {}, h('b', {}, s[0]), h('i', {}, s[1]), h('b.d', {}, s[2])); }))));
+    } else {
+      var W2 = [3.5, 9.5, 19, 6, 5, 7.5, 7.5, 6, 6, 6, 6, 10, 8];
+      var outRows = [];
+      for (var j = 0; j < Math.max(10, rows.length); j++) {
+        var r = rows[j], lp = r ? artexLooseParts(r.loose, r.looseNames) : [], noteTxt = r ? [r.notes].concat(lp.length ? ['Lẻ chiếc:'].concat(lp) : []).filter(Boolean).join('\n') : '';
+        var qtyOut = r ? (r.actualQty != null ? r.actualQty : r.qty) : null;
+        outRows.push(h('tr', {}, [
+          h('td.stt', {}, r ? String(p * size + j + 1) : ''),
+          h('td', {}, r ? r.sku || '' : ''),
+          h('td.dai.trai', {}, r ? r.desc || '' : ''),
+          h('td', {}, qtyOut != null ? num(qtyOut) : ''),
+          h('td', {}, r ? r.unit || '' : ''),
+          h('td', {}, r ? r.contract || d.contract || '' : ''),
+          h('td', {}, r ? r.pi || d.pi || '' : ''),
+          h('td', {}, r ? r.goodPallet || '' : ''),
+          h('td', {}, r && r.good != null ? num(r.good) : ''),
+          h('td', {}, r ? r.badPallet || '' : ''),
+          h('td', {}, r && r.bad != null ? num(r.bad) : ''),
+          h('td.dai.trai', {}, r ? r.reason || '' : ''),
+          h('td.dai.trai', {}, noteTxt)
+        ]));
+      }
+      var sumOut = sumOf(rows, function (l) { return l.actualQty != null ? l.actualQty : l.qty; });
+      var sumOG = sumOf(rows, function (l) { return l.good; }), sumOB = sumOf(rows, function (l) { return l.bad; });
+      outRows.push(h('tr.npl-sum', {}, [
+        h('td', {}, ''), h('td', { colspan: 2, style: 'text-align:center' }, 'TỔNG CỘNG'),
+        h('td', {}, sumOut), h('td', { colspan: 4 }, ''), h('td', {}, sumOG), h('td', {}, ''), h('td', {}, sumOB), h('td', { colspan: 2 }, '')
+      ]));
+      var matList = ['Lục bình', 'Bím', 'Dây đay', 'Sóng buông', 'Băng keo', 'Quay gỗ', 'Ống nhựa', 'Cói'];
+      var matTbl = function (start) {
+        return h('table', {},
+          h('colgroup', {}, h('col', { style: 'width:40%' }), h('col', { style: 'width:30%' }), h('col', { style: 'width:30%' })),
+          h('thead', {}, h('tr', {}, h('th', {}, 'Loại NPL'), h('th', {}, 'Có'), h('th', {}, 'Không'))),
+          h('tbody', {}, matList.slice(start, start + 4).map(function (m, idx) {
+            var v = (d.materials || [])[start + idx];
+            return h('tr', {}, h('td.m', {}, m), h('td.c', {}, sq(v === 'yes', true)), h('td.c', {}, sq(v === 'no', true)));
+          })));
+      };
+      var signsOut = [['Quản lý', '(Ký tên ghi họ tên)', ''], ['Người kiểm', '(Ký tên ghi họ tên)', ''], ['Người nhận hàng', '(Ký tên ghi họ tên)', o.receiver || ''], ['Người giao hàng', '(Ký tên ghi họ tên)', o.sender || d.ownerName || '']];
+      pages.push(h('article.to-in.npl-bm', {},
+        h('div.npl-hd', {},
+          logoEl,
+          h('div.npl-title.out-split', {}, h('div.npl-co-top', {}, 'CÔNG TY CỔ PHẦN ARTEX ĐỒNG THÁP'), h('div.npl-co-bot', {}, 'BẢNG KÊ XUẤT HÀNG (ĐẦU XE)')),
+          h('div.npl-bm-meta', {}, h('div', {}, 'Bộ phận: ', h('b', { style: 'margin-left:1mm' }, o.department || 'Nhà máy')), h('div', {}, 'Người phụ trách: ', h('b', { style: 'margin-left:1mm' }, o.supervisor || 'Nguyễn Hữu Hiếu')), h('div', {}, 'Cập nhật BM ngày: ', h('b', { style: 'margin-left:1mm' }, '01/12/2017')), h('div', {}, 'BB số: ', h('b', { style: 'margin-left:1mm' }, d.no || ''))),
+          qrEl),
+        h('div.npl-co', {}, h('div.npl-co-main', {}, 'TÊN CƠ SỞ: ', h('span', {}, d.site || d.teamName || '')), subInfo.length ? h('div.npl-co-sub', {}, subInfo.map(function (x) { return h('span', {}, x[0] + ': ', h('b', {}, x[1])); })) : null),
+        h('table.npl-tbl.out', {},
+          h('colgroup', {}, W2.map(function (w) { return h('col', { style: 'width:' + w + '%' }); })),
+          h('thead', {},
+            h('tr', {}, h('th', { rowspan: 2 }, 'STT'), h('th', { rowspan: 2 }, 'Mã Hàng'), h('th', { rowspan: 2 }, 'Mô Tả'), h('th', { rowspan: 2 }, 'Tổng SL'), h('th', { rowspan: 2 }, 'Đơn vị'), h('th', { rowspan: 2 }, 'HĐ'), h('th', { rowspan: 2 }, 'PI'), h('th', { colspan: 2 }, 'Hàng đạt'), h('th', { colspan: 2 }, 'Hàng không đạt'), h('th', { rowspan: 2 }, 'Nguyên nhân'), h('th', { rowspan: 2 }, 'Ghi Chú')),
+            h('tr', {}, h('th', {}, 'STT pallet'), h('th', {}, 'SL hàng'), h('th', {}, 'STT pallet'), h('th', {}, 'SL hàng'))),
+          h('tbody', {}, outRows)),
+        h('div.npl-mat-title', {}, 'NGUYÊN PHỤ LIỆU ĐI KÈM'),
+        h('div.npl-mat', {},
+          matTbl(0),
+          matTbl(4),
+          h('div.npl-other', {}, h('b', {}, 'Nguyên phụ liệu khác:'), [0, 1, 2, 3].map(function (k) { return h('div', {}, (k + 1) + '.', h('span', {}, (d.other || [])[k] || '')); }))),
+        h('div.npl-mat-note', {}, 'Ghi chú: Chỉ khi nguyên phụ liệu có lên xe thì QC mới được check vào các ô tương ứng trên. Không được để trống bất cứ ô nào'),
+        h('div.npl-date-right', {}, dateEl),
+        h('div.npl-ky', {}, signsOut.map(function (s) { return h('div', {}, h('b', {}, s[0]), h('i', {}, s[1]), h('b.d', {}, s[2])); }))));
+    }
+  })(p);
+  return pages;
+}
 function sheets(type, d) {
+  if (type === 'npl') return nplSheets(d);
   var out = d.kind === 'Xuất', size = out && (type === 'receipt' || type === 'npl') ? 4 : 10, pages = [], n = Math.ceil(d.lines.length / size), qr = ArtexQR.png(qrText(type, d), 420), o = d.out || {};
   var co = type === 'temp' && d.kind === 'CH' ? 'CÔNG TY TNHH COMEHOME.VN' : 'CÔNG TY CỔ PHẦN ARTEX ĐỒNG THÁP';
-  var title = { receipt: out ? 'BẢNG KÊ XUẤT NPL & KHUNG SẮT' : 'BẢNG KÊ NHẬP HÀNG (ĐẦU XE)', qc: 'PHIẾU ' + d.kind.toUpperCase() + ' HÀNG QC' + (d.goods === 'frame' ? ' – KHUNG SẮT' : ''), frame: out ? 'BẢNG KÊ XUẤT NPL & KHUNG SẮT' : 'BẢNG KÊ NHẬP HÀNG (ĐẦU XE)', npl: 'BẢNG KÊ ' + d.kind.toUpperCase() + (d.goods === 'raw' ? ' HÀNG THÔ ADT' : ' NPL & KHUNG SẮT'), temp: 'PHIẾU XUẤT TẠM KHUNG SẮT' }[type];
+  var title = { receipt: out ? 'BẢNG KÊ XUẤT NPL & KHUNG SẮT' : 'BẢNG KÊ NHẬP HÀNG (ĐẦU XE)', qc: 'PHIẾU ' + d.kind.toUpperCase() + ' HÀNG QC' + (d.goods === 'frame' ? ' – KHUNG SẮT' : ''), frame: out ? 'BẢNG KÊ XUẤT NPL & KHUNG SẮT' : 'BẢNG KÊ NHẬP HÀNG (ĐẦU XE)', npl: 'BẢNG KÊ ' + d.kind.toUpperCase() + (d.goods === 'raw' ? ' HÀNG THÔ ADT' : d.group === 'pack' ? ' BAO BÌ' : ' NPL & KHUNG SẮT'), temp: 'PHIẾU XUẤT TẠM KHUNG SẮT' }[type];
   var C = type === 'frame' ? PRINT[out ? 'ksOut' : 'ksIn'] : PRINT[type] || (out ? PRINT.out : type === 'npl' ? PRINT.nplIn : PRINT.in);
   if (type === 'npl') { C = C.slice(); C.splice(C.map(function (c) { return c[2]; }).indexOf('pi') + 1, 0, ['PO', 9, 'po']); }
   var W = C.reduce(function (a, c) { return a + c[1]; }, 0), NUM = ['qty', 'good', 'bad', 'repair', 'contractQty', 'actualQty', 'ratio', 'subqty'], SUM = ['qty', 'good', 'bad', 'repair', 'actualQty'];
@@ -3451,7 +3699,7 @@ function sheets(type, d) {
   }
   var signs = type === 'temp' ? [['Người lập phiếu', d.ownerName], ['Người giao', d.ownerName], ['Người nhận'], ['Quản lý']] : type === 'qc' ? [['Quản lý'], ['Nhân viên QC', d.ownerName], ['Tài xế', d.driver]]
     : [['Quản lý'], ['Người kiểm'], ['Người nhận hàng', out ? o.receiver : d.ownerName], ['Người giao hàng', out ? o.sender || d.ownerName : '']].concat(out ? [['Người đề nghị', o.requester]] : []);
-  var meta = [['TÊN CƠ SỞ', d.site || d.teamName], ['TÀI XẾ', d.driver], ['BIỂN SỐ XE', d.plate], ['Đợt', o.batch], ['Hợp đồng', d.contract], ['Lý do xuất', d.reason], ['Phiếu nguồn', d.sourceNo], ['Số lịch', d.queueNo], ['Ngày nhập bảng kê', vnDate(d.billDate)], ['Ngày nhận lịch', vnDate(d.planDate)], ['Ghi chú', d.notes]].filter(function (x) { return x[1]; });
+  var meta = [['TÊN CƠ SỞ', d.site || d.teamName], ['TÀI XẾ', d.driver], ['BIỂN SỐ XE', d.plate], ['Loại nghiệp vụ', d.op], ['Đợt', o.batch], ['Hợp đồng', d.contract], ['Lý do xuất', d.reason], ['Phiếu nguồn', d.sourceNo], ['Số lịch', d.queueNo], ['Ngày nhập bảng kê', vnDate(d.billDate)], ['Ngày nhận lịch', vnDate(d.planDate)], ['Ghi chú', d.notes]].filter(function (x) { return x[1]; });
   for (var p = 0; p < n; p++) (function (p) {
     var rows = d.lines.slice(p * size, p * size + size), day = h('span', {}, vnDate(d.date)), M = type === 'receipt' ? MATERIAL[d.kind] : type === 'frame' || (type === 'npl' && out) ? MATERIAL.KhungSat : null; if (d.sundayDate) day.style.textDecoration = 'underline';
     var total = C.map(function (c, i) { if (i === 1) return 'TỔNG CỘNG'; if (SUM.indexOf(c[2]) < 0) return ''; var has = rows.filter(function (l) { return l[c[2]] != null; }); return has.length ? num(artexRound(has.reduce(function (a, l) { return a + l[c[2]]; }, 0))) : ''; });
@@ -3701,13 +3949,13 @@ VIEW.link = async function () {
 
 /* ---------- Danh mục ---------- */
 var CAT = {
-  teams: ['Tổ sản xuất', [['code', 'Mã tổ'], ['name', 'Tên tổ']]], skus: ['Mã hàng', [['code', 'Mã hàng'], ['name', 'Mô tả'], ['unit', 'ĐVT']]], frames: ['Mã khung sắt', [['code', 'Mã khung'], ['name', 'Mô tả'], ['unit', 'ĐVT']]],
-  materials: ['Vật tư NPL', [['code', 'Mã vật tư'], ['name', 'Mô tả'], ['unit', 'ĐVT']]],
-  contracts: ['Hợp đồng', [['code', 'Số hợp đồng'], ['pi', 'PI'], ['team', 'Mã tổ'], ['sku', 'Mã hàng'], ['unit', 'ĐVT'], ['qty', 'Số lượng']]], drivers: ['Tài xế', [['code', 'Tên tài xế'], ['name', 'Biển số xe']]], suppliers: ['Nhà cung cấp', [['code', 'Mã'], ['name', 'Tên']]],
+  teams: ['Tổ sản xuất', [['code', 'Mã tổ'], ['name', 'Tên tổ']]], skus: ['Mã hàng đan', [['code', 'Mã hàng'], ['name', 'Mô tả'], ['unit', 'ĐVT']]], frames: ['Mã khung sắt', [['code', 'Mã khung'], ['name', 'Mô tả'], ['unit', 'ĐVT']]],
+  materials: ['Vật tư NPL', [['code', 'Mã vật tư'], ['name', 'Mô tả'], ['unit', 'ĐVT']]], packs: ['Mã bao bì', [['code', 'Mã bao bì'], ['name', 'Mô tả'], ['unit', 'ĐVT']]],
+  contracts: ['Hợp đồng', [['code', 'Số hợp đồng'], ['pi', 'PI'], ['team', 'Mã tổ'], ['sku', 'Mã hàng'], ['unit', 'ĐVT'], ['qty', 'Số lượng']]], drivers: ['Tài xế / biển số xe', [['code', 'Tên tài xế'], ['name', 'Biển số xe']]], suppliers: ['Nhà cung cấp', [['code', 'Mã'], ['name', 'Tên']]],
   fixers: ['Người, cơ sở sửa khoán', [['code', 'Tên'], ['name', 'Ghi chú']]], fixPrices: ['Giá sửa khoán', [['code', 'Mã hàng'], ['name', 'Nội dung sửa'], ['unit', 'ĐVT'], ['price', 'Đơn giá']]]
 };
-VIEW.catalog = function () {
-  var kinds = Object.keys(CAT).filter(function (k) { return can(k === 'fixers' || k === 'fixPrices' ? 'fixPrice' : 'catalog'); }); if (!kinds.length) return go('home'); var kind = kinds.indexOf(S.catKind) >= 0 ? S.catKind : kinds[0], q = '', box = h('div');
+VIEW.catalog = function (k0) {
+  if (k0) S.catKind = k0; var kinds = Object.keys(CAT).filter(function (k) { return can(k === 'fixers' || k === 'fixPrices' ? 'fixPrice' : 'catalog'); }); if (!kinds.length) return go('home'); var kind = kinds.indexOf(S.catKind) >= 0 ? S.catKind : kinds[0], q = '', box = h('div');
   function draw() {
     var cols = CAT[kind][1], all = (S.cat[kind] || []).filter(function (x) { return artexPlain(cols.map(function (c) { return x[c[0]]; }).concat(x.descs || []).join(' ')).indexOf(artexPlain(q).trim()) >= 0; });
     box.replaceChildren(h('p.mo', { style: 'padding:8px 0' }, num(all.length) + ' mục' + (all.length > 200 ? ', đang hiện 200 mục đầu' : '')), all.length ? h('div.cuon', {}, h('table.bang', {}, h('thead', {}, h('tr', {}, cols.map(function (c) { return h('th', {}, c[1]); }))), h('tbody', {}, all.slice(0, 200).map(function (x) {
