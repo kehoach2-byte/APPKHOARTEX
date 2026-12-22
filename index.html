@@ -2104,6 +2104,8 @@ async function login(msg) {
                 h('div', {}, '2. Thử đổi sang mạng 4G/Wi-Fi khác để kiểm tra có phải tường lửa/proxy công ty chặn không.'),
                 h('div', {}, '3. Nếu dùng mạng công ty, nhờ IT mở (whitelist HTTPS cổng 443): ', h('b', {}, 'identitytoolkit.googleapis.com, securetoken.googleapis.com, firestore.googleapis.com, *.gstatic.com'), '.'),
                 h('div', {}, '4. Kiểm tra lại ngày giờ máy tính phải đúng (lệch giờ sẽ bị trình duyệt chặn chứng chỉ HTTPS).'),
+                h('a', { href: '?transport=poll' }, 'Tải lại ở chế độ tương thích mạng'),
+                h('a', { href: '?transport=auto' }, 'Tải lại ở chế độ tự động'),
                 check, out));
           })() : null])));
   async function recover() { // Chỉ chủ app, xác nhận bằng tài khoản Google
@@ -4358,7 +4360,11 @@ import config from './firebase-applet-config.json';
 
 const app = initializeApp(config), auth = getAuth(app);
 let db;
-try { db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true, ignoreUndefinedProperties: true }, config.firestoreDatabaseId || '(default)'); }
+// Điện thoại: dùng long polling để nối ổn định khi mạng yếu / bị chặn. Đổi tay bằng ?transport=poll hoặc ?transport=auto
+const transportMode = new URLSearchParams(location.search).get('transport');
+const compatible = transportMode === 'poll' || (transportMode !== 'auto' && (navigator.maxTouchPoints > 0 || /Android|iPhone|iPad/i.test(navigator.userAgent)));
+const connection = compatible ? { experimentalForceLongPolling: true, experimentalLongPollingOptions: { timeoutSeconds: 15 } } : { experimentalAutoDetectLongPolling: true };
+try { db = initializeFirestore(app, { ...connection, ignoreUndefinedProperties: true }, config.firestoreDatabaseId || '(default)'); }
 catch (e) { db = getFirestore(app, config.firestoreDatabaseId || '(default)'); }
 const F = { db, name: config.projectId, collection, doc, query, where, orderBy, limit, getDoc, getDocsFromServer, setDoc, writeBatch, runTransaction, onSnapshot, serverTimestamp, Timestamp };
 let dev = null;
