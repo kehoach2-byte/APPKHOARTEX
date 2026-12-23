@@ -2974,6 +2974,8 @@ async function framePage(id, kind) {
   async function save() {
     if (uploading) return tell('Chờ lưu xong ảnh cân rồi bấm Lưu phiếu.', true); var p = pending;
     if (!p) {
+      var used = D.lines.filter(function (l) { return l.ref || l.id || ['sku', 'desc', 'qty', 'actualQty', 'contractQty', 'good', 'bad', 'goodPallet', 'badPallet', 'reason', 'notes'].some(function (k) { return l[k] != null && String(l[k]).trim() !== ''; }); }); // Dòng để trống hẳn (chỉ có ĐVT, HĐ, PI tự điền) thì bỏ khi lưu
+      if (used.length && used.length < D.lines.length) { D.lines = used; draw(); }
       if (D.queueId && D.kind === 'Xuất' && !/^in:/.test(D.queueId)) {
         var none = function (l) { return l.ref && (l.actualQty == null || l.actualQty === '' || Number(l.actualQty) === 0); }, left = D.lines.filter(none).length; if (left === D.lines.length) return setErr('lines.0.actualQty', 'Nhập số thực xuất cho ít nhất một dòng.');
         if (left) { if (!await ask({ title: left + ' dòng chưa nhập thực xuất', text: 'Các dòng này không vào phiếu và vẫn còn trong lịch cho chuyến sau.', ok: 'Lưu phần đã xuất', no: 'Nhập tiếp' })) return; D.lines = D.lines.filter(function (l) { return !none(l); }); draw(); }
