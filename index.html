@@ -313,7 +313,7 @@ dialog{border-radius:18px}
 .ky-bang{width:100%;max-width:560px;aspect-ratio:900/340;height:auto;border:2px solid #9fd3c0;border-radius:14px;background:#fff linear-gradient(transparent calc(80% - 1px),#cfe3da calc(80% - 1px),#cfe3da 80%,transparent 80%);touch-action:none;cursor:crosshair}
 .nut.ky-nut{gap:10px;background:#fff;border-color:#b9d4c8}.nut.ky-nut img{height:28px;max-width:90px;object-fit:contain}.nut.ky-nut.chua{border:1.5px dashed #f59e0b;color:#92400e;background:#fffbeb}}
 @media screen{.qc-hit.cho{background:#fffbeb;border-color:#fcd88a;color:#92400e}}
-.xem-cong{max-width:860px;margin:0 auto;padding:20px 16px;display:flex;flex-direction:column;gap:14px}.xem-cong h1{font-size:22px}.xem-tt{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}.xem-tt dt{color:var(--mo,#5b6b63)}.xem-tt dd{margin:0;font-weight:600}.xem-cong tr.chon td{background:#fff6d6}.xem-cong td.do{color:#b42318;font-weight:700}.xem-cong .nho.do{color:#b42318}.moc{list-style:none;margin:0;padding:0 0 0 6px}.moc li{position:relative;padding:0 0 14px 22px;border-left:2px solid #9fcdbd}.moc li:last-child{border-color:transparent;padding-bottom:0}.moc li:before{content:'';position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:#0f7a56}.ma-an{-webkit-text-security:disc;text-security:disc}</style>
+img[alt^="QR"]{cursor:zoom-in}dialog.ma-to{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#fff;cursor:zoom-out}dialog.ma-to[open]{display:flex;align-items:center;justify-content:center}dialog.ma-to img{width:min(98vw,96vh,620px);height:auto;image-rendering:pixelated}.xem-cong{max-width:860px;margin:0 auto;padding:20px 16px;display:flex;flex-direction:column;gap:14px}.xem-cong h1{font-size:22px}.xem-tt{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}.xem-tt dt{color:var(--mo,#5b6b63)}.xem-tt dd{margin:0;font-weight:600}.xem-cong tr.chon td{background:#fff6d6}.xem-cong td.do{color:#b42318;font-weight:700}.xem-cong .nho.do{color:#b42318}.moc{list-style:none;margin:0;padding:0 0 0 6px}.moc li{position:relative;padding:0 0 14px 22px;border-left:2px solid #9fcdbd}.moc li:last-child{border-color:transparent;padding-bottom:0}.moc li:before{content:'';position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:#0f7a56}.ma-an{-webkit-text-security:disc;text-security:disc}</style>
 </head>
 <body>
 <div id="app"><p style="padding:40px;text-align:center">Đang mở app…</p></div>
@@ -2164,12 +2164,23 @@ VIEW.list = async function (type) {
 
 /* ---------- Thư viện QR, Excel: tải một lần khi cần ---------- */
 var libP = null;
+/* Bấm vào bất kỳ mã QR nào trong app: chỉ hiện mã đó phóng to cho thiết bị quét. Bấm lần nữa hoặc Esc để đóng. */
+var MAQR = new Map();
+function giuQR() { // Mọi mã QR đều do ArtexQR.png vẽ: nhớ nội dung theo ảnh để vẽ lại cỡ lớn
+  var ve = ArtexQR.png; if (ve.giu) return;
+  ArtexQR.png = function (chu, co) { var u = ve(chu, co); MAQR.delete(u); MAQR.set(u, chu); if (MAQR.size > 800) MAQR.delete(MAQR.keys().next().value); return u; }; ArtexQR.png.giu = ve;
+}
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest && e.target.closest('img'); if (!a || !MAQR.has(a.src)) return; e.preventDefault(); e.stopPropagation();
+  var d = h('dialog.ma-to', { 'aria-label': 'Mã QR phóng to, bấm để đóng', onclick: function () { d.close(); }, onclose: function () { d.remove(); } }, h('img', { src: ArtexQR.png.giu(MAQR.get(a.src), 1200), alt: 'Mã phóng to' }));
+  document.body.append(d); d.showModal();
+}, true);
 function lib() {
   if (!libP) libP = new Promise(function (ok, no) {
     var run = function (b64) { b64 = (/\[\[([\s\S]*)\]\]/.exec(b64) || [0, b64])[1];
       try {
         var s = document.createElement('script'); s.textContent = new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/[^A-Za-z0-9+/=]/g, '')), function (c) { return c.charCodeAt(0); })); document.head.append(s); s.remove();
-        if (!window.ArtexQR || !window.ArtexIntake) throw new Error('thiếu'); ok();
+        if (!window.ArtexQR || !window.ArtexIntake) throw new Error('thiếu'); giuQR(); ok();
       } catch (e) { console.error(e); no(new Error('Chưa tải được phần QR và Excel. Tải lại app.')); }
     };
     if (DEMO) run(DEMO.lib); else if (FB) run(document.getElementById('artex-lib').textContent); else google.script.run.withSuccessHandler(run).withFailureHandler(function () { no(lost()); }).thuVien();
