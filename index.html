@@ -3899,7 +3899,7 @@ function chOutSheets(type, d) {
 function sheets(type, d) {
   if (type === 'npl') return nplSheets(d); if ((type === 'frame' || type === 'receipt') && d.kind === 'Xuất') return chOutSheets(type, d);
   var out = d.kind === 'Xuất', size = out && (type === 'receipt' || type === 'npl') ? 4 : 10, pages = [], n = Math.ceil(d.lines.length / size), qr = ArtexQR.png(qrText(type, d), 420), o = d.out || {};
-  var home = type === 'temp' && d.kind === 'CH', co = home ? 'CÔNG TY TNHH COMEHOME.VN' : 'CÔNG TY CỔ PHẦN ARTEX ĐỒNG THÁP'; // Phiếu COMEHOME.VN giữ mẫu cũ, không logo
+  var home = type === 'temp', co = home && d.kind === 'CH' ? 'CÔNG TY TNHH COMEHOME.VN' : 'CÔNG TY CỔ PHẦN ARTEX ĐỒNG THÁP'; // Phiếu xuất tạm sổ ADT và sổ COMEHOME.VN giữ mẫu riêng
   var title = { receipt: out ? 'BẢNG KÊ XUẤT NPL & KHUNG SẮT' : 'BẢNG KÊ NHẬP HÀNG (ĐẦU XE)', qc: 'PHIẾU ' + d.kind.toUpperCase() + ' HÀNG QC' + (d.goods === 'frame' ? ' – KHUNG SẮT' : ''), frame: out ? 'BẢNG KÊ XUẤT NPL & KHUNG SẮT' : d.kind === 'Xuất tạm' ? 'BẢNG KÊ XUẤT TẠM KHUNG SẮT' : d.kind === 'Nhập tạm' ? 'BẢNG KÊ NHẬP TẠM KHUNG SẮT' : 'BẢNG KÊ NHẬP HÀNG (ĐẦU XE)', npl: 'BẢNG KÊ ' + d.kind.toUpperCase() + (d.goods === 'raw' ? ' HÀNG THÔ ADT' : d.group === 'pack' ? ' BAO BÌ' : ' NPL & KHUNG SẮT'), temp: 'PHIẾU XUẤT TẠM KHUNG SẮT' }[type];
   var C = type === 'frame' ? PRINT[out ? 'ksOut' : 'ksIn'] : PRINT[type] || (out ? PRINT.out : type === 'npl' ? PRINT.nplIn : PRINT.in);
   if (type === 'npl') { C = C.slice(); C.splice(C.map(function (c) { return c[2]; }).indexOf('pi') + 1, 0, ['PO', 9, 'po']); }
@@ -3915,7 +3915,7 @@ function sheets(type, d) {
     var rows = d.lines.slice(p * size, p * size + size), day = h('span', {}, vnDate(d.date)), M = type === 'receipt' ? MATERIAL[d.kind] : type === 'frame' || (type === 'npl' && out) ? MATERIAL.KhungSat : null; if (d.sundayDate) day.style.textDecoration = 'underline';
     var total = C.map(function (c, i) { if (i === 1) return 'TỔNG CỘNG'; if (SUM.indexOf(c[2]) < 0) return ''; var has = rows.filter(function (l) { return l[c[2]] != null; }); return has.length ? num(artexRound(has.reduce(function (a, l) { return a + l[c[2]]; }, 0))) : ''; });
     pages.push(h(home ? 'article.to-in' : 'article.to-in.bk', {},
-      home ? [h('div.dau-in', {}, h('div', {}, h('h3', {}, co)), h('h2', {}, title), h('div', {}, d.time ? h('div.tg', {}, 'Thời gian: ', h('b', {}, d.time)) : null, n > 1 ? h('div', {}, 'Trang ' + (p + 1) + '/' + n) : null), h('div.qr', {}, d.no, h('img', { src: qr, alt: 'QR' }))),
+      home ? [h('div.dau-in', {}, h('div', {}, window.ArtexLogo && d.kind !== 'CH' ? h('img', { src: window.ArtexLogo, alt: 'ARTEX', style: 'height:11mm;display:block;margin:0 auto 1mm' }) : null, h('h3', {}, co)), h('h2', {}, title), h('div', {}, d.time ? h('div.tg', {}, 'Thời gian: ', h('b', {}, d.time)) : null, n > 1 ? h('div', {}, 'Trang ' + (p + 1) + '/' + n) : null), h('div.qr', {}, d.no, h('img', { src: qr, alt: 'QR' }))),
         bkMeta([['TÊN CƠ SỞ', d.site || d.teamName], ['TÀI XẾ', d.driver], ['BIỂN SỐ XE', d.plate]].concat(meta.filter(function (x) { return ['Số phiếu', 'Tên cơ sở', 'Tài xế', 'BS xe', 'Thời gian'].indexOf(x[0]) < 0; })))]
         : [bkHead(title, qr, co), bkMeta(meta.concat([['Trang', n > 1 ? (p + 1) + '/' + n : '']]))],
       h('table', {}, h('colgroup', {}, C.map(function (c) { return h('col', { style: 'width:' + c[1] / W * 100 + '%' }); })), h('thead', {}, headRows(C)),
