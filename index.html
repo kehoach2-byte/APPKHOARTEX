@@ -848,23 +848,23 @@ function artexCore(env) {
     v.types = Object.keys(ARTEX_TYPES).filter(function (t) { return types[t]; }); v.mine = v.lines.length > 0; return v;
   }
   function queueItems(u) {
-    var use = usage(), today = env.today();
+    var use = usage(), today = env.today(), giu = new Date(Date.parse(today + 'T00:00:00Z') - 2 * 864e5).toISOString().slice(0, 10); // Lịch chưa xuất giữ ở Đang chờ 48 giờ sau ngày xuất
     return store.all('HangCho').filter(function (q) { return !q.adopted; }).concat(store.all('LichXuat').filter(function (d) { return !d.deletedAt; }).map(fromSupply)).map(function (q) { return queueView(q, use, u); }).filter(function (v) { return v.mine; }).map(function (v) {
-      v.open = !v.gone && !v.closed && v.types.length > 0 && (v.kind === 'inbox' || v.date >= today || v.started); v.late = !v.open && !v.gone && !v.closed && v.types.length > 0; return v;
+      var con = !v.gone && !v.closed && v.types.length > 0; v.open = con && (v.kind === 'inbox' || v.date >= giu || v.started); v.stuck = con && !v.open; v.late = con && v.kind !== 'inbox' && v.date < today; return v; // stuck: quá 48 giờ vẫn chưa xuất, để riêng, không tính là đã xong
     });
   }
   function queueList(p, u) {
-    var q = artexPlain(p.q).trim().split(/\s+/).filter(Boolean), cType = { '': 0, receipt: 0, frame: 0, npl: 0 }, cOpen = 0, cOld = 0, rows = [];
+    var q = artexPlain(p.q).trim().split(/\s+/).filter(Boolean), cType = { '': 0, receipt: 0, frame: 0, npl: 0 }, cOpen = 0, cLate = 0, cOld = 0, want = p.old === 'late' ? 'late' : p.old ? 'old' : 'open', rows = [];
     queueItems(u).forEach(function (v) {
       var hay = artexPlain([v.no, v.teamName, v.teamCode, v.by, v.src, v.date.split('-').reverse().join('/')].concat(v.lines.map(function (l) { return [l.label, l.sku, l.desc, l.contract, l.pi].join(' '); })).join(' '));
       if (!q.every(function (w) { return hay.indexOf(w) >= 0; })) return;
-      var hasType = !p.type || v.lines.some(function (l) { return l.types.indexOf(p.type) >= 0; }), hasOld = !!p.old !== v.open;
+      var hasType = !p.type || v.lines.some(function (l) { return l.types.indexOf(p.type) >= 0; }), at = v.open ? 'open' : v.stuck ? 'late' : 'old', hasOld = at === want;
       if (hasOld) { cType['']++; ['receipt', 'frame', 'npl'].forEach(function (t) { if (v.lines.some(function (l) { return l.types.indexOf(t) >= 0; })) cType[t]++; }); }
-      if (hasType) { if (v.open) cOpen++; else cOld++; }
+      if (hasType) { if (at === 'open') cOpen++; else if (at === 'late') cLate++; else cOld++; }
       if (hasType && hasOld) rows.push(v);
     });
-    rows.sort(function (a, b) { return (p.old ? -1 : 1) * (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) || (a.no < b.no ? -1 : 1); });
-    return { items: rows.slice(0, 200), total: rows.length, counts: { type: cType, open: cOpen, old: cOld }, link: linkInfo(), rev: counter('rev') };
+    rows.sort(function (a, b) { return (want === 'open' ? 1 : -1) * (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) || (a.no < b.no ? -1 : 1); });
+    return { items: rows.slice(0, 200), total: rows.length, counts: { type: cType, open: cOpen, late: cLate, old: cOld }, link: linkInfo(), rev: counter('rev') };
   }
   /** Nhận lịch để lập phiếu ở một phân hệ. Người khác đã nhận thì hỏi lại. */
   function queueTake(p, u) {
@@ -1408,7 +1408,7 @@ function artexCore(env) {
       var d = store.all(ARTEX_TYPES[t].table).filter(function (x) { return !x.deletedAt && (x.no === code || x.id === code || x.oldId === code || x.no.toUpperCase() === code.toUpperCase()); })[0];
       if (d) return { type: t, doc: show(t, d) };
     }
-    if (!p.loai || p.loai === 'lich') { var q = queueItems(u).filter(function (v) { return v.no.toUpperCase() === code.toUpperCase(); })[0]; if (q) return { type: 'queue', no: q.no, old: !q.open }; } // Kho quét QR trên lịch
+    if (!p.loai || p.loai === 'lich') { var q = queueItems(u).filter(function (v) { return v.no.toUpperCase() === code.toUpperCase(); })[0]; if (q) return { type: 'queue', no: q.no, old: q.open ? false : q.stuck ? 'late' : true }; } // Kho quét QR trên lịch
     fail('NOT_FOUND', 'Không tìm thấy phiếu ' + code + ', hoặc tài khoản chưa có quyền xem.');
   }
 
@@ -4392,17 +4392,17 @@ var Q = { type: '', old: false, q: '' };
 function linkNote(l) { return !l ? 'Chưa đồng bộ lần nào.' : 'Cập nhật ' + vnTime(l.at) + (l.errors.length ? ', ' + l.errors.length + ' mục bị bỏ qua' : ''); }
 VIEW.queue = async function () {
   if (!canQueue()) return go('home'); var box = h('div', {}, skel(4)), note = h('p.nho.mo', { role: 'status' }), seq = 0, ts = ['receipt', 'frame', 'npl'].filter(can), MAU = { receipt: 'xanh', frame: 'lam', npl: 'tim' }, shown = [];
-  var tType = tiles(Q.type || '', [['', 'Tất cả', 'muc']].concat(ts.map(function (t) { return [t, DEPOT[t], TYPE[t].icon, MAU[t]]; })), function (v) { Q.type = v; load(); }, 'Phân hệ'), tOld = tiles(!!Q.old, [[false, 'Đang chờ', 'lich', 'vang'], [true, 'Đã xong, quá ngày', 'su']], function (v) { Q.old = v; load(); }, 'Trạng thái lịch');
+  var tType = tiles(Q.type || '', [['', 'Tất cả', 'muc']].concat(ts.map(function (t) { return [t, DEPOT[t], TYPE[t].icon, MAU[t]]; })), function (v) { Q.type = v; load(); }, 'Phân hệ'), tOld = tiles(Q.old || false, [[false, 'Đang chờ', 'lich', 'vang'], ['late', 'Quá 48 giờ, chưa xuất', 'cham', 'do'], [true, 'Đã xong', 'su']], function (v) { Q.old = v; load(); }, 'Trạng thái lịch');
   shell([head('Lịch chờ xuất', h('span.phai'), btn('In lịch', async function () { if (!shown.length) throw new Error('Không có lịch để in.'); await lib(); await queuePrint(shown); }, '', 'in'), btn('Lấy lịch mới nhất', async function () { var r = await call('link.sync', { force: boss() }); await load(); toast(r.link && r.link.errors.length ? 'Đã cập nhật, có ' + r.link.errors.length + ' mục bị bỏ qua' : 'Đã cập nhật lịch'); }, 'chinh')),
     h('div.bo-loc', {}, h('div.luoi', { style: 'max-width:760px' }, field('Tìm số lịch, tổ, mã hàng', searchBox(Q.q, null, function (v) { Q.q = v; load(); }), { w: 'w3' })),
       h('div.tang', {}, tileGroup('Phân hệ', tType), tileGroup('Trạng thái lịch', tOld)), note), box]);
   async function load() {
-    var id = ++seq, r = await call('queue.list', Q); if (id !== seq || S.route !== 'queue') return; shown = r.items; note.textContent = linkNote(r.link); if (r.counts) { tType.count(r.counts.type); tOld.count({ false: r.counts.open, true: r.counts.old }); } var day = '';
-    box.replaceChildren(r.items.length ? h('div.cot', { style: 'gap:10px' }, r.items.map(function (q) { var sep = q.date !== day ? h('h2', { style: 'margin-top:8px' }, (q.date === today() ? 'Hôm nay, ' : '') + vnDate(q.date)) : null; day = q.date; return [sep, card(q)]; })) : h('div.ds', {}, empty(Q.q || Q.type ? 'Không có lịch khớp bộ lọc.' : Q.old ? 'Chưa có lịch cũ.' : 'Không có lịch nào đang chờ.')));
+    var id = ++seq, r = await call('queue.list', Q); if (id !== seq || S.route !== 'queue') return; shown = r.items; note.textContent = linkNote(r.link); if (r.counts) { tType.count(r.counts.type); tOld.count({ false: r.counts.open, late: r.counts.late, true: r.counts.old }); } var day = '';
+    box.replaceChildren(r.items.length ? h('div.cot', { style: 'gap:10px' }, r.items.map(function (q) { var sep = q.date !== day ? h('h2', { style: 'margin-top:8px' }, (q.date === today() ? 'Hôm nay, ' : '') + vnDate(q.date)) : null; day = q.date; return [sep, card(q)]; })) : h('div.ds', {}, empty(Q.q || Q.type ? 'Không có lịch khớp bộ lọc.' : Q.old === 'late' ? 'Không có lịch nào quá 48 giờ mà chưa xuất.' : Q.old ? 'Chưa có lịch đã xong.' : 'Không có lịch nào đang chờ.')));
   }
   function card(q) {
     var left = q.lines.filter(function (l) { return l.remaining > 0 && l.types.length; }), labels = q.lines.map(function (l) { return l.label + (l.kho ? ' kho ' + l.kho : ''); }).filter(function (x, i, a) { return a.indexOf(x) === i; });
-    return h('section.phan', {}, h('div.hang', { style: 'align-items:flex-start' }, h('div', { style: 'flex:1 1 220px' }, h('h3', {}, q.no, ' ', labels.map(function (x) { return [tag(x, q.kind === 'inbox' ? 'vang' : 'xuat'), ' ']; })), h('p', { style: 'margin-top:4px' }, h('b', {}, q.teamName || 'Chưa có tổ'), q.driver || q.plate ? ', ' + [q.driver, q.plate].filter(Boolean).join(' ') : ''), q.by ? h('p.nho.mo', {}, 'Người lập: ' + q.by) : null),
+    return h('section.phan', {}, h('div.hang', { style: 'align-items:flex-start' }, h('div', { style: 'flex:1 1 220px' }, h('h3', {}, q.no, ' ', q.late ? [tag('Quá ngày, chưa xuất đủ', 'do'), ' '] : null, labels.map(function (x) { return [tag(x, q.kind === 'inbox' ? 'vang' : 'xuat'), ' ']; })), h('p', { style: 'margin-top:4px' }, h('b', {}, q.teamName || 'Chưa có tổ'), q.driver || q.plate ? ', ' + [q.driver, q.plate].filter(Boolean).join(' ') : ''), q.by ? h('p.nho.mo', {}, 'Người lập: ' + q.by) : null),
       h('div.hang', { style: 'gap:8px;justify-content:flex-end' }, btn('In', async function () { await lib(); await queuePrint([q]); }, 'nho-nut', 'in'), q.gone ? tag('Đã hủy ở nguồn', 'do') : q.closed ? tag('Cung ứng đã kết thúc') : left.length ? btn(q.kind === 'inbox' ? 'Kiểm tra và nhận' : q.docs.length ? 'Xuất tiếp' : 'Lập phiếu', function () { return take(q, left); }, 'chinh') : tag(q.kind === 'inbox' ? 'Đã nhận' : 'Đã xuất đủ', 'xanh'))),
       h('div', { style: 'margin-top:10px' }, q.lines.slice(0, 6).map(function (l) { return h('div', { style: 'display:flex;gap:12px;padding:7px 0;border-top:1px solid #e6ece9' }, h('span', { style: 'flex:1' }, h('b', {}, l.sku), l.sku ? '  ' : '', l.desc), h('span.so' + (l.remaining > 0 ? '.dam' : '.mo'), { style: 'white-space:nowrap' }, l.remaining > 0 ? (q.kind === 'inbox' ? '' : 'còn ') + num(l.remaining) + ' ' + l.unit : 'đủ')); }), q.lines.length > 6 ? h('p.nho.mo', {}, 'và ' + (q.lines.length - 6) + ' dòng nữa') : null),
       left.length ? Object.keys(q.claims).map(function (t) { return h('p.nho', { style: 'margin-top:8px;color:#7d4c06' }, DEPOT[t] + ': ' + q.claims[t].by + ' đã nhận lúc ' + vnTime(q.claims[t].at)); }) : null,
