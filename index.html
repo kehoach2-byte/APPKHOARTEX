@@ -333,6 +333,8 @@ dialog{border-radius:18px}
 .ky-bang{width:100%;max-width:560px;aspect-ratio:900/340;height:auto;border:2px solid #9fd3c0;border-radius:14px;background:#fff linear-gradient(transparent calc(80% - 1px),#cfe3da calc(80% - 1px),#cfe3da 80%,transparent 80%);touch-action:none;cursor:crosshair}
 .nut.ky-nut{gap:10px;background:#fff;border-color:#b9d4c8}.nut.ky-nut img{height:28px;max-width:90px;object-fit:contain}.nut.ky-nut.chua{border:1.5px dashed #f59e0b;color:#92400e;background:#fffbeb}}
 @media screen{.qc-hit.cho{background:#fffbeb;border-color:#fcd88a;color:#92400e}}
+.ma-so{text-align:center;font-weight:700;line-height:1;font-size:18px;color:inherit;white-space:nowrap;margin-top:3px}.ma-so b{font-size:1.75em;letter-spacing:.03em}.to-in .ma-so{font-size:12pt;margin-top:.6mm}.to-in.bk .bk-dau+.meta{min-height:24mm}.ve.ve-ch .t img{width:57mm}.ve .ma-so{font-size:16pt;margin-top:-1mm}.ve .ma-so b{display:inline;border:0;padding:0;font-size:2em}dialog.ma-to[open]{flex-direction:column;gap:6px}dialog.ma-to .ma-so{font-size:34px}
+.chon-ma{display:grid;gap:10px}.chon-ma button{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;text-align:left;align-items:center;border:1px solid var(--vien);border-radius:12px;background:#fff;padding:12px 14px;cursor:pointer;min-height:64px}.chon-ma button .ma-so{color:var(--la);grid-row:1/3}
 img[alt^="QR"]{cursor:zoom-in}dialog.ma-to{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#fff;cursor:zoom-out}dialog.ma-to[open]{display:flex;align-items:center;justify-content:center}dialog.ma-to img{width:min(98vw,96vh,620px);height:auto;image-rendering:pixelated}.xem-cong{max-width:860px;margin:0 auto;padding:20px 16px;display:flex;flex-direction:column;gap:14px}.xem-cong h1{font-size:22px}.xem-tt{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}.xem-tt dt{color:var(--mo,#5b6b63)}.xem-tt dd{margin:0;font-weight:600}.xem-cong tr.chon td{background:#fff6d6}.xem-cong td.do{color:#b42318;font-weight:700}.xem-cong .nho.do{color:#b42318}.moc{list-style:none;margin:0;padding:0 0 0 6px}.moc li{position:relative;padding:0 0 14px 22px;border-left:2px solid #9fcdbd}.moc li:last-child{border-color:transparent;padding-bottom:0}.moc li:before{content:'';position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:#0f7a56}.ma-an{-webkit-text-security:disc;text-security:disc}</style>
 </head>
 <body>
@@ -804,7 +806,7 @@ function artexCore(env) {
     var d = store.get('LichXuat', id.slice(3)); return d ? fromSupply(d) : null;
   }
   function fromSupply(d) {
-    return { id: 'lx:' + d.id, no: d.no, pub: d.pub || '', src: 'Cung ứng', kind: 'schedule', date: d.date, teamCode: d.teamCode, teamName: d.teamName, by: d.ownerName, driver: d.driver, plate: d.plate, time: '', gone: d.deletedAt ? 1 : 0, closed: d.closed ? 1 : 0, claims: d.claims || {},
+    return { id: 'lx:' + d.id, no: d.no, pub: d.pub || '', ma: d.ma || 0, src: 'Cung ứng', kind: 'schedule', date: d.date, teamCode: d.teamCode, teamName: d.teamName, by: d.ownerName, driver: d.driver, plate: d.plate, time: '', gone: d.deletedAt ? 1 : 0, closed: d.closed ? 1 : 0, claims: d.claims || {},
       lines: d.lines.map(function (l) { var o = {}; Object.keys(l).forEach(function (k) { o[k] = l[k]; }); o.remaining = artexRound(l.qty - (l.before || 0)); return o; }) };
   }
   /** Số đã xuất theo từng dòng lịch, tính từ phiếu đang dùng. Sửa hoặc xóa phiếu là số tự đúng lại. */
@@ -837,7 +839,7 @@ function artexCore(env) {
   }
   function queueView(q, use, u) {
     var o = use[q.id] || { used: {}, docs: [] }, types = {}, inbox = q.kind === 'inbox';
-    var v = { id: q.id, no: q.no, pub: q.pub || '', src: q.src, kind: q.kind, docKind: inbox ? q.docKind : 'Xuất', date: q.date, teamCode: q.teamCode, teamName: q.teamName, by: q.by, driver: q.driver, plate: q.plate, time: q.time, gone: q.gone, closed: q.closed || 0, claims: {}, started: o.docs.length > 0, docs: o.docs.filter(function (x) { return can(u, x.type); }) };
+    var v = { id: q.id, no: q.no, pub: q.pub || '', ma: q.ma || 0, src: q.src, kind: q.kind, docKind: inbox ? q.docKind : 'Xuất', date: q.date, teamCode: q.teamCode, teamName: q.teamName, by: q.by, driver: q.driver, plate: q.plate, time: q.time, gone: q.gone, closed: q.closed || 0, claims: {}, started: o.docs.length > 0, docs: o.docs.filter(function (x) { return can(u, x.type); }) };
     Object.keys(q.claims || {}).forEach(function (t) { if (can(u, t)) v.claims[t] = q.claims[t]; });
     v.lines = q.lines.map(function (l) {
       var c = {}; Object.keys(l).forEach(function (k) { c[k] = l[k]; }); c.label = inbox ? 'Phiếu từ ' + q.src : ARTEX_SCHEDULES[l.kind][0]; c.types = (inbox ? [q.type] : artexLineTypes(l)).filter(function (t) { return can(u, t); });
@@ -1042,6 +1044,7 @@ function artexCore(env) {
   function commit(type, d, u, rid) {
     d.version = (d.version || 0) + 1; d.updatedAt = env.now(); d.updatedBy = actor(u);
     if (!d.pub) d.pub = 'x' + String(env.uuid()).replace(/-/g, '').slice(0, 22); // Khóa ngẫu nhiên in trên QR: ai quét cũng xem được bản chỉ xem
+    if (!d.ma) d.ma = bump('ma', 10000); // Số truy xuất 5 chữ số in dưới mã QR, chạy liên tục cho mọi loại phiếu, không dùng lại
     d.rids = list(d.rids).concat(rid).slice(-6);
     store.put(ARTEX_TYPES[type].table, d); bump('rev');
   }
@@ -1091,6 +1094,7 @@ function artexCore(env) {
       var over = contractOver(d, id).concat(queueOver(d, id)); if (over.length) fail('OVER', 'Số lượng vượt mức cho phép.', { over: over });
     }
     d.id = id; d.rids = old ? old.rids : []; d.version = old ? old.version : 0;
+    if (old) { d.pub = old.pub; d.ma = old.ma; } // Sửa phiếu vẫn giữ mã QR đã in
     d.no = old ? old.no : nextNo(type, d.kind); d.ownerId = old ? old.ownerId : u.id; d.ownerName = old ? old.ownerName : u.name;
     d.createdAt = old ? old.createdAt : env.now(); d.prints = old ? old.prints : []; d.events = old ? old.events : []; d.released = null; d.deletedAt = 0;
     if (type === 'receipt') { d.qc = old && old.qc || null; d.qcAllow = old && old.qcAllow || null; d.scans = old && old.scans || []; if (d.qc) d.lines.forEach(function (l, i) { var o = old.lines[i]; if (o) { l.good = o.good; l.bad = o.bad; l.reason = o.reason; if (o.faults) l.faults = o.faults; else delete l.faults; } }); }
@@ -1387,6 +1391,14 @@ function artexCore(env) {
     rows.forEach(function (d) { if (d.teamName) teams[d.teamName] = 1; d.lines.forEach(function (l) { var o = sk[l.sku] || (sk[l.sku] = { unit: l.unit, descs: [] }); if (o.descs.indexOf(l.desc) < 0) o.descs.push(l.desc); if (l.contract) cons[l.contract] = l.pi || cons[l.contract] || ''; }); });
     return { skus: Object.keys(sk).map(function (k) { return { code: k, name: sk[k].descs[0], unit: sk[k].unit, descs: sk[k].descs }; }), teams: Object.keys(teams), contracts: Object.keys(cons).map(function (k) { return { code: k, pi: cons[k] }; }) };
   }
+  /** Gõ 3 (hoặc 4) số cuối: mọi phiếu có số truy xuất tận cùng như vậy, mới nhất trước */
+  function maFind(p, u) {
+    var s = String(p.so || ''), out = [], has = {}; if (!/^\d{3,5}$/.test(s)) fail('INVALID', 'Gõ 3 số cuối in dưới mã QR.');
+    var hit = function (x) { return x.ma && String(x.ma).slice(-s.length) === s; };
+    Object.keys(ARTEX_TYPES).forEach(function (t) { if (can(u, t)) store.all(ARTEX_TYPES[t].table).forEach(function (x) { if (!x.deletedAt && hit(x)) { has[x.ma] = 1; out.push({ ma: x.ma, no: x.no, date: x.date, team: x.teamName || x.site || '', kind: x.kind, type: t, src: x.sourceNo || '', sku: list(x.lines).map(function (l) { return l.sku || l.desc; }).filter(Boolean).slice(0, 3).join(', ') }); } }); });
+    queueItems(u).forEach(function (q) { if (hit(q) && !has[q.ma]) out.push({ ma: q.ma, no: q.no, date: q.date, team: q.teamName || '', kind: 'Lịch', type: 'supply', sku: list(q.lines).map(function (l) { return l.sku; }).slice(0, 3).join(', ') }); });
+    return { items: out.sort(function (a, b) { return b.ma - a.ma; }).slice(0, 20) };
+  }
   function docFind(p, u) {
     var map = { nhap: ['receipt', 'frame', 'npl'], xuat: ['receipt', 'frame', 'npl'], qc: ['qc'], khungsat: ['frame'], lich: ['supply'], npl: ['npl'], xuattam: ['temp'] }, code = text(p.code, 200, 'code', 'Mã phiếu');
     var types = p.loai ? (map.hasOwnProperty(p.loai) ? map[p.loai] : []) : Object.keys(ARTEX_TYPES);
@@ -1665,7 +1677,7 @@ function artexCore(env) {
     'app.poll': function (p) { return { rev: counter('rev'), cat: counter('cat') }; },
     'bad.list': badList, 'bad.get': badGet, 'bad.find': badFind, 'fix.list': fixList, 'fix.report': fixReport, 'fix.signs': fixSigns,
     'status.list': statusList, 'issued.docs': issuedDocs, 'npl.stock': nplStock, 'report.month': monthReport, 'qc.sources': qcSources, 'qc.source': qcSource, 'qc.scan': qcScan, 'qc.mark': qcMark, 'qc.unmark': qcUnmark, 'photo.get': photoGet, 'frame.hints': frameHints,
-    'doc.list': docList, 'doc.find': docFind, 'queue.list': queueList,
+    'doc.list': docList, 'doc.find': docFind, 'ma.find': maFind, 'queue.list': queueList,
     'link.status': function (p, u) { needBoss(u); return { link: linkInfo(), url: env.hub ? env.hub.url() : '' }; },
     'doc.get': function (p, u) { return { doc: show(typeOf(p, u), load(p.type, p.id, u)) }; },
     'supply.sign.attach': supplySignAttach, 'data.purge': dataPurge,
@@ -2218,12 +2230,17 @@ var libP = null;
 /* Bấm vào bất kỳ mã QR nào trong app: chỉ hiện mã đó phóng to cho thiết bị quét. Bấm lần nữa hoặc Esc để đóng. */
 var MAQR = new Map();
 function giuQR() { // Mọi mã QR đều do ArtexQR.png vẽ: nhớ nội dung theo ảnh để vẽ lại cỡ lớn
-  var ve = ArtexQR.png; if (ve.giu) return;
+  var cu = ArtexQR.png; if (cu.giu) return;
+  var ve = function (chu, co) { // Mã ngắn toàn chữ hoa và số: ghi kiểu chữ-số để mã chỉ còn 25 x 25 ô, viền trắng vừa đủ
+    if (chu.indexOf(MA_NEN) !== 0 || !window.qrcode) return cu(chu, co); var q = window.qrcode(0, 'M'); q.addData(chu, 'Alphanumeric'); q.make();
+    var n = q.getModuleCount(), k = Math.max(1, Math.floor((co || 320) / (n + 4))), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = (n + 4) * k; x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#000';
+    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) if (q.isDark(i, j)) x.fillRect((j + 2) * k, (i + 2) * k, k, k); return c.toDataURL('image/png');
+  };
   ArtexQR.png = function (chu, co) { var u = ve(chu, co); MAQR.delete(u); MAQR.set(u, chu); if (MAQR.size > 800) MAQR.delete(MAQR.keys().next().value); return u; }; ArtexQR.png.giu = ve;
 }
 document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest && e.target.closest('img'); if (!a || !MAQR.has(a.src)) return; e.preventDefault(); e.stopPropagation();
-  var d = h('dialog.ma-to', { 'aria-label': 'Mã QR phóng to, bấm để đóng', onclick: function () { d.close(); }, onclose: function () { d.remove(); } }, h('img', { src: ArtexQR.png.giu(MAQR.get(a.src), 1200), alt: 'Mã phóng to' }));
+  var d = h('dialog.ma-to', { 'aria-label': 'Mã QR phóng to, bấm để đóng', onclick: function () { d.close(); }, onclose: function () { d.remove(); } }, h('img', { src: ArtexQR.png.giu(MAQR.get(a.src), 1200), alt: 'Mã phóng to' }), soTo(a.src));
   document.body.append(d); d.showModal();
 }, true);
 function lib() {
@@ -2239,8 +2256,14 @@ function lib() {
   return libP;
 }
 /** Mã QR ngắn: chỉ gồm khóa của phiếu (và số dòng, mã thẻ), ô mã to hơn nên điện thoại dễ đọc. Phiếu chưa có khóa thì dùng mã dài như trước. */
+var MA_NEN = 'HTTPS://APPKHOARTEX.WEB.APP/'; // Chữ hoa để mã QR ít ô nhất
+/** Mã theo số truy xuất: 12345 là phiếu, 12345-1-2 là dòng 1 pallet 2, D1 thẻ đạt, X1 thẻ loại, L thẻ lẻ chiếc */
+function qrMa(ma, card) { return MA_NEN + ma + (card ? '-' + String(card).replace('~', '-').replace('DAT', 'D').replace('LOAI', 'X') : ''); }
+function docMaSo(raw) { var m = /(?:^|\/|[?&]q=)(\d{5})(?:-(\d+)-([DX]?\d+|L))?$/i.exec(String(raw || '').trim()); return m ? { k: m[1], line: m[2], card: m[3] ? m[3].toUpperCase().replace('D', 'DAT').replace('X', 'LOAI') : '' } : null; }
+/** Số in dưới mã QR: hai số đầu nhỏ, ba số cuối to để gõ */
+function soTo(qr) { var m = docMaSo(MAQR.get(qr)); return m ? h('div.ma-so', { title: 'Gõ 3 số cuối trong app để mở phiếu' }, m.k.slice(0, -3), h('b', {}, m.k.slice(-3))) : null; }
 function qrShort(pub, card) { return S.boot.appUrl + '?q=' + String(pub).slice(1) + (card ? '~' + card : ''); }
-function qrText(type, d) { if (d.pub) return qrShort(d.pub); return S.boot.appUrl + '?loai=' + TYPE[type].loai(d) + '&phieu=' + encodeURIComponent(d.no) + (d.pub ? '&k=' + d.pub : ''); }
+function qrText(type, d) { if (d.ma) return qrMa(d.ma); if (d.pub) return qrShort(d.pub); return S.boot.appUrl + '?loai=' + TYPE[type].loai(d) + '&phieu=' + encodeURIComponent(d.no) + (d.pub ? '&k=' + d.pub : ''); }
 var GRAB = null; // Đang tạo tệp để gửi Drive: giữ tệp lại, không tải về máy
 function download(name, blob) {
   if (GRAB) { GRAB.push([name, blob]); return; }
@@ -2289,7 +2312,7 @@ VIEW.xemlich = async function (id) {
   S.refresh = function () { get().then(function (n) { if (S.route === 'xemlich/' + encodeURIComponent(id)) { d = n; draw(); } }).catch(function () { }); };
   function reload(n) { d = n; S.homeAt = 0; draw(); }
   function draw() {
-    var live = d.state === 'wait' || d.state === 'part', moved = d.docs.length > 0 || d.lines.some(function (l) { return l.actual > 0; }), act = [], qr = h('div', { style: 'height:130px;width:130px' });
+    var live = d.state === 'wait' || d.state === 'part', moved = d.docs.length > 0 || d.lines.some(function (l) { return l.actual > 0; }), act = [], qr = h('div', { style: 'min-height:166px;width:130px' });
     if (fresh) act.push(btn('Lập lịch tiếp', function () { return go('lich/new'); }, 'chinh', 'them'));
     act.push(btn('In lịch', async function () { var r = await supplyPrint([d]); if (r) reload(r[0]); }, '', 'in')); if (!d.deletedAt && d.ownerId === S.user.id && !d.sig) act.push(btn('Gắn chữ ký của tôi', async function () { var r; try { r = await call('supply.sign.attach', { id: d.id }); } catch (e) { if (e.code !== 'NO_SIGN') throw e; if (!await signTool()) return; r = await call('supply.sign.attach', { id: d.id }); } reload(r.doc); toast('Đã gắn chữ ký vào ' + d.no); }, 'duong', 'sua')); if (!d.deletedAt && !d.closed) act.push(btn('Sửa lịch', function () { return go('lich/' + encodeURIComponent(d.id)); }, fresh ? '' : 'chinh'));
     act.push(h('button.nut.tron', { type: 'button', 'aria-label': 'Thao tác khác', onclick: function () { more(live, moved); } }, icon('cham')));
@@ -2303,7 +2326,7 @@ VIEW.xemlich = async function (id) {
           h('p', { style: 'margin-top:4px' }, [vnDate(x.date), x.driver, x.plate].filter(Boolean).join(', ') + ': ' + d.lines.filter(function (l) { return x.qty[l.id]; }).map(function (l) { return (l.sku || l.desc) + ' ' + num(x.qty[l.id]) + ' ' + l.unit; }).join('; ')));
       })) : h('p.mo', {}, Object.keys(d.claims || {}).length ? 'Kho đã nhận lịch, chưa lưu phiếu.' : 'Kho chưa nhận lịch này.'),
         Object.keys(d.claims || {}).map(function (t) { return h('p.nho.mo', { style: 'margin-top:8px' }, DEPOT[t] + ': ' + d.claims[t].by + ' nhận lúc ' + vnTime(d.claims[t].at)); }), d.lines.some(function (l) { return l.before; }) ? h('p.nho.mo', { style: 'margin-top:8px' }, 'Thực xuất gồm cả số đã xuất ở app cũ trước khi chuyển sang.') : null)));
-    lib().then(function () { qr.replaceChildren(h('img', { src: ArtexQR.png(supplyQr(d), 300), width: 130, height: 130, alt: 'QR lịch ' + d.no })); }).catch(function () { });
+    lib().then(function () { var u = ArtexQR.png(supplyQr(d), 300); qr.replaceChildren(h('img', { src: u, width: 130, height: 130, alt: 'QR lịch ' + d.no }), soTo(u) || ''); }).catch(function () { });
   }
   function more(live, moved) {
     var o = [['Lập lịch mới giống lịch này', function () { S.prefill = { kind: 'Xuất', date: today(), teamCode: d.teamCode, teamName: d.teamName, driver: d.driver, plate: d.plate, notes: d.notes, lines: d.lines.map(function (l) { var n = {}; ['kind', 'sku', 'desc', 'unit', 'qty', 'contractQty', 'deadline', 'contract', 'pi', 'notes'].forEach(function (k) { n[k] = l[k]; }); return n; }) }; return go('lich/new'); }], ['Tải Excel', function () { return supplyExcel([d]); }]];
@@ -2383,10 +2406,10 @@ VIEW.lich = async function (id) {
   if (from) S.dirty = true; draw();
 };
 
-function supplyQr(d) { if (d.pub) return qrShort(d.pub); return S.boot.appUrl + '?loai=lich&phieu=' + encodeURIComponent(d.no); }
+function supplyQr(d) { if (d.ma) return qrMa(d.ma); if (d.pub) return qrShort(d.pub); return S.boot.appUrl + '?loai=lich&phieu=' + encodeURIComponent(d.no); }
 /* Khung chung của mọi bảng kê CH: logo bên trái, tên công ty và tên bảng kê canh giữa, QR bên phải */
 function bkHead(title, qr, co) {
-  return h('div.bk-dau', {}, h('img.bk-logo', { src: window.ArtexLogoBK, alt: 'ARTEX 3H Đồng Tháp' }), h('div.bk-ten', {}, h('h3', {}, co || 'CÔNG TY CỔ PHẦN ARTEX ĐỒNG THÁP'), h('h2', {}, title)), qr ? h('div.bk-qr', {}, h('img', { src: qr, alt: 'QR' })) : h('div'));
+  return h('div.bk-dau', {}, h('img.bk-logo', { src: window.ArtexLogoBK, alt: 'ARTEX 3H Đồng Tháp' }), h('div.bk-ten', {}, h('h3', {}, co || 'CÔNG TY CỔ PHẦN ARTEX ĐỒNG THÁP'), h('h2', {}, title)), qr ? h('div.bk-qr', {}, h('img', { src: qr, alt: 'QR' }), soTo(qr)) : h('div'));
 }
 function bkMeta(a) { return h('div.meta', {}, a.filter(function (x) { return x[1]; }).map(function (x) { return h('span', {}, x[0] + ': ', h('b', {}, x[1])); })); }
 function bkMats(mats, other) {
@@ -2907,13 +2930,13 @@ async function qcPage(id, kind) {
   }
   /* Phiếu vừa lưu hoặc vừa chọn trong bảng kê */
   function show(d) {
-    shown = d; if (!d) return card.replaceChildren(); var qr = h('div', { style: 'width:180px;height:180px' }), v = function (x) { return x == null ? '—' : num(x); };
+    shown = d; if (!d) return card.replaceChildren(); var qr = h('div', { style: 'width:180px;min-height:216px' }), v = function (x) { return x == null ? '—' : num(x); };
     card.replaceChildren(h('section.phan.qc-phieu', {}, h('div.hang', {}, h('h2', {}, d.no), tag(d.kind, d.kind === 'Nhập' ? 'xanh' : 'xuat'), d.goods === 'frame' ? tag('Khung sắt', 'xuat') : '', status(d), h('span.phai'), h('button.nut.chu', { type: 'button', onclick: function () { show(null); } }, 'Đóng')),
       d.sourceId && d.kind === 'Nhập' && d.goods !== 'frame' && !d.deletedAt ? h('p.qc-hit', { role: 'status', style: 'margin:0 0 12px' }, 'Đã ghi đạt / loại vào bảng kê ' + d.sourceNo + '. Thủ kho kiểm tra và phát hành phiếu nhập; phát hành xong mới in thẻ đạt / loại và giao sửa hàng loại.') : null,
       h('div.qc-ct', {}, h('div', {}, h('dl.tt', { style: 'margin:0' }, [['Ngày', vnDate(d.date)], ['Tổ đan', d.teamName], ['Tài xế', d.driver], ['Biển số xe', d.plate], ['Phiếu nguồn', d.sourceNo || '—'], ['Nhân viên QC', d.ownerName]].filter(function (x) { return x[1]; }).map(function (x) { return h('div', {}, h('dt', {}, x[0]), h('dd', {}, x[1])); })),
         d.lines.map(function (l, i) { return h('div.qc-kq', {}, h('b', {}, (d.lines.length > 1 ? i + 1 + '. ' : '') + l.sku), ' ' + l.desc, h('div.hang', { style: 'gap:4px 18px' }, [['Tổng', l.qty], ['Đạt', l.good], ['Sửa', l.repair], ['Loại', l.bad]].map(function (x) { return h('span', {}, x[0] + ' ', h('b', {}, v(x[1]))); })), [l.pi && 'PI ' + l.pi, l.contract && 'HĐ ' + l.contract, l.reason && 'Lỗi: ' + l.reason, l.notes && 'Ghi chú: ' + l.notes].filter(Boolean).map(function (t) { return h('div.nho', {}, t); })); })), qr),
       h('div.hang', {}, acts(d, 1))));
-    lib().then(function () { qr.replaceChildren(h('img', { src: ArtexQR.png(qrText('qc', d), 400), width: 180, height: 180, alt: 'QR phiếu ' + d.no })); }).catch(function () { });
+    lib().then(function () { var u = ArtexQR.png(qrText('qc', d), 400); qr.replaceChildren(h('img', { src: u, width: 180, height: 180, alt: 'QR phiếu ' + d.no }), soTo(u) || ''); }).catch(function () { });
   }
   async function edit(d) {
     if (S.dirty && !await ask({ title: 'Bỏ nội dung đang nhập?', ok: 'Bỏ', no: 'Nhập tiếp', danger: true })) return; wipe(d.kind); old = d; D = clone(d); stripMeta(D); say.textContent = ''; show(null); draw(); host.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -3672,7 +3695,7 @@ VIEW.view = async function (type, id) {
   if ((type === 'receipt' || type === 'frame') && !d.qcs) { var at = S.route; call('doc.get', { type: type, id: id }).then(function (r) { if (S.route === at && d.version === r.doc.version && r.doc.qcs.length) reload(r.doc); }).catch(function () { }); }
   function reload(n) { if (!n.qcs && d.qcs) n.qcs = d.qcs; d = n; S.homeAt = 0; draw(); }
   function draw() {
-    var locked = !!d.released, dead = !!d.deletedAt, out = d.kind === 'Xuất', o = d.out || {}, s = sumLine(d), qr = h('div', { style: 'height:150px;width:150px' }), act = [], bar = null, note = (function () { var t = S.cardNote; S.cardNote = null; return t ? h('p.dam.qc-hit', { role: 'status' }, t) : null; })();
+    var locked = !!d.released, dead = !!d.deletedAt, out = d.kind === 'Xuất', o = d.out || {}, s = sumLine(d), qr = h('div', { style: 'min-height:186px;width:150px' }), act = [], bar = null, note = (function () { var t = S.cardNote; S.cardNote = null; return t ? h('p.dam.qc-hit', { role: 'status' }, t) : null; })();
     var info = [['Ngày', vnDate(d.date) + (d.sundayDate ? ' (xe đi ' + vnDate(d.sundayDate) + ')' : '')], [d.supplier ? 'Nhà cung cấp' : 'Tổ', d.teamName], ['Tên cơ sở', d.site], ['Tài xế', d.driver], ['Biển số', d.plate], ['Giờ', d.time], ['Hợp đồng', d.contract], ['Lý do xuất', d.reason], ['Nhóm hàng', type === 'qc' ? (d.goods === 'frame' ? 'Khung sắt' : 'Hàng thô') : type === 'npl' ? (d.goods === 'raw' ? 'Hàng thô ADT' : 'NPL, khung sắt') : ''], ['Ngày nhập bảng kê', vnDate(d.billDate)], ['Ngày nhận lịch', vnDate(d.planDate)],
       ['Kết quả QC', type === 'receipt' && !out ? (d.qc ? d.qc.no + ', ' + d.qc.by + ', ' + vnTime(d.qc.at) : 'Chưa kiểm') : ''], ['QC được mở khi thiếu thẻ', d.qcAllow ? d.qcAllow.reason + ' (' + d.qcAllow.by + ')' : ''],
       ['Thẻ pallet đã quét', d.cards ? d.cards.got + '/' + d.cards.need + (d.cards.allow ? ', quản lý cho phép mở' : '') : ''], ['Phiếu nguồn', d.sourceNo], ['Theo lịch', d.queueNo],
@@ -3700,7 +3723,7 @@ VIEW.view = async function (type, id) {
         h('div.cuon', {}, h('table.bang.xem-dong', {}, h('thead', {}, h('tr', {}, cols.map(function (c) { return h('th' + (c[3] ? '.n' : ''), {}, c[0]); }))), h('tbody', {}, d.lines.map(function (l) { return h('tr', {}, cols.map(function (c) { var v = c[1](l); return h('td' + (c[3] ? '.n' : '') + (c[2] ? '.' + c[2] : ''), { 'data-l': c[0] }, c[3] ? num(v) : v || ''); })); }))))),
       qcView(d), type === 'frame' ? scaleView(d, reload) : null,
       log.length ? h('details.phan', {}, h('summary.dam', { style: 'cursor:pointer' }, 'Lịch sử phát hành và in'), h('p.nho.mo', { style: 'margin:8px 0' }, 'App ghi nhận lệnh in, không biết máy in đã ra giấy hay chưa.'), log.map(function (e) { return h('p', { style: 'padding:6px 0' }, h('b', {}, e.t), '  ', h('span.mo', {}, e.by + ', ' + vnTime(e.at))); })) : null));
-    lib().then(function () { qr.replaceChildren(h('img', { src: ArtexQR.png(qrText(type, d), 300), width: 150, height: 150, alt: 'QR mở phiếu ' + d.no })); }).catch(function () { });
+    lib().then(function () { var u = ArtexQR.png(qrText(type, d), 300); qr.replaceChildren(h('img', { src: u, width: 150, height: 150, alt: 'QR mở phiếu ' + d.no }), soTo(u) || ''); }).catch(function () { });
   }
   function more() {
     var o = [];
@@ -3710,7 +3733,7 @@ VIEW.view = async function (type, id) {
       if (d.qcAllow) return toast('Đã cho phép: ' + d.qcAllow.reason); var r = await ask({ title: 'Cho phép QC mở ' + d.no + '?', text: 'Dùng khi không có thẻ pallet để quét (mất hoặc hỏng hết). Lý do được ghi vào lịch sử.', reason: 'Lý do (VD: thẻ pallet bị rách hết)', ok: 'Cho phép' });
       if (r) { reload((await call('receipt.qcAllow', { id: d.id, reason: r })).doc); toast('QC đã mở được phiếu kiểm của ' + d.no); }
     }]);
-    if (d.pub) o.push(['Truy xuất nguồn gốc', function () { return pubPage(qrShort(d.pub)); }]);
+    if (d.pub) o.push(['Truy xuất nguồn gốc', function () { return pubPage(d.ma ? qrMa(d.ma) : qrShort(d.pub)); }]);
     o.push(['Tải Excel', function () { return type === 'frame' ? frameBook([d], d.no) : type === 'receipt' || (type === 'npl' && d.kind === 'Xuất') ? excelForm([d]) : excelTable(type, [d], d.no); }]);
     if (!d.deletedAt) o.push(['Tạo phiếu mới giống phiếu này', function () {
       var n = clone(d); ['id', 'no', 'version', 'released', 'deletedAt', 'sourceId', 'sourceNo', 'queueId', 'queueNo', 'queueSrc', 'ownerName', 'prints', 'events', 'qcs', 'scales', 'time'].forEach(function (k) { delete n[k]; }); if (type === 'frame') n.scales = []; n.date = today(); n.sunday = false;
@@ -3963,7 +3986,7 @@ function nplSheets(d) {
     var rows = lines.slice(cut[p][0], cut[p][1]);
     var subInfo = [['Tài xế', d.driver], ['Biển số', d.plate], ['Thời gian', d.time], ['Ngày nhập BK', vnDate(d.billDate)], ['Ngày nhận lịch', vnDate(d.planDate)], n > 1 ? ['Trang', (p + 1) + '/' + n] : null].filter(function (x) { return x && x[1]; });
     var logoEl = h('div', {}, window.ArtexLogo ? h('img.npl-logo', { src: window.ArtexLogo, alt: 'ARTEX' }) : h('b', {}, 'ARTEX'));
-    var qrEl = h('div.npl-qr', {}, h('div', {}, d.no || ''), h('img', { src: qr, alt: 'QR' }));
+    var qrEl = h('div.npl-qr', {}, h('div', {}, d.no || ''), h('img', { src: qr, alt: 'QR' }), soTo(qr));
     if (!out) {
       var W = [3.5, 10, 18.5, 11, 5, 5, 5, 5, 5, 5, 5.5, 4.75, 4.75, 12];
       var fscCols = ['Non-FSC', 'FSC 100', 'FSC Mix', 'FSC Recycle'];
@@ -4051,7 +4074,7 @@ function nplSheets(d) {
           h('div.npl-title.out-split', {}, h('div.npl-co-top', {}, 'CÔNG TY CỔ PHẦN ARTEX ĐỒNG THÁP'), h('div.npl-co-bot', {}, 'BẢNG KÊ XUẤT HÀNG (ĐẦU XE)')),
           h('div.npl-bm-meta', {}, h('div', {}, 'Bộ phận: ', h('b', { style: 'margin-left:1mm' }, o.department || 'Nhà máy')), h('div', {}, 'Người phụ trách: ', h('b', { style: 'margin-left:1mm' }, o.supervisor || 'Nguyễn Hữu Hiếu')), h('div', {}, 'Cập nhật BM ngày: ', h('b', { style: 'margin-left:1mm' }, '01/12/2017')), h('div', {}, 'BB số: ', h('b', { style: 'margin-left:1mm' }, d.no || '')))),
         h('div.npl-co', {}, h('div.npl-co-main', {}, 'TÊN CƠ SỞ: ', h('span', {}, d.site || d.teamName || '')), subInfo.length ? h('div.npl-co-sub', {}, subInfo.map(function (x) { return h('span', {}, x[0] + ': ', h('b', {}, x[1])); })) : null)),
-          h('div.npl-qr', {}, h('img', { src: qr, alt: 'QR' }))),
+          h('div.npl-qr', {}, h('img', { src: qr, alt: 'QR' }), soTo(qr))),
         h('table.npl-tbl.out', {},
           h('colgroup', {}, W2.map(function (w) { return h('col', { style: 'width:' + w + '%' }); })),
           h('thead', {},
@@ -4103,7 +4126,7 @@ function sheets(type, d) {
     var rows = d.lines.slice(cut[p][0], cut[p][1]), day = h('span', {}, vnDate(d.date)), M = type === 'receipt' ? MATERIAL[d.kind] : type === 'frame' || (type === 'npl' && out) ? MATERIAL.KhungSat : null; if (d.sundayDate) day.style.textDecoration = 'underline';
     var total = C.map(function (c, i) { if (i === 1) return 'TỔNG CỘNG'; if (SUM.indexOf(c[2]) < 0) return ''; var has = rows.filter(function (l) { return l[c[2]] != null; }); return has.length ? num(artexRound(has.reduce(function (a, l) { return a + l[c[2]]; }, 0))) : ''; });
     pages.push(h(home ? 'article.to-in' : 'article.to-in.bk', {},
-      home ? [h('div.dau-in', {}, h('div', {}, window.ArtexLogo && d.kind !== 'CH' ? h('img', { src: window.ArtexLogo, alt: 'ARTEX', style: 'height:11mm;display:block;margin:0 auto 1mm' }) : null, h('h3', {}, co)), h('h2', {}, title), h('div', {}, d.time ? h('div.tg', {}, 'Thời gian: ', h('b', {}, d.time)) : null, n > 1 ? h('div', {}, 'Trang ' + (p + 1) + '/' + n) : null), h('div.qr', {}, d.no, h('img', { src: qr, alt: 'QR' }))),
+      home ? [h('div.dau-in', {}, h('div', {}, window.ArtexLogo && d.kind !== 'CH' ? h('img', { src: window.ArtexLogo, alt: 'ARTEX', style: 'height:11mm;display:block;margin:0 auto 1mm' }) : null, h('h3', {}, co)), h('h2', {}, title), h('div', {}, d.time ? h('div.tg', {}, 'Thời gian: ', h('b', {}, d.time)) : null, n > 1 ? h('div', {}, 'Trang ' + (p + 1) + '/' + n) : null), h('div.qr', {}, d.no, h('img', { src: qr, alt: 'QR' }), soTo(qr))),
         bkMeta([['TÊN CƠ SỞ', d.site || d.teamName], ['TÀI XẾ', d.driver], ['BIỂN SỐ XE', d.plate]].concat(meta.filter(function (x) { return ['Số phiếu', 'Tên cơ sở', 'Tài xế', 'BS xe', 'Thời gian'].indexOf(x[0]) < 0; })))]
         : [bkHead(title, qr, co), bkMeta(meta.concat([['Trang', n > 1 ? (p + 1) + '/' + n : '']]))],
       h('table', {}, h('colgroup', {}, C.map(function (c) { return h('col', { style: 'width:' + c[1] / W * 100 + '%' }); })), h('thead', {}, headRows(C)),
@@ -4121,9 +4144,9 @@ function cardNode(d, l, c, o) {
   var box = function (t, v) { return h('span.vua', {}, t + ' ' + (v ? '☒' : '☐')); }, f = function (label, v) { return h('span', {}, label + ': ', h('span.cham', {}, v == null ? '' : String(v))); };
   var adt = !!o.adt, dd = String(adt && d.billDate || d.date || '').split('-'), day = dd.length === 3 ? 'Ngày ' + dd[2] + ' tháng ' + dd[1] + ' năm ' + dd[0] : '', lo = c.id === 'L', parts = lo ? artexLooseParts(c.lo || l.loose, l.looseNames) : [];
   var title = adt ? (lo ? 'THẺ HÀNG LẺ CHIẾC ADT' : 'THẺ PALLET HÀNG THÔ ADT') : lo ? 'THẺ HÀNG LẺ CHIẾC' : o.state === 'dat' ? 'THẺ PALLET HÀNG ĐẠT' : o.state === 'loai' ? 'THẺ PALLET HÀNG LOẠI' : 'THẺ PALLET HÀNG HÓA';
-  var pub = o.pub || d.pub, qr = ArtexQR.png(pub ? qrShort(pub, String(c.key).split('~').slice(1).join('~')) : S.boot.appUrl + '?loai=' + (adt ? 'npl' : 'nhap') + '&phieu=' + encodeURIComponent(o.no) + '&pallet=' + encodeURIComponent(c.key), 420);
+  var pub = o.pub || d.pub, ma = o.ma || (o.pub ? 0 : d.ma), cd = String(c.key).split('~').slice(1).join('~'), qr = ArtexQR.png(ma ? qrMa(ma, cd) : pub ? qrShort(pub, String(c.key).split('~').slice(1).join('~')) : S.boot.appUrl + '?loai=' + (adt ? 'npl' : 'nhap') + '&phieu=' + encodeURIComponent(o.no) + '&pallet=' + encodeURIComponent(c.key), 420);
   return h('section.ve.ve-ch', {}, h('div.t', {}, h('div', {}, h('strong', {}, title), h('div', {}, day), h('div.nho-ve', {}, o.no + ' · dòng ' + c.line + ' · ' + (lo ? 'thẻ lẻ chiếc' : (o.state === 'dat' ? 'pallet đạt ' : o.state === 'loai' ? 'pallet loại ' : 'pallet ') + o.k + '/' + o.n))),
-    h('aside', {}, h('b', {}, 'PI: ' + (String(l.pi || '').replace(/^PI[\s:-]*/i, '') || '')), h('img', { src: qr, alt: 'QR thẻ ' + c.key }), h('div.so-ma', {}, o.no))),
+    h('aside', {}, h('b', {}, 'PI: ' + (String(l.pi || '').replace(/^PI[\s:-]*/i, '') || '')), h('img', { src: qr, alt: 'QR thẻ ' + c.key }), soTo(qr), h('div.so-ma', {}, o.no))),
     h('div', {}, h('div.dong-ve', {}, adt ? f('TỔ SẢN XUẤT', d.teamName) : f('ĐƠN VỊ NHẬP', d.site || d.teamName)),
       h('div.dong-ve', {}, f('HỢP ĐỒNG', l.contract), adt ? f('PO', l.po) : null, f('MÃ HÀNG', l.sku), lo && parts.length > 1 ? null : f('SỐ LƯỢNG', lo ? parts[0] : num(c.q) + ' ' + (l.unit || ''))),
       h('div.dong-ve', {}, f('MÔ TẢ HÀNG', l.desc)),
@@ -4149,8 +4172,8 @@ async function palletCards(d, type) {
 }
 /** QC in thẻ hàng đạt, hàng loại sau khi kiểm. Mã thẻ: số bảng kê~dòng~DAT1 / LOAI1. Quét thẻ loại là mở giao sửa. */
 async function qcCards(q, kind) {
-  await lib(); var no = q.sourceNo || q.no, ptype = kind || 'qc', by = ptype === 'receipt' ? (q.qc ? q.qc.by : '') : q.ownerName, mePub = '';
-  if (ptype === 'qc' && q.sourceNo) { var src = (await call('qc.scan', { code: q.sourceNo })).doc; if (!src.released) throw new Error('Chờ thủ kho phát hành bảng kê ' + q.sourceNo + ' rồi mới in thẻ đạt / loại.'); mePub = src.pub || ''; }
+  await lib(); var no = q.sourceNo || q.no, ptype = kind || 'qc', by = ptype === 'receipt' ? (q.qc ? q.qc.by : '') : q.ownerName, mePub = '', meMa = 0;
+  if (ptype === 'qc' && q.sourceNo) { var src = (await call('qc.scan', { code: q.sourceNo })).doc; if (!src.released) throw new Error('Chờ thủ kho phát hành bảng kê ' + q.sourceNo + ' rồi mới in thẻ đạt / loại.'); mePub = src.pub || ''; meMa = src.ma || 0; }
   var rows = q.lines.map(function (l, i) { var dv = function (n) { return n ? artexDefaultStack(l.stack, n) || String(n) : ''; }; return { l: l, i: i, g: h('input', { value: dv(l.good), disabled: !l.good }), b: h('input', { value: dv(l.bad), disabled: !l.bad }) }; }).filter(function (r) { return r.l.good != null && (r.l.good || r.l.bad); });
   if (!rows.length) throw new Error('Phiếu chưa có kết quả đạt / loại.');
   var list = await modal(function (close) {
@@ -4172,7 +4195,7 @@ async function qcCards(q, kind) {
       h('div.ch', {}, plain('Đóng', function () { close(null); }), h('button.nut.chinh', { type: 'button', onclick: function () { er.textContent = ''; try { build(); } catch (e) { er.textContent = e.message; } } }, 'Xem thẻ'))];
   });
   if (!list) return null;
-  var cards = list.map(function (c) { return cardNode(q, q.lines[c.line - 1], c, { no: no, k: c.k, n: c.n, state: c.state, by: by, pub: mePub }); });
+  var cards = list.map(function (c) { return cardNode(q, q.lines[c.line - 1], c, { no: no, k: c.k, n: c.n, state: c.state, by: by, pub: mePub, ma: meMa }); });
   return preview(cards, cards.length + ' thẻ đạt / loại ' + no, 'A4 dọc, 3 thẻ một trang. Tắt đầu trang và chân trang trong hộp in.', ptype, [q], 'card');
 }
 
@@ -4222,9 +4245,16 @@ async function xlsx(rows) {
 var cam = null;
 function stopCam() { if (cam) { clearTimeout(cam.t); cam.s.getTracks().forEach(function (t) { t.stop(); }); cam = null; } }
 async function openCode(raw) {
-  raw = String(raw || '').trim(); if (!raw) throw new Error('Nhập hoặc quét mã phiếu.'); var p = { code: raw }, pallet = '', ngan = /[?&]q=([0-9a-f]{10,40})(?:(?:~|%7E)(\d+)(?:~|%7E)([A-Z0-9]+))?/i.exec(raw), link = ngan || /[?&]k=x[0-9a-f]{10}/i.test(raw) ? raw : '';
+  raw = String(raw || '').trim(); if (!raw) throw new Error('Nhập hoặc quét mã phiếu.');
+  if (/^\d{3,4}$/.test(raw)) { // 3 số cuối in dưới mã QR
+    var ds = (await call('ma.find', { so: raw })).items; if (!ds.length) throw new Error('Không có phiếu nào có số cuối ' + raw + '.');
+    var chon = ds.length === 1 ? ds[0].ma : await modal(function (close) { return [h('h2', {}, ds.length + ' phiếu có số cuối ' + raw), h('p.nho.mo', { style: 'margin:0' }, 'Phiếu mới nhất ở trên cùng.'), h('div.chon-ma', {}, ds.map(function (x) { var s = String(x.ma); return h('button', { type: 'button', onclick: function () { close(x.ma); } }, h('div.ma-so', {}, s.slice(0, -3), h('b', {}, s.slice(-3))), h('span', {}, h('b', {}, x.no), ' · ' + vnDate(x.date)), h('span.nho.mo', {}, [x.team, x.sku].filter(Boolean).join(' · '))); })), h('div.ch', {}, plain('Đóng', function () { close(null); }))]; });
+    if (!chon) return; raw = String(chon);
+  }
+  var so = docMaSo(raw); var p = { code: raw }, pallet = '', ngan = /[?&]q=([0-9a-f]{10,40})(?:(?:~|%7E)(\d+)(?:~|%7E)([A-Z0-9]+))?/i.exec(raw), link = so || ngan || /[?&]k=x[0-9a-f]{10}/i.test(raw) ? raw : '';
+  if (so) ngan = [raw, so.k, so.line, so.card];
   if (ngan) {
-    var g = (await call('pub.get', { k: 'x' + ngan[1].toLowerCase() })).doc, me = ngan[2] && g.t === 'PhieuQC' && g.source ? g.source : ''; // Thẻ đạt / loại in từ phiếu QC: mở theo bảng kê gốc
+    var tai = so ? (await call('ma.find', { so: so.k })).items[0] : null, g = tai ? { t: { receipt: 'Phieu', qc: 'PhieuQC', frame: 'KhungSat', npl: 'PhieuNPL', temp: 'XuatTam', supply: 'LichXuat' }[tai.type], no: tai.no, kind: tai.kind, source: tai.src } /* có sẵn trong máy thì mở ngay, khỏi hỏi máy chủ */ : (await call('pub.get', { k: so ? so.k : 'x' + ngan[1].toLowerCase() })).doc, me = ngan[2] && g.t === 'PhieuQC' && g.source ? g.source : ''; // Thẻ đạt / loại in từ phiếu QC: mở theo bảng kê gốc
     p = { loai: me ? 'nhap' : { Phieu: g.kind === 'Xuất' ? 'xuat' : 'nhap', PhieuQC: 'qc', KhungSat: 'khungsat', PhieuNPL: 'npl', XuatTam: 'xuattam', LichXuat: 'lich' }[g.t] || '', code: me || g.no }; if (ngan[2]) pallet = [p.code, ngan[2], ngan[3].toUpperCase()];
   } else if (/^https?:/i.test(raw)) {
     var u; try { u = new URL(raw); } catch (e) { throw new Error('Mã QR không đọc được.'); }
@@ -4293,6 +4323,7 @@ VIEW.qcquet = async function (no) {
 /* Đọc mã: dùng bộ đọc có sẵn của máy nếu có (Android), không thì bộ đọc của app */
 var docMa = null;
 async function readQR(c) {
+  if (window.ArtexDoc) { try { return await window.ArtexDoc(c); } catch (e) { window.ArtexDoc = null; } } // Bộ đọc nhanh; máy không chạy được thì về bộ đọc cũ
   if (docMa === null) { docMa = false; try { if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).indexOf('qr_code') >= 0) docMa = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { docMa = false; } }
   if (docMa) { try { var a = await docMa.detect(c), hit = a.filter(function (x) { return /[?&](q|phieu)=/.test(x.rawValue); })[0] || a[0]; if (hit && hit.rawValue) return hit.rawValue; } catch (e) { docMa = false; } }
   return ArtexQR.decode(c);
@@ -4303,10 +4334,10 @@ async function readImage(file) {
     im.src = u; await im.decode().catch(function () { throw new Error('Không đọc được ảnh. Dùng ảnh JPG hoặc PNG.'); });
     var W = im.naturalWidth, H = im.naturalHeight, c = h('canvas'), x = c.getContext('2d', { willReadFrequently: true });
     async function xem(sx, sy, w, hh, max) { var k = Math.min(1, max / Math.max(w, hh)); c.width = Math.round(w * k); c.height = Math.round(hh * k); x.drawImage(im, sx, sy, w, hh, 0, 0, c.width, c.height); return readQR(c); }
-    var t = null, sizes = [1600, 1000, 650], i, j, n; for (i = 0; i < 3 && !t; i++) t = await xem(0, 0, W, H, sizes[i]);
+    var t = null, nhanh = !!window.ArtexDoc, sizes = nhanh ? [1200, 2400, 4000] : [1600, 1000, 650], i, j, n; for (i = 0; i < 3 && !t; i++) t = await xem(0, 0, W, H, sizes[i]);
     // Mã nhỏ trong ảnh lớn: dò từng vùng, vùng sau gối lên vùng trước, giữa ảnh dò trước
     for (n = 2; n <= 4 && !t; n++) {
-      if (Math.max(W, H) / n < 350) break; var o = [], w = Math.min(W, W / n * 1.5), hh = Math.min(H, H / n * 1.5), m = Math.ceil(n * 4 / 3); // bước bằng nửa vùng
+      if (nhanh && window.ArtexDoc) break; if (Math.max(W, H) / n < 350) break; var o = [], w = Math.min(W, W / n * 1.5), hh = Math.min(H, H / n * 1.5), m = Math.ceil(n * 4 / 3); // bước bằng nửa vùng
       for (i = 0; i < m; i++) for (j = 0; j < m; j++) o.push([(W - w) * i / Math.max(1, m - 1), (H - hh) * j / Math.max(1, m - 1)]);
       o.sort(function (a, b) { var f = function (p) { return Math.abs(p[0] + w / 2 - W / 2) / W + Math.abs(p[1] + hh / 2 - H / 2) / H; }; return f(a) - f(b); });
       for (i = 0; i < o.length && !t; i++) { t = await xem(o[i][0], o[i][1], w, hh, 1000); if (i % 3 === 2) await new Promise(function (ok) { setTimeout(ok, 0); }); }
@@ -4315,7 +4346,7 @@ async function readImage(file) {
   } finally { URL.revokeObjectURL(u); }
 }
 VIEW.scan = function () {
-  var code = h('input', { placeholder: 'Ví dụ BKN-161226-0123', enterkeyhint: 'go' }), msg = h('p.dam', { role: 'status' }), vid = h('video', { playsinline: true, muted: true, hidden: true, style: 'width:100%;max-height:56dvh;background:#000;border-radius:10px' });
+  var code = h('input', { placeholder: 'Ví dụ 345', inputmode: 'text', enterkeyhint: 'go' }), msg = h('p.dam', { role: 'status' }), vid = h('video', { playsinline: true, muted: true, hidden: true, style: 'width:100%;max-height:56dvh;background:#000;border-radius:10px' });
   var pick = function (capture) { return h('input', { type: 'file', accept: 'image/*', capture: capture, hidden: true, onchange: function () { var f = this.files[0]; this.value = ''; if (!f) return; msg.textContent = 'Đang đọc mã…'; readImage(f).catch(function (e) { msg.textContent = e.message; }); } }); }, shot = pick('environment'), file = pick(null);
   var den = h('button.nut', { type: 'button', hidden: true }, h('span', {}, 'Bật đèn'));
   var live = btn('Quét trực tiếp', async function () {
@@ -4327,14 +4358,14 @@ VIEW.scan = function () {
     var c = h('canvas'), x = c.getContext('2d', { willReadFrequently: true }), nhip = 0;
     (async function tick() {
       if (!cam) return; if (vid.videoWidth) { // Lần lượt: giữa khung ở độ nét gốc, rồi cả khung
-        var W = vid.videoWidth, H = vid.videoHeight, r = nhip++ % 3 === 2 ? [0, 0, W, H] : (function (z) { return [(W - z) / 2, (H - z) / 2, z, z]; })(Math.min(W, H) * (nhip % 3 === 1 ? .6 : .95)), k = Math.min(1, 900 / Math.max(r[2], r[3])), t = null;
+        var W = vid.videoWidth, H = vid.videoHeight, r = nhip++ % 3 === 2 ? [0, 0, W, H] : (function (z) { return [(W - z) / 2, (H - z) / 2, z, z]; })(Math.min(W, H) * (nhip % 3 === 1 ? .6 : .95)), k = Math.min(1, (window.ArtexDoc ? 1280 : 900) / Math.max(r[2], r[3])), t = null;
         c.width = Math.round(r[2] * k); c.height = Math.round(r[3] * k); x.drawImage(vid, r[0], r[1], r[2], r[3], 0, 0, c.width, c.height); try { t = await readQR(c); } catch (e) { } if (!cam) return;
         if (t) { openCode(t).catch(function (e) { msg.textContent = e.message; if (cam) cam.t = setTimeout(tick, 1500); }); return; } }
-      cam.t = setTimeout(tick, 120);
+      cam.t = setTimeout(tick, window.ArtexDoc ? 40 : 120);
     })();
   });
   shell(h('div.cot', { style: 'max-width:560px;gap:18px' }, h('div', {}, h('h1', {}, 'Quét QR'), h('p.mo', {}, can('fix') ? 'Quét thẻ pallet có hàng loại để giao sửa, hoặc quét mã trên phiếu.' : 'Quét mã trên phiếu hoặc thẻ pallet để mở đúng phiếu.')), vid, den, h('div.mo-dau', {}, btn('Chụp mã QR', function () { shot.click(); }, 'chinh', 'quet'), live), btn('Chọn ảnh có mã QR', function () { file.click(); }), shot, file, msg,
-    h('form.phan.cot', { onsubmit: function (e) { e.preventDefault(); openCode(code.value).catch(function (x) { msg.textContent = x.message; code.select(); }); } }, field('Số phiếu hoặc mã từ máy quét cầm tay', code), h('button.nut', { type: 'submit' }, 'Mở phiếu')), h('p.nho.mo', {}, 'Trên máy tính: cắt ảnh mã QR từ Zalo rồi nhấn Ctrl + V tại màn hình này.')));
+    h('form.phan.cot', { onsubmit: function (e) { e.preventDefault(); openCode(code.value).catch(function (x) { msg.textContent = x.message; code.select(); }); } }, field('Gõ 3 số cuối dưới mã QR, hoặc số phiếu', code), h('button.nut', { type: 'submit' }, 'Mở phiếu')), h('p.nho.mo', {}, 'Trên máy tính: cắt ảnh mã QR từ Zalo rồi nhấn Ctrl + V tại màn hình này.')));
   if (matchMedia('(pointer:fine)').matches) code.focus();
 };
 document.addEventListener('paste', function (e) { if (S.route !== 'scan') return; var f = Array.from((e.clipboardData || {}).files || []).filter(function (x) { return /^image/.test(x.type); })[0]; if (f) { e.preventDefault(); readImage(f).catch(function (x) { toast(x.message, true); }); } });
@@ -4585,12 +4616,12 @@ setInterval(tick, 15000); if (FB) { var tickT; FB.onChange = function () { clear
 window.addEventListener('beforeunload', function (e) { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
 async function init() {
   if (token) { try { setBoot(await call('app.boot')); return start(); } catch (e) { if (e.code !== 'AUTH') { $('#app').replaceChildren(empty(e.message, btn('Thử lại', init, 'chinh'))); return; } token = null; } }
-  if (S.deep && /[?&](k=x|q=)[0-9a-f]{10}/i.test(S.deep)) return pubPage(S.deep);
+  if (S.deep && (docMaSo(S.deep) || /[?&](k=x|q=)[0-9a-f]{10}/i.test(S.deep))) return pubPage(S.deep);
   login();
 }
 /** Người quét QR chưa đăng nhập: xem bản chỉ xem của phiếu (không có giá, không sửa được) */
 async function pubPage(link) {
-  var u = new URL(link), sq = String(u.searchParams.get('q') || '').split('~'), k = sq[0] ? 'x' + sq[0].toLowerCase() : u.searchParams.get('k') || '', pal = sq[2] ? ['', sq[1], sq[2]] : (u.searchParams.get('pallet') || '').split('~'), d = null, er = '';
+  var ms = docMaSo(link), u = new URL(ms ? 'https://x/?q=' + ms.k + (ms.line ? '~' + ms.line + '~' + ms.card : '') : link), sq = String(u.searchParams.get('q') || '').split('~'), k = ms ? ms.k : sq[0] ? 'x' + sq[0].toLowerCase() : u.searchParams.get('k') || '', pal = sq[2] ? ['', sq[1], sq[2]] : (u.searchParams.get('pallet') || '').split('~'), d = null, er = '';
   $('#app').replaceChildren(h('div.xem-cong', {}, skel(3)));
   try { d = (await call('pub.get', { k: k })).doc; } catch (e) { er = e.message; }
   var go2 = S.user ? btn('Về trang chủ', function () { return go('home', true); }, 'chinh') : btn('Đăng nhập để thao tác', function () { return login(); }, 'chinh');
@@ -4621,6 +4652,12 @@ else if (window.google && google.script && google.script.url) google.script.url.
 /* 4. Máy chủ Supabase, đăng nhập */
 import { RealtimeClient } from '@supabase/realtime-js';
 import config from './supabase-config.json';
+import { prepareZXingModule, readBarcodes } from 'zxing-wasm/reader';
+import docWasm from 'zxing-wasm/reader/zxing_reader.wasm?url';
+
+/* Bộ đọc mã QR nhanh (ZXing), chạy ngay trên máy */
+prepareZXingModule({ overrides: { locateFile: (p, d) => p.endsWith('.wasm') ? docWasm : d + p } });
+window.ArtexDoc = async (c) => { const r = await readBarcodes(c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height), { formats: ['QRCode'], tryHarder: true, maxNumberOfSymbols: 3 }); const a = r.map((x) => x.text).filter(Boolean); return a.find((x) => /[?&](q|phieu)=|\/\d{5}/.test(x)) || a[0] || null; };
 
 const mem = {}, box = (k, v, long) => { // Nhớ phiên: máy riêng 30 ngày, còn lại hết khi đóng trình duyệt; bị chặn bộ nhớ thì giữ tạm
   if (v === undefined) { for (const s of ['localStorage', 'sessionStorage']) { try { const x = window[s].getItem(k); if (x) return x; } catch (e) { /* bị chặn */ } } return mem[k] || null; }
@@ -4864,7 +4901,7 @@ function artexSupabase(X) {
   async function api(q) {
     try {
       if (/^auth\.(status|salt|login|bootstrap|recover)$/.test(q.action)) return await auth(q);
-      if (q.action === 'pub.get') { var pk = String((q.payload || {}).k || ''); if (!/^x[0-9a-f]{10,40}$/i.test(pk)) return err('NOT_FOUND', 'Mã QR không có khóa xem.'); var ps = await X.rpc('artex_view', { p_key: pk }); return ps ? { ok: true, data: { doc: ps } } : err('NOT_FOUND', 'Không tìm thấy phiếu của mã QR này.'); } /* Xem công khai, không cần đăng nhập */
+      if (q.action === 'pub.get') { var pk = String((q.payload || {}).k || ''); if (!/^(x[0-9a-f]{10,40}|\d{5})$/i.test(pk)) return err('NOT_FOUND', 'Mã QR không có khóa xem.'); var ps = await X.rpc('artex_view', { p_key: pk }); if (ps && ps.cham) return err('BUSY', 'Tra quá nhiều lần, chờ một phút rồi thử lại.'); return ps ? { ok: true, data: { doc: ps } } : err('NOT_FOUND', 'Không tìm thấy phiếu của mã QR này.'); } /* Xem công khai, không cần đăng nhập */
       if (!ready) { if (!token) return err('AUTH', kicked || 'Đăng nhập để tiếp tục.'); ready = open(); ready.catch(function () { ready = null; }); } if (!await ready || !me) { ready = null; return err('AUTH', kicked || 'Đăng nhập để tiếp tục.'); }
       if (/^qr\.link\./.test(q.action)) return await linkAct(q); if (q.action === 'old.catalog') return await oldCatalog(!!(q.payload || {}).run); if (/^drive\./.test(q.action)) return await driveAct(q);
       if (q.action === 'data.purge') { if (!boss()) return err('FORBIDDEN', 'Chức năng này dành cho quản lý.'); var si = await syncInfo(); q = Object.assign({}, q, { payload: Object.assign({}, q.payload, { upTo: si ? si.upTo : 0 }) }); }
